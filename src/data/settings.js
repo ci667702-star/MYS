@@ -33,7 +33,7 @@ export const settings = {
 
   // 화면이 바뀌는 시간
   transition: {
-    pageCurtain: 1000, // 메뉴로 다른 화면에 갈 때 파도가 차올랐다 빠지는 시간 (ms)
+    pageCurtain: 1400, // 메뉴로 다른 화면에 갈 때 파도가 차올랐다 빠지는 시간 (ms)
     backgroundFade: 1.4, // 배경이 바뀔 때 서서히 겹쳐지는 시간 (초)
     characterEnter: 0.7, // 캐릭터가 나오고 들어가는 시간 (초)
     expressionFade: 0.35, // 캐릭터 표정이 바뀌는 시간 (초)
