@@ -11,22 +11,20 @@ import { settings } from '../../data/settings.js';
  * (이 파일은 보통 고칠 필요가 없습니다. 색이나 크기를 바꾸고 싶으면 아래 숫자만 고치세요)
  */
 
-const GAP = 60; // 하트 사이 간격 (화면 점). 작을수록 하트가 더 빽빽함
-const PIXELS = [4, 5, 6, 7, 8, 9, 10]; // 하트 픽셀 한 칸 크기 후보. 하트마다 하나를 골라 크기가 제각각
-const COVER = '#ff9cc2'; // 하트가 다 붙었을 때 틈을 메우는 색
+const GAP = 40; // 하트 사이 간격 (화면 점). 작을수록 하트가 더 빽빽함
+const PIXELS = [6, 7, 8, 9, 10, 12]; // 하트 픽셀 한 칸 크기 후보. 하트마다 하나를 골라 크기가 제각각
+const COVER = '#c8102e'; // 하트가 다 붙었을 때 틈을 메우는 색
 
 // 하트 색 묶음: [테두리, 속, 그림자, 반짝임]. 하트마다 하나씩 골라 씁니다
 const PALETTES = [
-  ['#c8467e', '#ff8fb8', '#f0699d', '#fff2f7'], // 분홍
-  ['#d0608f', '#ffc2d8', '#ff9cc2', '#ffffff'], // 연분홍
-  ['#a32863', '#ff5c9a', '#e03f80', '#ffd6e6'], // 진분홍
-  ['#9e1f3c', '#ff4d6d', '#d92f52', '#ffd0d8'], // 빨강
-  ['#b8484a', '#ff8a80', '#ec6a63', '#fff0ea'], // 산호
-  ['#c0705a', '#ffc2a8', '#ffa585', '#fff6f0'], // 복숭아
-  ['#7d58a8', '#c9a8f0', '#a985dc', '#f6efff'], // 연보라
-  ['#6a3d8f', '#b07ae0', '#9159c6', '#efe2ff'], // 보라
-  ['#c98aa8', '#fff4f8', '#ffd9e7', '#ffffff'], // 하양
-];
+  ['#7a0f22', '#e8263f', '#b81530', '#ffc9d0'], // 진홍
+  ['#8f1426', '#ff3b4f', '#d4223a', '#ffd6db'], // 밝은 빨강
+  ['#6b0d1c', '#c8102e', '#990c24', '#ff9aa8'], // 짙은 빨강
+  ['#9e1f3c', '#ff4d6d', '#d92f52', '#ffd0d8'], // 장밋빛 빨강
+  ['#a3241f', '#ff5a4a', '#d93b2e', '#ffe0da'], // 주홍빛 빨강
+  ['#5c0a18', '#a8162f', '#7e1024', '#f07a8c'], // 와인
+  ['#b02848', '#ff7a90', '#e8506c', '#fff0f2'], // 연한 빨강
+]
 
 // 하트 모양 (# 이 하트). 테두리는 이 둘레에 자동으로 한 칸 붙습니다
 const SHAPE = [
@@ -83,7 +81,7 @@ function makeHearts(w, h, sprites) {
       px,
       tilt: rand(-0.35, 0.35), // 붙어 있을 때 기울기
       sprite: pick(sprites),
-      inAt: rand(0, 0.62), // 붙기 시작하는 때 (덮는 시간 중 비율)
+      inAt: rand(0, 0.55), // 붙기 시작하는 때 (덮는 시간 중 비율)
       outAt: rand(0, 0.45), // 떨어지기 시작하는 때
       vx: rand(-180, 180), // 떨어질 때 옆으로 튀는 정도
       spin: rand(-0.6, 0.6),
@@ -95,7 +93,7 @@ function makeHearts(w, h, sprites) {
     }
   }
   // 작은 하트를 사이사이에 더 뿌림
-  for (let k = 0; k < (w * h) / 9000; k += 1) add(rand(0, w), rand(0, h), pick([3, 4, 5]));
+  for (let k = 0; k < (w * h) / 9000; k += 1) add(rand(0, w), rand(0, h), pick([4, 5, 6]));
   // 붙는 순서대로 그려야 나중에 붙은 하트가 위에 옵니다
   return list.sort((a, b) => a.inAt - b.inAt);
 }
@@ -165,7 +163,7 @@ function HeartCanvas({ covering, half }) {
       g.clearRect(0, 0, w, h);
 
       // 하트가 다 붙은 뒤에는 틈을 메워서 뒤 화면이 안 보이게
-      if (name === 'in' && u > 0.92) {
+      if (name === 'in' && u > 0.86) {
         g.fillStyle = COVER;
         g.fillRect(0, 0, w, h);
       }
