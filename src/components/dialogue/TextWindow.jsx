@@ -5,18 +5,20 @@ import { getSpeakerName } from '../../hooks/useStoryEngine.js';
 import Panel from '../common/Panel.jsx';
 
 /**
- * 아래쪽 대사 창. 평소에는 【이름】 + 타이핑된 대사를,
+ * 아래쪽 대사 창. 평소에는 이름과 한 글자씩 찍히는 대사를,
  * 선택지가 나오면 번호가 붙은 선택지 목록을 보여 줍니다.
  *
- * 선택지 조작: 마우스 / ↑↓ + Enter / 숫자 키 1~9 (Space 는 실수 방지를 위해 무시)
+ * 선택지 고르는 법: 마우스로 누르기 / ↑↓ 로 옮기고 Enter / 숫자 키 1~9
+ * (Space 를 연타하다 실수로 고르지 않도록, Space 로는 고를 수 없게 했습니다)
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {object | undefined} props.line 현재 대사
+ * @param {object | undefined} props.line 지금 대사
  * @param {string} props.shown 지금까지 찍힌 글자
- * @param {boolean} props.done 타이핑이 끝났는지
- * @param {Array<object>} props.choices 보이는 선택지 (없으면 빈 배열)
- * @param {(choice: object) => void} props.onChoose
- * @param {'inline' | 'bar' | 'none'} [props.namePlate='inline'] 이름 표시 방식 (site.js 의 layout.namePlate)
+ * @param {boolean} props.done 글자가 다 찍혔는지
+ * @param {Array<object>} props.choices 지금 보이는 선택지 (없으면 빈 목록)
+ * @param {(choice: object) => void} props.onChoose 선택지를 골랐을 때 할 일
+ * @param {'inline' | 'bar' | 'none'} [props.namePlate='inline'] 이름을 어디에 쓸지 (site.js 의 layout.namePlate)
  */
 export default function TextWindow({ line, shown, done, choices, onChoose, namePlate = 'inline' }) {
   const choosing = choices.length > 0;
@@ -33,7 +35,7 @@ export default function TextWindow({ line, shown, done, choices, onChoose, nameP
         e.preventDefault();
         onChoose(choices[cursor]);
       } else if (e.key === ' ') {
-        e.preventDefault(); // Space 연타로 실수로 고르지 않도록 무시
+        e.preventDefault(); // Space 로는 고르지 않습니다 (연타하다 실수로 고르는 것 방지)
       } else if (/^[1-9]$/.test(e.key) && choices[Number(e.key) - 1]) onChoose(choices[Number(e.key) - 1]);
       else return;
       e.stopPropagation();

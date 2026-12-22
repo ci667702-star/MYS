@@ -4,11 +4,12 @@ import SafeImage from '../common/SafeImage.jsx';
 import CharacterPlaceholder from './CharacterPlaceholder.jsx';
 
 /**
- * 얼굴 창 내용. 캐릭터의 face 이미지가 있으면 그것을, 없으면
- * 스탠딩 이미지의 얼굴 부분(faceCrop)을 확대해 보여 줍니다.
+ * 옆 칸 얼굴 창에 들어가는 그림.
+ * 캐릭터에 얼굴 그림(face)이 있으면 그것을, 없으면 서 있는 그림의 얼굴 부분(faceCrop)을 확대해서 보여 줍니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {string | null} props.id 캐릭터 id (null 이면 빈 창)
+ * @param {string | null} props.id 캐릭터 이름표 (없으면 빈 창)
  * @param {string} [props.expression] 표정 이름
  */
 export default function Portrait({ id, expression }) {

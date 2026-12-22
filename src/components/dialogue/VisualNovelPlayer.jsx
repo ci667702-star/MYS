@@ -19,25 +19,26 @@ import BacklogPanel from './BacklogPanel.jsx';
 import CGLayer from './CGLayer.jsx';
 
 /**
- * 비주얼 노벨 화면 전체를 조립한 컴포넌트. 스토리 화면과 엔딩 화면이 함께 씁니다.
- * 창 배치는 site.js 의 layout, 색은 theme.js (장면/대사의 theme 로 바뀜) 를 따릅니다.
+ * 이야기 화면 전체를 조립합니다. 이야기 화면과 엔딩 화면이 함께 씁니다.
+ * 창 배치는 site.js 의 layout, 색은 theme.js 를 따릅니다. (장면이나 대사에 theme 를 적으면 그때부터 바뀝니다)
  *
- *  ┌ 상태 ──┐┌──────── 장면 창 (배경 + 캐릭터 + CG) ────────┐
+ *  ┌ 상태 ──┐┌──────── 장면 창 (배경 + 캐릭터 + 이벤트 그림) ──┐
  *  │ 명령   ││                                               │
  *  │ 얼굴   │└───────────────────────────────────────────────┘
  *  │        │┌──────── 대사 창 / 선택지 ───────────────────────┐
  *  └────────┘└───────────────────────────────────────────────┘
  *
- * 조작: 클릭 / Space / Enter = 다음, 휠 위로·L = 기록, A = 자동, S = 빨리감기
+ * 조작: 클릭·Space·Enter = 다음 대사 / 휠 위로·L = 기록 / A = 자동 / S = 빨리감기
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {Record<string, object>} props.scenes 장면 데이터 (story.js 형식)
- * @param {string} props.start 시작 장면 id
- * @param {object} [props.initialVariables] 변수 초기값
- * @param {(result: { type: string, id?: string }, variables: object) => void} [props.onEnd] 끝났을 때
- * @param {Array<{ label: string, onClick: () => void }>} [props.commands] 명령 메뉴에 추가할 버튼
- * @param {string | object} [props.theme] 시작 테마 (장면/대사의 theme 가 있으면 그쪽이 우선)
- * @param {Array<object>} [props.statusFields] 상태 창에 보일 변수 (기본: site.story.status)
+ * @param {Record<string, object>} props.scenes 장면들 (story.js 의 scenes 와 같은 모양)
+ * @param {string} props.start 시작할 장면 이름표
+ * @param {object} [props.initialVariables] 기억할 숫자들의 처음 값
+ * @param {(result: { type: string, id?: string }, variables: object) => void} [props.onEnd] 이야기가 끝났을 때 할 일
+ * @param {Array<{ label: string, onClick: () => void }>} [props.commands] 명령 창에 더 넣을 버튼
+ * @param {string | object} [props.theme] 처음 창 색 (장면·대사의 theme 가 있으면 그쪽을 씀)
+ * @param {Array<object>} [props.statusFields] 상태 창에 보일 숫자 (안 주면 site.js 의 story.status)
  */
 export default function VisualNovelPlayer({ scenes, start, initialVariables, onEnd, commands = [], theme, statusFields }) {
   const config = useMemo(() => ({ scenes, start, initialVariables }), [scenes, start, initialVariables]);
@@ -59,7 +60,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
       : undefined,
   });
 
-  /** 클릭: 타이핑 중이면 전부 표시, 다 찍혔으면 다음 대사 */
+  /** 화면을 눌렀을 때: 글자가 찍히는 중이면 문장을 한 번에 다 보여 주고, 다 찍혔으면 다음 대사로 */
   const proceed = useCallback(() => {
     if (logOpen || state.phase !== 'line') return;
     if (skip) setSkip(false);
@@ -67,7 +68,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
     else advance();
   }, [logOpen, state.phase, done, complete, advance, skip]);
 
-  // 키보드
+  // 키보드: Space·Enter 다음 대사, L 기록, A 자동, S 빨리감기, Esc 기록 닫기
   useEffect(() => {
     const onKey = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -84,7 +85,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
     return () => window.removeEventListener('keydown', onKey);
   }, [proceed]);
 
-  // 자동 진행 / 빨리감기
+  // 자동 진행과 빨리감기: 대사가 다 찍히면 정해진 시간 뒤 다음 대사로 (시간은 settings.js)
   useEffect(() => {
     if ((!auto && !skip) || !done || logOpen || state.phase !== 'line') return undefined;
     const len = Array.from(line?.text || '').length;
@@ -93,19 +94,19 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
     return () => clearTimeout(t);
   }, [auto, skip, done, logOpen, state.phase, state.tick, line, advance]);
 
-  // 선택지에 도착하면 빨리감기 해제
+  // 선택지가 나오면 빨리감기를 끕니다 (선택지를 지나쳐 버리지 않게)
   useEffect(() => {
     if (state.phase !== 'line') setSkip(false);
   }, [state.phase]);
 
-  // 사운드: 장면/대사의 bgm 우선, 없으면 배경의 bgm
+  // 배경음: 장면·대사에 적은 bgm 을 먼저 쓰고, 없으면 배경에 적은 bgm 을 씁니다
   const bgm = state.bgm !== undefined ? state.bgm : backgrounds[state.background]?.bgm;
   useEffect(() => playBgm(bgm), [bgm]);
   useEffect(() => {
     if (state.sfx) playSfx(state.sfx.path);
   }, [state.sfx]);
 
-  // 이미지 미리 불러오기
+  // 이 장면에서 쓸 그림을 미리 불러와서, 캐릭터가 나올 때 깜빡이지 않게 합니다
   useEffect(() => {
     const sc = scenes[state.sceneId];
     if (!sc) return;
@@ -123,7 +124,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.sceneId, scenes]);
 
-  // 끝났을 때 알리기
+  // 이야기가 끝나면 한 번만 알립니다 (그러면 엔딩 화면으로 넘어갑니다)
   const endedRef = useRef(false);
   useEffect(() => {
     if (state.phase === 'end' && state.result && !endedRef.current) {
@@ -143,7 +144,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
     e.stopPropagation();
     fn();
   };
-  // 버튼이 포커스를 가져가면 Space 가 버튼을 눌러 버리므로, 마우스 클릭 시 포커스를 주지 않음
+  // 버튼을 마우스로 누른 뒤 Space 를 치면 그 버튼이 또 눌리는 문제를 막습니다
   const noFocus = (e) => e.preventDefault();
 
   const layout = { side: 'left', sideWidth: 248, sidePanels: ['status', 'commands', 'portrait'], textHeight: 212, namePlate: 'inline', ...site.layout };

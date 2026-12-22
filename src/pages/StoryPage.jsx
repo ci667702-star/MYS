@@ -5,7 +5,7 @@ import { useTransition } from '../hooks/useTransition.js';
 import { unlockEnding } from '../utils/storage.js';
 import VisualNovelPlayer from '../components/dialogue/VisualNovelPlayer.jsx';
 
-/** 스토리 화면 — 내용은 전부 data/story.js 에서 읽어 옵니다. */
+/** 이야기 화면. 내용은 전부 src/data/story.js 에서 가져옵니다. 이야기가 끝나면 엔딩 화면으로 넘어갑니다. */
 export default function StoryPage() {
   const { navigate } = useTransition();
 

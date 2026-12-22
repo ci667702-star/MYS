@@ -20,12 +20,11 @@ const VAR = {
 };
 
 /**
- * 테마 id 또는 색 객체를 CSS 변수 묶음으로 바꿉니다.
- * 기본 테마 위에 덮어쓰므로, 테마에 없는 색은 기본 테마 값을 씁니다.
- * 결과는 React 의 style 에 그대로 넣으면 그 안쪽 창들의 색이 바뀝니다.
+ * theme.js 의 테마(색 묶음)를 화면에 칠할 수 있는 모양으로 바꿉니다.
+ * 테마에 적지 않은 색은 기본 테마의 색으로 채웁니다.
  *
- * @param {string | object | null | undefined} theme 테마 id 또는 { bar: '#...' } 같은 객체
- * @returns {Record<string, string> | undefined} CSS 변수 객체. theme 가 비었으면 undefined
+ * @param {string | object | null | undefined} theme 테마 이름, 또는 { bar: '#...' } 처럼 직접 적은 색
+ * @returns {Record<string, string> | undefined} 칠할 색들. 테마를 안 줬으면 없음
  */
 export function themeStyle(theme) {
   if (!theme) return undefined;
@@ -42,5 +41,5 @@ export function themeStyle(theme) {
   return style;
 }
 
-/** 사이트 기본 테마의 CSS 변수 */
+/** 사이트 기본 테마(theme.js 의 defaultTheme)의 색 */
 export const baseThemeStyle = () => themeStyle(defaultTheme);

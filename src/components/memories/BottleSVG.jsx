@@ -1,10 +1,12 @@
 /**
- * 기본 유리병 그림 (SVG). 병 색과 편지지 색만 바꿔 여러 작성자를 표현합니다.
+ * 기본 유리병 그림. 병 색과 종이 색만 바꿔서 보낸 사람마다 다르게 보이게 합니다.
+ * 직접 그린 병 그림을 쓰려면 memories.js 에서 편지에 bottleImage 를 적으세요.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
  * @param {string} [props.glass='#5fd3c6'] 유리 색
- * @param {string} [props.paper='#f4efe3'] 안에 든 편지지 색
- * @param {string} props.uid SVG 그라데이션 id 충돌 방지용 고유값
+ * @param {string} [props.paper='#f4efe3'] 안에 든 종이 색
+ * @param {string} props.uid 병마다 다른 표시 (같은 화면의 병끼리 색이 섞이지 않게)
  */
 export default function BottleSVG({ glass = '#5fd3c6', paper = '#f4efe3', uid }) {
   return (

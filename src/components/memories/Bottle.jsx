@@ -5,13 +5,14 @@ import SafeImage from '../common/SafeImage.jsx';
 import BottleSVG from './BottleSVG.jsx';
 
 /**
- * 해변 위의 유리병 하나. 물결에 흔들리며, 클릭하면 onOpen 을 부릅니다.
+ * 편지 화면에 떠 있는 유리병 하나. 천천히 흔들리고, 누르면 편지가 열립니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {object} props.bottle memories.js 의 병 데이터
- * @param {number} props.index 등장 순서 (떠오르는 지연에 사용)
- * @param {{ x: number, y: number }} props.position 화면 위치 (%)
- * @param {(bottle: object) => void} props.onOpen
+ * @param {object} props.bottle 이 병의 편지 내용 (memories.js)
+ * @param {number} props.index 몇 번째 병인지 (나타나는 순서에 씀)
+ * @param {{ x: number, y: number }} props.position 화면 속 자리 (왼쪽 위 0 ~ 오른쪽 아래 100)
+ * @param {(bottle: object) => void} props.onOpen 병을 눌렀을 때 할 일
  */
 export default function Bottle({ bottle, index, position, onOpen }) {
   const author = bottleAuthors[bottle.author] || {};

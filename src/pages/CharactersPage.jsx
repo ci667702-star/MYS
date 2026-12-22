@@ -8,7 +8,7 @@ import Portrait from '../components/character/Portrait.jsx';
 import Panel from '../components/common/Panel.jsx';
 import DevNote from '../components/common/DevNote.jsx';
 
-/** 인물 화면. characters.js 에 적힌 순서대로 목록이 생깁니다. ↑↓ 키로도 고를 수 있습니다. */
+/** 인물 화면. src/data/characters.js 에 적힌 순서대로 목록이 생깁니다. 키보드 ↑↓ 로도 고를 수 있습니다. */
 export default function CharactersPage() {
   const ids = Object.keys(characters);
   const [activeId, setActiveId] = useState(ids[0]);

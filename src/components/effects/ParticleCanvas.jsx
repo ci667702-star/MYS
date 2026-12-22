@@ -3,14 +3,15 @@ import { settings } from '../../data/settings.js';
 import { useReducedMotion } from '../../hooks/useReducedMotion.js';
 
 /**
- * 물방울(bubbles)과 빛 먼지(dust)를 그리는 캔버스.
- * DOM 요소 대신 캔버스 하나에 그려서 입자가 많아도 가볍게 동작합니다.
- * 탭이 보이지 않을 때는 자동으로 멈춥니다.
+ * 떠오르는 물방울과 떠다니는 빛 알갱이를 그립니다.
+ * backgrounds.js 의 effects 에 bubbles, dust 를 적은 배경에만 나오고, 개수는 거기서 정합니다.
+ * 많아도 가볍게 돌도록 한 장의 그림판에 그리고, 브라우저 탭이 안 보일 때는 저절로 멈춥니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
  * @param {number} [props.bubbles] 물방울 개수
- * @param {number} [props.dust] 빛 먼지 개수
- * @param {string} [props.tint='190,245,255'] 입자 색 (R,G,B)
+ * @param {number} [props.dust] 빛 알갱이 개수
+ * @param {string} [props.tint='190,245,255'] 알갱이 색 (빨강,초록,파랑 0~255)
  */
 export default function ParticleCanvas({ bubbles = settings.particles.bubbles, dust = settings.particles.dust, tint = '190,245,255' }) {
   const ref = useRef(null);

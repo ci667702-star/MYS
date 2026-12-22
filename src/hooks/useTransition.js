@@ -1,24 +1,25 @@
 import { createContext, createElement, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { settings } from '../data/settings.js';
 
-/**
+/*
  * ==================================================================
- *  페이지 이동 + 화면 전환(물결 커튼) 관리
+ *  화면 옮기기
  * ==================================================================
- *  navigate('characters') 를 부르면
- *    1) 물결 커튼이 화면을 덮고
- *    2) 덮인 순간 페이지를 바꾸고
- *    3) 커튼이 걷힙니다.
- *  주소창의 #/characters 와도 동기화되어 새로고침해도 같은 페이지가 열립니다.
+ *  메뉴를 눌러 다른 화면으로 갈 때
+ *    1) 막이 내려와 화면을 가리고
+ *    2) 가려진 사이에 화면을 바꾼 뒤
+ *    3) 막이 걷힙니다.
+ *  주소창 끝(#/characters 같은 것)도 함께 바뀌어서, 새로고침해도 같은 화면이 열립니다.
+ *  막이 움직이는 시간은 settings.js 의 transition.pageCurtain 에서 바꿉니다.
  * ==================================================================
  */
 
 const TransitionContext = createContext(null);
 
 /**
- * 주소의 해시(#/ending/end01)를 { page, param } 으로 바꿉니다.
+ * 주소창 끝(예: #/ending/ending_a)을 읽어서 "어느 화면, 어떤 내용"인지 알아냅니다.
  *
- * @param {string} hash window.location.hash
+ * @param {string} hash 주소창의 # 뒷부분
  * @returns {{ page: string, param: string | null }}
  */
 export function parseHash(hash) {
@@ -32,7 +33,7 @@ function toHash({ page, param }) {
 }
 
 /**
- * 앱 최상단을 감싸는 Provider. App.jsx 에서 한 번만 사용합니다.
+ * 화면 옮기기 기능을 사이트 전체에 깔아 주는 부분입니다. App.jsx 에서 한 번만 씁니다.
  *
  * @param {{ children: React.ReactNode }} props
  */
@@ -66,9 +67,9 @@ export function TransitionProvider({ children }) {
   );
 
   /**
-   * 다른 페이지로 이동합니다.
-   * @param {string} page 페이지 이름 (src/pages/index.js 에 등록된 key)
-   * @param {string | null} [param] 추가 정보 (예: 엔딩 id)
+   * 다른 화면으로 갑니다.
+   * @param {string} page 화면 이름 (src/pages/index.js 에 있는 이름)
+   * @param {string | null} [param] 덧붙일 정보 (예: 보여 줄 엔딩의 이름표)
    */
   const navigate = useCallback(
     (page, param = null) => {
@@ -82,7 +83,7 @@ export function TransitionProvider({ children }) {
     [runCurtain],
   );
 
-  // 브라우저 뒤로 가기 / 앞으로 가기
+  // 브라우저의 뒤로 가기·앞으로 가기 버튼을 눌렀을 때
   useEffect(() => {
     const onPop = () => runCurtain(() => setRoute(parseHash(window.location.hash)));
     window.addEventListener('popstate', onPop);
@@ -99,7 +100,7 @@ export function TransitionProvider({ children }) {
 }
 
 /**
- * 현재 페이지 정보와 이동 함수를 가져옵니다.
+ * 지금 열린 화면이 무엇인지, 그리고 다른 화면으로 가는 방법을 가져옵니다.
  *
  * @returns {{
  *   route: { page: string, param: string | null },

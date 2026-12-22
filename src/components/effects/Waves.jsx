@@ -1,9 +1,11 @@
 /**
- * 화면 아래에서 일렁이는 파도. 여러 겹의 SVG 가 서로 다른 속도로 흐릅니다.
+ * 화면 아래에서 일렁이는 파도. backgrounds.js 의 effects 에 waves: true 를 적은 배경에만 나옵니다.
+ * 여러 겹의 파도가 서로 다른 속도로 흐릅니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
  * @param {number} [props.layers=3] 파도 겹 수
- * @param {'surface' | 'dusk' | 'deep' | 'abyss'} [props.tone='surface']
+ * @param {'surface' | 'dusk' | 'deep' | 'abyss'} [props.tone='surface'] 파도 색감
  */
 export default function Waves({ layers = 3, tone = 'surface' }) {
   return (

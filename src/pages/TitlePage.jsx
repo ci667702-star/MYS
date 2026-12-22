@@ -7,17 +7,17 @@ import SceneBackground from '../components/effects/SceneBackground.jsx';
 import SafeImage from '../components/common/SafeImage.jsx';
 import Panel from '../components/common/Panel.jsx';
 
-/** 타이틀 화면. 문구는 site.js 의 title, 메뉴는 site.js 의 menu */
+/** 타이틀(첫) 화면. 글자는 src/data/site.js 의 title, 메뉴는 site.js 의 menu 에서 바꿉니다. */
 export default function TitlePage() {
   const { navigate } = useTransition();
   const t = site.title;
   const items = [{ page: 'story', label: t.startLabel }, ...site.menu.filter((m) => m.page !== 'story')];
   const [cursor, setCursor] = useState(0);
 
-  // 타이틀 배경에 bgm 이 있으면 재생 (브라우저 정책상 첫 클릭 전에는 안 날 수 있음)
+  // 타이틀 배경에 배경음(bgm)이 있으면 틉니다. 브라우저 규칙 때문에 화면을 한 번 누르기 전에는 소리가 안 날 수 있습니다
   useEffect(() => playBgm(backgrounds[t.background]?.bgm ?? undefined), [t.background]);
 
-  // ↑↓ + Enter 로 메뉴 고르기
+  // 키보드 ↑↓ 로 메뉴를 옮기고 Enter 로 고릅니다
   useEffect(() => {
     const onKey = (e) => {
       if (e.altKey) return;

@@ -6,12 +6,18 @@ import GameWindow from './components/common/GameWindow.jsx';
 import MenuBar from './components/common/MenuBar.jsx';
 import PageCurtain from './components/common/PageCurtain.jsx';
 
-/** 현재 주소에 맞는 페이지를 그립니다. 없는 주소면 타이틀로. */
+/*
+ * 사이트 전체의 뼈대입니다. 맨 위 메뉴 줄과, 지금 열려 있는 화면을 그립니다.
+ * 이 파일과 components, pages, hooks, utils, styles 폴더의 파일은 보통 고칠 필요가 없습니다.
+ * 글자, 그림, 이야기, 색은 전부 src/data 폴더에서 바꿉니다.
+ */
+
+/** 주소창의 주소(#/characters 같은 것)를 보고 알맞은 화면을 보여 줍니다. 모르는 주소면 타이틀 화면을 보여 줍니다. */
 function CurrentPage() {
   const { route, navigate } = useTransition();
   const Page = (pages[route.page] || pages.title).component;
 
-  // Alt + 단축키 글자로 메뉴 이동 (site.js 의 menu[].key)
+  // Alt 를 누른 채 메뉴 글자(site.js 의 menu 에 적은 key)를 누르면 그 화면으로 갑니다
   useEffect(() => {
     const onKey = (e) => {
       if (!e.altKey) return;

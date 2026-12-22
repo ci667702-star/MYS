@@ -4,23 +4,23 @@ import { settings } from '../data/settings.js';
 const PAUSE_CHARS = /[.,!?…。、~\n]/;
 
 /**
- * 대사를 한 글자씩 찍어 주는 Hook.
+ * 대사를 한 글자씩 찍어 보여 줍니다. 속도는 settings.js 의 typing 에서 바꿉니다.
  *
- * @param {string} text 표시할 전체 문장
+ * @param {string} text 보여 줄 문장 전체
  * @param {object} [options]
- * @param {number} [options.charsPerSecond] 1초에 찍을 글자 수 (기본: settings.typing)
- * @param {boolean} [options.instant] true 면 타이핑 없이 바로 전체 표시
- * @param {() => void} [options.onChar] 글자가 찍힐 때마다 호출 (효과음 등)
- * @param {unknown} [options.resetKey] 같은 문장이 연속될 때도 다시 타이핑하고 싶으면 바뀌는 값을 넘김
+ * @param {number} [options.charsPerSecond] 1초에 찍을 글자 수 (안 주면 settings.js 값)
+ * @param {boolean} [options.instant] true 면 한 글자씩 찍지 않고 한 번에 보여 줌 (빨리감기용)
+ * @param {() => void} [options.onChar] 글자가 하나 찍힐 때마다 할 일 (글자 소리 등)
+ * @param {unknown} [options.resetKey] 똑같은 문장이 두 번 연달아 나와도 처음부터 다시 찍게 하는 표시
  * @returns {{ shown: string, done: boolean, complete: () => void }}
- *   shown: 지금까지 찍힌 글자 / done: 다 찍혔는지 / complete(): 즉시 전체 표시
+ *   shown: 지금까지 찍힌 글자 / done: 다 찍혔는지 / complete(): 남은 글자를 한 번에 보여 줌
  */
 export function useTypewriter(text = '', options = {}) {
   const cps = options.charsPerSecond ?? settings.typing.charsPerSecond;
   const instant = options.instant || !cps;
-  const chars = Array.from(text); // 한글/이모지도 글자 단위로 안전하게 자르기
+  const chars = Array.from(text); // 한글이나 이모지도 한 글자씩 정확히 나눕니다
   const id = `${options.resetKey ?? ''}|${text}`;
-  // 진행도를 문장 id 와 함께 저장해, 문장이 바뀐 첫 프레임에 이전 진행도가 섞이지 않게 함
+  // 어느 문장을 몇 글자까지 찍었는지 함께 기억해서, 새 문장이 나올 때 앞 문장의 진행이 섞이지 않게 합니다
   const [progress, setProgress] = useState({ id, count: 0 });
   const onCharRef = useRef(options.onChar);
   onCharRef.current = options.onChar;
@@ -31,7 +31,7 @@ export function useTypewriter(text = '', options = {}) {
     let timer;
     const step = () => {
       i += 1;
-      // complete() 로 이미 전부 표시했다면 타이머를 멈춤
+      // 플레이어가 눌러서 이미 다 보여 줬다면 더 찍지 않고 멈춥니다
       let finished = false;
       setProgress((p) => {
         if (p.id === id && p.count === Infinity) {

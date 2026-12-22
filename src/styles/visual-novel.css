@@ -1,8 +1,9 @@
 /* ==================================================================
-   visual-novel.css — 스토리 화면 (옆 칸 / 장면 창 / 대사 창)
+   visual-novel.css — 이야기 화면 (옆 칸, 장면 창, 대사 창)의 모양
    ------------------------------------------------------------------
+   이 파일은 보통 고칠 필요가 없습니다.
    옆 칸 위치·너비, 대사 창 높이는 src/data/site.js 의 layout 에서 바꿉니다.
-   (여기서는 그 값을 --side-w, --text-h 로 받아 씁니다)
+   (site.js 의 숫자가 여기 --side-w, --text-h 라는 이름으로 들어옵니다)
    ================================================================== */
 
 .vn {
@@ -138,7 +139,7 @@
 /* ---------------- 장면 창 ---------------- */
 
 .vn-scene .panel__body {
-  container-type: size; /* 캐릭터 크기를 창 높이 기준(cqh)으로 계산 */
+  container-type: size; /* 캐릭터 크기를 장면 창 높이에 맞추기 위한 설정 (cqh = 창 높이의 1%) */
 }
 .vn-scene__world {
   position: absolute;
@@ -157,7 +158,7 @@
   bottom: 0;
   width: calc(62cqh * var(--scale, 1));
   height: calc(98cqh * var(--scale, 1));
-  margin-left: calc(-31cqh * var(--scale, 1)); /* 너비의 절반만큼 당겨 가운데 정렬 */
+  margin-left: calc(-31cqh * var(--scale, 1)); /* 캐릭터 가운데가 정한 자리에 오도록 너비 절반만큼 당김 */
   translate: 0 var(--offset-y, 0);
 }
 .stage__slot > div {
@@ -222,7 +223,7 @@
   font-size: 11px;
 }
 
-/* CG */
+/* 이벤트 그림 (CG) */
 .cg-layer {
   position: absolute;
   inset: 0;

@@ -1,18 +1,17 @@
-/**
- * 에셋 경로 해석기
+/*
+ * 그림·소리 파일 찾기
  * ------------------------------------------------------------------
- * 데이터 파일에서는 이미지/사운드 경로를 "문자열"로만 적습니다.
- *   예) 'characters/char1/default.png'  →  src/assets/characters/char1/default.png
+ * data 파일에는 그림과 소리 파일의 위치를 글자로만 적습니다.
+ *   예) 'characters/char1/default.png'  →  src/assets/characters/char1/default.png 파일
  *
- * Vite의 import.meta.glob 으로 src/assets 안의 모든 파일을 미리 등록해 두고,
- * 문자열 경로를 실제 빌드 URL로 바꿔 줍니다. 그래서 data 파일에서 import 문을
- * 쓰지 않아도 되고, 파일을 assets 폴더에 넣기만 하면 바로 사용할 수 있습니다.
+ * src/assets 폴더 안의 파일을 미리 전부 찾아 두었다가, 적어 둔 위치를 보고 맞는 파일을 연결합니다.
+ * 그래서 파일을 assets 폴더에 넣고 위치만 적으면 바로 쓸 수 있습니다.
  *
- * 지원하는 경로 형식
- *  - 'characters/char1/smile.png'      : src/assets 기준 상대 경로 (권장)
- *  - 'src/assets/characters/...'      : 앞부분은 자동으로 잘라냅니다
- *  - '/images/foo.png'                : public 폴더의 파일
- *  - 'https://...' / 'data:...'       : 외부 URL 그대로 사용
+ * 이렇게 적을 수 있습니다
+ *  - 'characters/char1/smile.png'      : src/assets 뒤부터 적기 (권장)
+ *  - 'src/assets/characters/...'      : 앞부분까지 적어도 알아서 처리합니다
+ *  - '/images/foo.png'                : public 폴더 안의 파일
+ *  - 'https://...'                    : 인터넷 주소 그대로
  */
 
 const modules = import.meta.glob(
@@ -20,7 +19,7 @@ const modules = import.meta.glob(
   { eager: true, query: '?url', import: 'default' },
 );
 
-/** @type {Record<string, string>} 'characters/char1/smile.png' → 실제 URL */
+/** @type {Record<string, string>} 적어 둔 위치 → 실제로 쓰는 파일 주소 */
 const assetTable = {};
 for (const [key, url] of Object.entries(modules)) {
   assetTable[key.replace('../assets/', '')] = url;
@@ -29,11 +28,11 @@ for (const [key, url] of Object.entries(modules)) {
 const warned = new Set();
 
 /**
- * 데이터 파일에 적힌 경로 문자열을 실제로 쓸 수 있는 URL로 바꿉니다.
- * 파일이 없으면 null을 돌려주므로, 호출하는 쪽에서 대체 화면을 보여 주면 됩니다.
+ * data 파일에 적은 파일 위치를 실제로 쓸 수 있는 주소로 바꿉니다.
+ * 파일이 없으면 null(없음)을 돌려주고, 그러면 화면은 대신할 모양을 보여 줍니다.
  *
- * @param {string | null | undefined} path 데이터 파일에 적은 경로
- * @returns {string | null} 사용할 수 있는 URL, 없으면 null
+ * @param {string | null | undefined} path data 파일에 적은 파일 위치
+ * @returns {string | null} 쓸 수 있는 주소. 파일이 없으면 null
  */
 export function resolveAsset(path) {
   if (!path || typeof path !== 'string') return null;
@@ -52,9 +51,9 @@ export function resolveAsset(path) {
 }
 
 /**
- * 여러 이미지를 미리 불러와 장면 전환 시 깜빡임을 줄입니다.
+ * 곧 쓸 그림들을 미리 불러와서, 장면이 바뀔 때 그림이 늦게 뜨며 깜빡이는 것을 줄입니다.
  *
- * @param {Array<string | null | undefined>} paths 데이터 파일 경로 목록
+ * @param {Array<string | null | undefined>} paths 미리 불러올 그림 위치들
  */
 export function preloadImages(paths) {
   paths.forEach((p) => {

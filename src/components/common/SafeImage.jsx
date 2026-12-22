@@ -2,15 +2,16 @@ import { useEffect, useState } from 'react';
 import { resolveAsset } from '../../utils/assets.js';
 
 /**
- * 이미지가 없거나 불러오기에 실패해도 화면이 깨지지 않는 <img>.
- * 데이터 파일의 경로 문자열을 그대로 넘기면 됩니다.
+ * 그림이 없거나 경로가 틀려도 화면이 깨지지 않게 그림을 보여 줍니다.
+ * data 파일에 적은 그림 위치를 그대로 넘기면 됩니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {string | null | undefined} props.src 데이터 파일 경로 (src/assets 기준)
- * @param {string} [props.alt] 대체 텍스트
- * @param {React.ReactNode} [props.fallback] 이미지가 없을 때 대신 보여 줄 요소 (없으면 아무것도 표시 안 함)
- * @param {string} [props.className]
- * @param {object} [props.style]
+ * @param {string | null | undefined} props.src 그림 위치 (src/assets 뒤부터)
+ * @param {string} [props.alt] 그림이 안 보일 때나 화면 읽기 프로그램이 읽을 설명
+ * @param {React.ReactNode} [props.fallback] 그림이 없을 때 대신 보여 줄 것 (없으면 아무것도 안 보임)
+ * @param {string} [props.className] 꾸밈용 이름 (스타일 파일에서 씀)
+ * @param {object} [props.style] 바로 적는 꾸밈
  */
 export default function SafeImage({ src, alt = '', fallback = null, className, style, ...rest }) {
   const url = resolveAsset(src);

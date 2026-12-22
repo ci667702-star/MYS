@@ -1,41 +1,35 @@
-/**
+/*
  * ==================================================================
  *  relationship.js — 관계 화면
  * ==================================================================
  *  두 캐릭터의 관계를 소개하는 화면입니다.
- *  필요 없으면 site.js 의 menu 에서 'relationship' 줄을 지우세요.
- *  비워 둔 항목은 화면에서 자리째 사라집니다.
- *
- *  pair          두 캐릭터 id [왼쪽, 오른쪽] (characters.js)
- *  title         관계 이름
- *  subtitle      제목 아래 한 줄
- *  intro         소개 글 (줄바꿈 가능)
- *  heroImage     (선택) 두 사람 그림. 없으면 두 스탠딩을 나란히
- *  keywords      관계를 나타내는 단어들
- *
- *  thoughts      서로에 대한 생각 [{ from, to, text }]  (from / to 는 캐릭터 id)
- *
- *  episodes      일화 목록. 왼쪽 목록에서 골라 읽음
- *    title         일화 제목
- *    illustration  (선택) 그림
- *    text          본문 (줄바꿈 가능)
- *    dialogue      (선택) 짧은 대화 [{ speaker: 캐릭터 id, text }]
+ *  이 화면이 필요 없으면 site.js 의 menu 에서 'relationship' 줄을 지우세요.
+ *  비워 둔 항목은 화면에서 자리째 사라지니, 쓰고 싶은 것만 채우면 됩니다.
+ *  여러 줄로 쓰고 싶은 글은 ' ' 대신 ` ` 로 감싸세요.
  * ==================================================================
  */
 
 export const relationship = {
-  pair: ['char1', 'char2'],
-  title: '',
-  subtitle: '',
-  intro: '',
-  heroImage: '',
-  keywords: [],
+  pair: ['char1', 'char2'], // 관계의 두 사람 (characters.js 의 이름표) [왼쪽, 오른쪽]
+  title: '', // 관계 이름
+  subtitle: '', // 관계 이름 아래 작은 한 줄
+  intro: '', // 소개 글
+  heroImage: '', // 두 사람이 함께 있는 그림 경로. 없으면 두 사람의 서 있는 그림을 나란히 보여 줍니다
+  keywords: [], // 관계를 나타내는 단어들.  예) ['소꿉친구', '라이벌']
 
+  // 서로에 대해 생각하는 것 (두 칸)
+  //  from : 생각하는 사람 / to : 상대 / text : 생각 내용. text 가 비면 그 칸은 안 나옵니다
   thoughts: [
     { from: 'char1', to: 'char2', text: '' },
     { from: 'char2', to: 'char1', text: '' },
   ],
 
+  // 일화 목록. 왼쪽 목록에서 골라 읽습니다.
+  // 일화를 추가하려면 { ... }, 덩어리를 복사해서 붙여 넣으세요.
+  //  title        : 일화 제목
+  //  text         : 본문
+  //  dialogue     : 짧은 대화.  예) [{ speaker: 'char1', text: '안녕' }, { speaker: 'char2', text: '응' }]
+  //  illustration : (필요할 때만) 일화 그림 경로
   episodes: [
     {
       title: '첫 번째 일화',

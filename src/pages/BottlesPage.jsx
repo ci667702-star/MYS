@@ -6,7 +6,7 @@ import Panel from '../components/common/Panel.jsx';
 import Bottle from '../components/memories/Bottle.jsx';
 import LetterModal from '../components/memories/LetterModal.jsx';
 
-/** 문자열로 0~1 사이의 고정된 난수를 만듭니다 (새로고침해도 병 위치가 같도록). */
+/** 편지 이름표로 0~1 사이 숫자를 만듭니다. 같은 이름표면 늘 같은 숫자라서, 새로고침해도 병이 같은 자리에 놓입니다. */
 function seeded(str, salt = 0) {
   let h = 2166136261 ^ salt;
   for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
@@ -14,9 +14,10 @@ function seeded(str, salt = 0) {
 }
 
 /**
- * 병 위치를 자동으로 계산합니다. position 이 적힌 병은 그 값을 그대로 씁니다.
- * @param {Array<object>} list 화면에 보일 병 목록
- * @returns {Array<{ x: number, y: number }>}
+ * 병들을 화면에 고르게 흩어 놓을 자리를 정합니다.
+ * memories.js 에서 position 을 직접 적은 병은 그 자리에 둡니다.
+ * @param {Array<object>} list 지금 보일 병들
+ * @returns {Array<{ x: number, y: number }>} 병마다의 자리 (왼쪽 위 0, 오른쪽 아래 100)
  */
 function layoutBottles(list) {
   const cols = Math.min(4, Math.max(1, list.length));
@@ -35,7 +36,7 @@ function layoutBottles(list) {
 
 const fill = (tpl, n) => tpl.replace('{n}', n);
 
-/** 편지 화면. 병과 편지 내용은 data/memories.js */
+/** 편지 화면. 병과 편지 내용은 src/data/memories.js 에서 바꿉니다. */
 export default function BottlesPage() {
   const [filter, setFilter] = useState('all');
   const [opened, setOpened] = useState(null);

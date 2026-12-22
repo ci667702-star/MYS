@@ -9,11 +9,13 @@ import BottleSVG from './BottleSVG.jsx';
 import { paperTheme } from '../../data/theme.js';
 
 /**
- * 유리병을 열었을 때의 팝업. 병이 흔들리며 마개가 열리고, 종이 창(편지)이 펼쳐집니다.
+ * 병을 눌렀을 때 뜨는 편지 창. 병이 흔들리며 열린 뒤 종이 색 창에 편지가 펼쳐집니다.
+ * Esc 키나 바깥을 누르면 닫힙니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {object | null} props.bottle 열린 병 (null 이면 닫힘)
- * @param {() => void} props.onClose
+ * @param {object | null} props.bottle 연 병의 편지 (없으면 닫힘)
+ * @param {() => void} props.onClose 닫을 때 할 일
  */
 export default function LetterModal({ bottle, onClose }) {
   useEffect(() => {

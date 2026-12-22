@@ -1,10 +1,12 @@
 /**
- * 스탠딩 이미지가 없을 때 보여 주는 빈 자리. 캐릭터 색의 단색 실루엣 + 이름.
+ * 캐릭터 그림이 아직 없을 때 대신 보여 주는 사람 모양.
+ * 캐릭터 색으로 칠한 단순한 모양 위에 이름이 적힙니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {string} [props.name] 표시할 이름
- * @param {string} [props.color] 실루엣 색 (없으면 테마의 dim 색)
- * @param {string} [props.expression] 표정 이름 (개발 중에만 작게 표시)
+ * @param {string} [props.name] 모양 위에 적을 이름
+ * @param {string} [props.color] 모양 색 (없으면 테마의 흐린 글자 색)
+ * @param {string} [props.expression] 표정 이름 (작업 중에만 작게 보임)
  */
 export default function CharacterPlaceholder({ name = '', color, expression }) {
   return (

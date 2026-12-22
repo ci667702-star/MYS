@@ -15,12 +15,13 @@ const TINTS = {
 };
 
 /**
- * 배경 id 하나로 바탕색 + 이미지 + (켜 둔 경우) 바다 연출을 그립니다.
- * 배경 id 가 바뀌면 이전 배경 위로 새 배경이 서서히 겹쳐집니다.
- * 이미지가 비어 있으면 개발 중에만 구석에 필요한 파일 안내가 보입니다.
+ * 배경 이름 하나로 바탕색, 그림, (켜 둔 경우) 물속 효과를 그립니다.
+ * 배경이 바뀌면 앞 배경 위로 새 배경이 서서히 겹쳐집니다.
+ * 그림이 비어 있으면 작업 중(npm run dev)에만 구석에 채울 곳이 적힌 안내가 보입니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {string} props.id backgrounds.js 의 배경 id
+ * @param {string} props.id 배경 이름표 (backgrounds.js)
  */
 export default function SceneBackground({ id }) {
   const key = backgrounds[id] ? id : fallbackBackground;

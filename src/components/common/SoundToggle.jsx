@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react';
 import { isMuted, setMuted, subscribeMuted } from '../../utils/audio.js';
 import { site } from '../../data/site.js';
 
-/** 사운드 켜기/끄기 버튼. 문구는 site.js 의 ui.sound / ui.soundOff */
+/**
+ * 소리 켜기·끄기 버튼. 버튼 글자는 site.js 의 ui.sound, ui.soundOff 에서 바꿉니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
+ */
 export default function SoundToggle({ className = '' }) {
   const [muted, setState] = useState(isMuted());
   useEffect(() => subscribeMuted(setState), []);

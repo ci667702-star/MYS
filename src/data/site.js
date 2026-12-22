@@ -1,36 +1,38 @@
-/**
+/*
  * ==================================================================
- *  site.js — 화면 문구 / 메뉴 / 화면 배치
+ *  site.js — 화면에 보이는 글자, 메뉴, 창 배치
  * ==================================================================
- *  화면에 보이는 UI 문구(버튼, 창 이름, 안내)는 전부 여기 있습니다.
- *  JSX 코드 안에는 문구를 직접 적지 않습니다.
+ *  버튼 이름, 창 이름, 안내 문구처럼 화면에 보이는 글자는 전부 여기서 바꿉니다.
  *
- *  menu 에서 줄을 지우면 그 화면이 메뉴에서 사라집니다 (예: 편지 화면이 필요 없을 때).
- *  menu[].page 는 아래 중 하나 (src/pages/index.js 에 등록된 화면)
- *    'story' | 'bottles' | 'characters' | 'relationship' | 'endings'
+ *  고치는 법
+ *   - 따옴표 ' ' 안의 글자만 바꾸세요.  예) home: '타이틀로'  →  home: '처음 화면'
+ *   - 왼쪽 이름(home:)과 줄 끝의 쉼표(,)는 지우면 안 됩니다.
+ *   - 비워 두고 싶으면 따옴표만 남기세요.  예) sub: ''
  * ==================================================================
  */
 
 export const site = {
-  /** 브라우저 탭 제목 */
+  // 브라우저 탭에 보이는 제목
   documentTitle: '제목 없음',
 
-  /** 타이틀 화면 */
+  // 타이틀(첫) 화면
   title: {
-    main: '제목 없음', // 큰 제목 (메뉴 바 왼쪽에도 표시)
-    sub: '', // 제목 아래 한 줄. 비우면 숨김
-    menuTitle: '메뉴', // 메뉴 창 이름
-    startLabel: '처음부터', // 첫 번째 메뉴 (스토리 시작)
-    background: 'sea', // backgrounds.js 의 id
-    logo: '', // 제목 대신 로고 그림을 쓰려면 경로 (예: 'illustrations/logo.png')
+    main: '제목 없음', // 큰 제목. 화면 맨 위 메뉴 줄 왼쪽에도 나옵니다
+    sub: '', // 제목 아래 작은 한 줄. 비우면 안 나옵니다
+    menuTitle: '메뉴', // 메뉴 창의 이름
+    startLabel: '처음부터', // 메뉴 첫 줄 (누르면 이야기가 처음부터 시작)
+    background: 'sea', // 타이틀 화면 배경. backgrounds.js 에 있는 배경 이름을 적습니다
+    logo: '', // 글자 제목 대신 로고 그림을 쓰려면 그림 경로 (예: 'illustrations/logo.png')
   },
 
-  /**
-   * 메뉴 바 / 타이틀 메뉴
-   *  page  이동할 화면
-   *  label 메뉴에 보이는 이름
-   *  key   단축키 글자. 메뉴에 (S) 처럼 표시되고 Alt + 글자로 이동. 비우면 단축키 없음
-   */
+  // 메뉴 (화면 맨 위 줄과 타이틀 화면 메뉴에 나옵니다)
+  //  page  : 어느 화면으로 갈지. 아래 다섯 가지 중 하나만 쓸 수 있습니다. 바꾸지 마세요
+  //          'story' 이야기 / 'bottles' 편지 / 'characters' 인물 / 'relationship' 관계 / 'endings' 엔딩 목록
+  //  label : 메뉴에 보이는 이름. 마음대로 바꿔도 됩니다
+  //  key   : 단축키 글자. 키보드에서 Alt 를 누른 채 이 글자를 누르면 그 화면으로 갑니다. 필요 없으면 ''
+  //
+  //  필요 없는 화면은 그 줄을 통째로 지우면 메뉴에서 사라집니다.
+  //  줄 순서를 바꾸면 메뉴 순서도 바뀝니다.
   menu: [
     { page: 'story', label: '이야기', key: 'S' },
     { page: 'bottles', label: '편지', key: 'B' },
@@ -39,68 +41,61 @@ export const site = {
     { page: 'endings', label: '엔딩', key: 'E' },
   ],
 
-  /** 스토리 화면 */
+  // 이야기 화면
   story: {
-    statusTitle: '상태',
-    commandTitle: '명령',
-    choiceTitle: '선택', // 선택지가 나올 때 이름표 자리
-    narratorTitle: '', // 나레이션일 때 얼굴 창 이름 (비우면 이름 칸 숨김)
-    /**
-     * 상태 창에 보여 줄 변수 (story.js 의 initialVariables 이름)
-     *  type 'gauge' 칸 채우기 (max 필요) / 'number' 숫자 / 'text' 글자 그대로
-     *  hidden: true 면 숨김 (플레이어에게 비밀로 할 변수)
-     *  비워 두면 ( status: [] ) 장소만 보입니다.
-     */
+    statusTitle: '상태', // 왼쪽 위 상태 창의 이름
+    commandTitle: '명령', // 버튼(기록·자동·빨리감기)이 모인 창의 이름
+    choiceTitle: '선택', // 선택지가 나올 때 이름 자리에 보이는 글자
+    narratorTitle: '', // 나레이션일 때 얼굴 창에 보이는 이름. 비우면 이름 칸이 안 나옵니다
+
+    // 상태 창에 보여 줄 숫자들 (story.js 의 initialVariables 에 만든 이름을 씁니다)
+    //  label  : 화면에 보이는 이름
+    //  var    : story.js 에서 만든 이름 (똑같이 적어야 합니다)
+    //  type   : 'gauge' 칸 채우기 ■■□□□ (max 에 칸 수) / 'number' 숫자 그대로 / 'text' 글자 그대로
+    //  hidden : true 로 적으면 화면에 안 보입니다 (플레이어에게 비밀로 할 때)
+    //  아무것도 보이기 싫으면 status: [] 로 비우세요. 장소 이름만 나옵니다.
     status: [{ label: '점수', var: 'score', type: 'gauge', max: 5 }],
   },
 
-  /**
-   * 화면 배치. 숫자는 px (게임 창은 1280×800)
-   *  side       스토리 화면 옆 칸 위치: 'left' | 'right' | 'none'(옆 칸 없이 장면 창을 넓게)
-   *  sideWidth  옆 칸 너비
-   *  sidePanels 옆 칸에 넣을 창과 순서: 'status' 상태, 'commands' 명령, 'portrait' 얼굴
-   *  textHeight 대사 창 높이
-   *  namePlate  이름 표시 방식
-   *             'inline'   대사 첫 줄에 【이름】
-   *             'bar'      대사 창 타이틀 바에 이름
-   *             'none'     대사 창에는 이름을 안 씀 (얼굴 창 이름만)
-   */
+  // 이야기 화면의 창 배치 (숫자 단위는 화면 점 하나. 게임 화면 전체는 가로 1280, 세로 800)
   layout: {
-    side: 'left',
-    sideWidth: 248,
-    sidePanels: ['status', 'commands', 'portrait'],
-    textHeight: 212,
-    namePlate: 'inline',
+    side: 'left', // 옆 칸 위치: 'left' 왼쪽 / 'right' 오른쪽 / 'none' 옆 칸 없이 그림을 크게
+    sideWidth: 248, // 옆 칸 너비
+    sidePanels: ['status', 'commands', 'portrait'], // 옆 칸에 넣을 창과 순서. 빼면 그 창이 사라집니다
+    //                                                'status' 상태 / 'commands' 버튼 / 'portrait' 얼굴
+    textHeight: 212, // 아래 대사 창 높이
+    namePlate: 'inline', // 말하는 사람 이름을 어디에 쓸지
+    //                      'inline' 대사 첫 줄에 【이름】 / 'bar' 대사 창 맨 위 띠에 / 'none' 안 씀
   },
 
-  /** 화면 곳곳의 버튼 / 안내 문구 */
+  // 여러 화면에 나오는 버튼과 안내 문구
   ui: {
     home: '타이틀로',
-    log: '기록',
-    auto: '자동',
+    log: '기록', // 지난 대사 다시 보기 버튼
+    auto: '자동', // 대사가 저절로 넘어가는 버튼
     skip: '빨리감기',
     close: '닫기',
-    logTitle: '대사 기록',
-    logEmpty: '지나온 대사가 여기 쌓입니다.',
-    narrator: '', // 대사 창에서 나레이션의 이름 (비우면 이름 없이)
-    unknownSpeaker: '???',
+    logTitle: '대사 기록', // 기록 창의 이름
+    logEmpty: '지나온 대사가 여기 쌓입니다.', // 기록이 아직 없을 때
+    narrator: '', // 나레이션일 때 대사 창에 보이는 이름. 비우면 이름 없이 나옵니다
+    unknownSpeaker: '???', // 이름을 모르는 사람의 이름표
     sound: '소리 켬',
     soundOff: '소리 끔',
-    clickToContinue: '클릭해서 계속',
+    clickToContinue: '클릭해서 계속', // 화면에는 ▼ 로 보이고, 화면 읽기 프로그램이 읽는 글자입니다
   },
 
-  /** 편지 화면 */
+  // 편지 화면
   bottles: {
-    title: '편지',
-    filterTitle: '보낸 사람',
+    title: '편지', // 병이 떠 있는 창의 이름
+    filterTitle: '보낸 사람', // 왼쪽 목록 창의 이름
     allLabel: '전체',
     hint: '병을 누르면 편지가 열립니다.',
-    countLabel: '{n}통', // {n} 자리에 개수
+    countLabel: '{n}통', // 편지 개수. {n} 자리에 숫자가 들어갑니다
     empty: '아직 편지가 없습니다.',
-    background: 'sea',
+    background: 'sea', // 배경 이름 (backgrounds.js)
   },
 
-  /** 인물 화면 */
+  // 인물 화면
   characters: {
     title: '인물',
     profileTitle: '소개',
@@ -110,19 +105,19 @@ export const site = {
     background: 'sea',
   },
 
-  /** 관계 화면 */
+  // 관계 화면
   relationship: {
     title: '관계',
     episodesTitle: '일화',
-    thoughtTitle: '{from}의 시선', // {from} {to} 자리에 캐릭터 이름
+    thoughtTitle: '{from}의 시선', // {from} 자리에 생각하는 사람, {to} 자리에 상대 이름이 들어갑니다
     background: 'sea',
   },
 
-  /** 엔딩 화면 / 엔딩 목록 */
+  // 엔딩 화면과 엔딩 목록 화면
   endings: {
     title: '엔딩',
-    sub: '', // 목록 위 한 줄 설명. 비우면 숨김
-    locked: '???',
+    sub: '', // 목록 위 설명 한 줄. 비우면 안 나옵니다
+    locked: '???', // 아직 못 본 엔딩의 제목 자리
     lockedHint: '아직 보지 못한 엔딩입니다.',
     replay: '다시 보기',
     toTitle: '타이틀로',
@@ -130,9 +125,9 @@ export const site = {
     restart: '처음부터',
     background: 'sea',
     resetLabel: '기록 지우기',
-    resetConfirm: '본 엔딩 기록을 모두 지울까요?',
+    resetConfirm: '본 엔딩 기록을 모두 지울까요?', // 기록 지우기 전에 묻는 말
   },
 
-  /** 타이틀 화면 아래 한 줄. 비우면 숨김 */
+  // 타이틀 화면 맨 아래 작은 한 줄 (만든 사람 이름 등). 비우면 안 나옵니다
   credits: '',
 };

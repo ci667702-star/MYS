@@ -3,11 +3,12 @@ import { settings } from '../../data/settings.js';
 import { baseThemeStyle } from '../../utils/theme.js';
 
 /**
- * 고정 크기(기본 1280×800)의 "게임 창". 브라우저 크기에 맞춰 통째로 확대·축소됩니다.
- * 덕분에 모든 화면을 픽셀 단위로 배치할 수 있고, 어떤 화면에서도 같은 구도로 보입니다.
- * 사이트 기본 테마(theme.js)의 색도 여기서 깔립니다.
+ * 게임 화면 전체를 담는 틀 (기본 가로 1280, 세로 800).
+ * 브라우저 창 크기에 맞춰 통째로 늘어나고 줄어들어서, 어느 화면에서 봐도 배치가 똑같습니다.
+ * 사이트 기본 색(theme.js 의 defaultTheme)도 여기서 칠합니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
- * @param {{ children: React.ReactNode }} props
+ * @param {{ children: React.ReactNode }} props 안에 들어갈 화면
  */
 export default function GameWindow({ children }) {
   const { width, height } = settings.screen;

@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
 
 /**
- * 대사의 effect 값에 따라 화면 전체에 한 번 재생되는 효과.
- * (흔들림 'shake' 은 VisualNovelPlayer 가 화면 자체에 클래스를 붙여 처리합니다.)
+ * 대사에 effect 를 적으면 화면 전체에 한 번 나오는 효과 ('flash' 번쩍, 'dark' 어두워짐, 'ripple' 물결).
+ * ('shake' 흔들림은 이야기 화면 쪽에서 따로 처리합니다)
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {{ type: string, key: number } | null} props.effect 엔진 state.effect
+ * @param {{ type: string, key: number } | null} props.effect 지금 낼 효과
  */
 export default function ScreenEffect({ effect }) {
   return (

@@ -11,10 +11,10 @@ import SafeImage from '../components/common/SafeImage.jsx';
 import Panel from '../components/common/Panel.jsx';
 
 /**
- * 엔딩 화면. 1) 엔딩 대사를 비주얼 노벨로 재생 → 2) 엔딩 카드(그림 + 제목 + 마무리 글)
- * 어떤 엔딩인지는 주소(#/ending/엔딩id)로 정해집니다. 내용은 data/endings.js
+ * 엔딩 화면. 먼저 엔딩 대사를 이야기 화면처럼 보여 주고, 대사가 끝나면 엔딩 카드(그림, 제목, 마무리 글)를 띄웁니다.
+ * 어떤 엔딩을 보여 줄지는 주소 끝(#/ending/엔딩 이름표)으로 정해집니다. 내용은 src/data/endings.js 에서 바꿉니다.
  *
- * @param {{ param: string | null }} props param = 엔딩 id
+ * @param {{ param: string | null }} props param = 보여 줄 엔딩의 이름표
  */
 export default function EndingPage({ param }) {
   const { navigate } = useTransition();

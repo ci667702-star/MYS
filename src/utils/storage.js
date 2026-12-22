@@ -3,7 +3,7 @@ import { settings } from '../data/settings.js';
 const KEY = `${settings.storageKey}:endings`;
 
 /**
- * 지금까지 도달한 엔딩 id 목록을 가져옵니다.
+ * 플레이어가 지금까지 본 엔딩의 이름표 목록을 가져옵니다. (브라우저에 저장되어 있습니다)
  * @returns {string[]}
  */
 export function getUnlockedEndings() {
@@ -16,15 +16,15 @@ export function getUnlockedEndings() {
 }
 
 /**
- * 엔딩을 달성 목록에 기록합니다.
- * @param {string} id 엔딩 id
+ * 엔딩을 "봤음"으로 기록합니다.
+ * @param {string} id 엔딩 이름표
  */
 export function unlockEnding(id) {
   const list = getUnlockedEndings();
   if (!list.includes(id)) localStorage.setItem(KEY, JSON.stringify([...list, id]));
 }
 
-/** 엔딩 달성 기록을 모두 지웁니다. */
+/** 본 엔딩 기록을 모두 지웁니다. (엔딩 목록의 "기록 지우기" 버튼) */
 export function resetEndings() {
   localStorage.removeItem(KEY);
 }

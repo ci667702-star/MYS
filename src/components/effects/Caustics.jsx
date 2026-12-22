@@ -1,4 +1,4 @@
-/** 물 속에서 일렁이는 빛 무늬(코스틱). SVG 필터로 만든 노이즈가 천천히 흐릅니다. */
+/** 물속에서 일렁이는 빛 무늬. backgrounds.js 의 effects 에 caustics: true 를 적은 배경에만 나옵니다. (고칠 필요 없음) */
 export default function Caustics() {
   return (
     <div className="caustics" aria-hidden>

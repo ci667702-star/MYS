@@ -2,31 +2,31 @@ import { useCallback, useMemo, useReducer } from 'react';
 import { characters } from '../data/characters.js';
 import { endings } from '../data/endings.js';
 
-/**
+/*
  * ==================================================================
- *  스토리 엔진
+ *  이야기 진행기
  * ==================================================================
- *  story.js / endings.js 의 데이터를 읽어 "지금 화면에 무엇이 보여야 하는지"를
- *  계산합니다. UI 컴포넌트는 이 엔진의 state 만 보고 그림을 그립니다.
+ *  story.js 와 endings.js 에 적은 내용을 한 줄씩 읽으면서
+ *  "지금 화면에 무엇이 보여야 하는지"를 정하는 부분입니다. 고칠 필요가 없습니다.
  *
- *  - 장면(scene) / 대사(line) / 선택지(choice)는 모두 id 로 연결됩니다.
- *  - 무대(stage) 위 캐릭터, 배경, CG, 변수, 대사 기록(backlog)을 관리합니다.
- *  - 장면이 끝나면 choices → ending → next 순서로 다음 행동을 결정합니다.
+ *  - 장면, 대사, 선택지는 이름표로 서로 이어집니다.
+ *  - 무대에 선 캐릭터, 배경, 이벤트 그림, 기억해 둔 숫자, 지난 대사 기록을 들고 있습니다.
+ *  - 장면의 대사가 끝나면 선택지 → 엔딩 → 다음 장면 순서로 확인해서 다음에 할 일을 정합니다.
  * ==================================================================
  */
 
-/** 위치 이름 목록 (CSS 의 .stage-slot--{position} 과 짝을 이룹니다) */
+/** 캐릭터가 설 수 있는 자리 이름 (왼쪽부터) */
 export const STAGE_POSITIONS = ['far-left', 'left', 'center', 'right', 'far-right'];
 
 const toArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
 /**
- * 조건 함수(if)를 안전하게 실행합니다. 데이터에 실수가 있어도 화면이 멈추지 않도록
- * 에러가 나면 false 로 취급합니다.
+ * data 파일에 적은 조건(if)이 맞는지 확인합니다.
+ * 조건을 잘못 적었더라도 화면이 멈추지 않도록, 문제가 생기면 "안 맞음"으로 칩니다.
  *
- * @param {((vars: object) => boolean) | undefined} condition 데이터에 적힌 if 함수
- * @param {object} variables 현재 변수
- * @returns {boolean}
+ * @param {((vars: object) => boolean) | undefined} condition 적어 둔 조건. 없으면 늘 맞음
+ * @param {object} variables 지금 기억하고 있는 숫자들
+ * @returns {boolean} 조건이 맞으면 true
  */
 export function checkCondition(condition, variables) {
   if (typeof condition !== 'function') return true;
@@ -39,11 +39,11 @@ export function checkCondition(condition, variables) {
 }
 
 /**
- * next / 선택지 next 의 값(문자열 또는 조건 분기 배열)을 실제 목적지로 바꿉니다.
+ * next 에 적은 것(장면 이름표 하나, 또는 조건별 목록)을 보고 실제로 갈 곳을 정합니다.
  *
- * @param {string | Array<object> | object | undefined} target 데이터에 적힌 이동 정보
- * @param {object} variables 현재 변수
- * @returns {{ scene?: string, ending?: string } | null} 목적지. 없으면 null
+ * @param {string | Array<object> | object | undefined} target data 파일에 적은 next
+ * @param {object} variables 지금 기억하고 있는 숫자들
+ * @returns {{ scene?: string, ending?: string } | null} 갈 장면이나 엔딩. 갈 곳이 없으면 null
  */
 export function resolveTarget(target, variables) {
   if (!target) return null;
@@ -60,12 +60,12 @@ export function resolveTarget(target, variables) {
 }
 
 /**
- * 엔딩 id 를 확정합니다. 'auto' 면 endings.js 를 위에서부터 보며 condition 이
- * 처음으로 맞는 엔딩을 고릅니다 (condition 이 없는 엔딩은 '그 외 전부').
+ * 어느 엔딩으로 갈지 정합니다. 'auto' 라고 적혀 있으면 endings.js 를 위에서부터 보면서
+ * condition 이 처음 맞는 엔딩을 고릅니다. (condition 이 없는 엔딩은 "나머지 전부")
  *
- * @param {string} id 데이터에 적힌 엔딩 id 또는 'auto'
- * @param {object} variables 현재 변수
- * @returns {string | null} 엔딩 id. 맞는 엔딩이 하나도 없으면 null
+ * @param {string} id data 파일에 적은 엔딩 이름표, 또는 'auto'
+ * @param {object} variables 지금 기억하고 있는 숫자들
+ * @returns {string | null} 갈 엔딩의 이름표. 맞는 엔딩이 하나도 없으면 null
  */
 export function resolveEnding(id, variables) {
   if (id !== 'auto') return id;
@@ -74,18 +74,18 @@ export function resolveEnding(id, variables) {
   return hit ? hit[0] : null;
 }
 
-/** 엔딩 결과 state 를 만듭니다. */
+/** "이야기가 끝났고, 이 엔딩으로 간다"는 상태를 만듭니다. */
 function toEnding(state, id) {
   const resolved = resolveEnding(id, state.variables);
   return { ...state, phase: 'end', result: resolved ? { type: 'ending', id: resolved } : { type: 'finished' } };
 }
 
 /**
- * 선택지의 add / set 을 변수에 적용합니다.
+ * 선택지나 대사에 적은 add(더하기)와 set(정하기)을 기억해 둔 숫자에 반영합니다.
  *
- * @param {object} variables 현재 변수
- * @param {{ add?: object, set?: object }} source add / set 을 가진 객체 (선택지 또는 대사)
- * @returns {object} 새 변수 객체
+ * @param {object} variables 지금 기억하고 있는 숫자들
+ * @param {{ add?: object, set?: object }} source add, set 이 적힌 선택지나 대사
+ * @returns {object} 바뀐 뒤의 숫자들
  */
 export function applyVariables(variables, source) {
   if (!source || (!source.add && !source.set)) return variables;
@@ -99,13 +99,13 @@ export function applyVariables(variables, source) {
   return next;
 }
 
-/** 등장 위치가 지정되지 않았을 때 비어 있는 자리를 고릅니다. */
+/** 캐릭터가 설 자리를 안 적었을 때, 비어 있는 자리를 골라 줍니다. */
 function pickFreePosition(stage) {
   const used = new Set(Object.values(stage).map((c) => c.position));
   return ['center', 'right', 'left', 'far-right', 'far-left'].find((p) => !used.has(p)) || 'center';
 }
 
-/** 캐릭터 하나를 무대에 올립니다. */
+/** 캐릭터 한 명을 화면에 세웁니다. */
 function addToStage(stage, entry, orderSeed) {
   if (!entry?.id) return stage;
   const def = characters[entry.id];
@@ -120,12 +120,12 @@ function addToStage(stage, entry, orderSeed) {
   };
 }
 
-/** 장면 시작 시 characters 배열로 무대를 새로 꾸밉니다. */
+/** 장면이 시작될 때, 장면에 적은 characters 대로 캐릭터를 새로 세웁니다. */
 function buildStage(list) {
   return toArray(list).reduce((stage, entry, i) => addToStage(stage, entry, i), {});
 }
 
-/** 대사에 이름표로 쓸 이름을 계산합니다. */
+/** 대사 창 이름표에 쓸 이름을 정합니다. (name 을 적었으면 그것, 아니면 캐릭터 이름) */
 export function getSpeakerName(line, narratorLabel = '', unknownLabel = '???') {
   if (!line) return '';
   if (line.name) return line.name;
@@ -134,7 +134,7 @@ export function getSpeakerName(line, narratorLabel = '', unknownLabel = '???') {
 }
 
 /**
- * 대사 하나가 화면에 나타날 때 생기는 변화(등장, 퇴장, 표정, 배경…)를 state 에 반영합니다.
+ * 대사 한 줄이 나올 때 함께 일어나는 일(캐릭터 등장·퇴장, 표정, 배경, 소리 등)을 반영합니다.
  */
 function applyLine(state, line) {
   if (!line) return state;
@@ -178,7 +178,7 @@ function applyLine(state, line) {
   };
 }
 
-/** 장면에 들어갑니다. 대사가 없으면 바로 장면 끝 처리로 넘어갑니다. */
+/** 새 장면을 시작합니다. 대사가 하나도 없으면 바로 "장면이 끝났을 때"로 넘어갑니다. */
 function enterScene(state, sceneId, scenes, depth = 0) {
   const scene = scenes[sceneId];
   if (!scene) {
@@ -199,12 +199,12 @@ function enterScene(state, sceneId, scenes, depth = 0) {
   const lines = scene.lines || [];
   if (lines.length === 0) return finishScene(next, scenes, depth);
   next = applyLine(next, lines[0]);
-  // 텍스트가 없는 연출 전용 대사(예: { background: 'x' })는 자동으로 넘김
+  // 글자(text) 없이 배경만 바꾸는 줄 같은 것은 기다리지 않고 바로 다음 줄로 넘어갑니다
   if (!lines[0].text) return advanceLine(next, scenes, depth);
   return next;
 }
 
-/** 장면의 마지막 대사 이후: 선택지 / 엔딩 / 다음 장면 중 하나로. */
+/** 장면의 마지막 대사가 끝났을 때: 선택지를 보여 주거나, 엔딩이나 다음 장면으로 갑니다. */
 function finishScene(state, scenes, depth = 0) {
   if (depth > 50) {
     console.warn('[story] 대사 없는 장면이 무한히 이어집니다. next 설정을 확인하세요.');
@@ -223,7 +223,7 @@ function finishScene(state, scenes, depth = 0) {
   return { ...state, phase: 'end', result: { type: 'finished' } };
 }
 
-/** 다음 대사로. */
+/** 다음 대사로 넘어갑니다. */
 function advanceLine(state, scenes, depth = 0) {
   const lines = scenes[state.sceneId]?.lines || [];
   const nextIndex = state.lineIndex + 1;
@@ -287,12 +287,12 @@ function reducer(state, action) {
 }
 
 /**
- * 스토리 진행 Hook.
+ * 이야기 진행기를 화면에서 쓸 수 있게 해 주는 부분입니다.
  *
  * @param {object} config
- * @param {Record<string, object>} config.scenes 장면 객체 (story.js 의 scenes 형식)
- * @param {string} config.start 시작 장면 id
- * @param {object} [config.initialVariables] 변수 초기값
+ * @param {Record<string, object>} config.scenes 장면들 (story.js 의 scenes 와 같은 모양)
+ * @param {string} config.start 시작할 장면의 이름표
+ * @param {object} [config.initialVariables] 기억할 숫자들의 처음 값
  * @returns {{
  *   state: object,
  *   scene: object | undefined,
@@ -305,8 +305,8 @@ function reducer(state, action) {
  *
  * @example
  * const engine = useStoryEngine({ scenes, start: storyStart, initialVariables });
- * engine.line?.text      // 지금 대사
- * engine.advance()       // 다음 대사
+ * engine.line?.text      // 지금 보이는 대사
+ * engine.advance()       // 다음 대사로
  * engine.choose(choice)  // 선택지 고르기
  */
 export function useStoryEngine(config) {

@@ -9,10 +9,10 @@ import SafeImage from '../components/common/SafeImage.jsx';
 import Panel from '../components/common/Panel.jsx';
 import DevNote from '../components/common/DevNote.jsx';
 
-/** '{from}의 시선' 같은 틀에 이름을 채웁니다. */
+/** '{from}의 시선' 같은 문구의 {from} 자리에 실제 이름을 넣습니다. */
 const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
-/** 관계 화면. 내용은 data/relationship.js. 비어 있는 항목은 자리째 숨깁니다. */
+/** 관계 화면. 내용은 src/data/relationship.js 에서 바꿉니다. 비어 있는 항목은 자리째 숨깁니다. */
 export default function RelationshipPage() {
   const r = relationship;
   const [leftId, rightId] = r.pair || [];

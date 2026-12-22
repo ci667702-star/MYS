@@ -3,11 +3,12 @@ import { settings } from '../../data/settings.js';
 import SafeImage from '../common/SafeImage.jsx';
 
 /**
- * 대사의 cg 값이 있으면 화면 전체에 이벤트 일러스트를 띄웁니다.
- * 이미지 파일이 없으면 경로를 적은 안내 패널이 대신 보입니다.
+ * 대사에 cg 를 적으면 화면을 가득 덮는 이벤트 그림을 띄웁니다.
+ * 그림 파일이 없으면 적어 둔 위치를 보여 주는 안내 칸이 대신 나옵니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {string | null} props.cg 이미지 경로
+ * @param {string | null} props.cg 그림 위치 (없으면 그림을 닫음)
  */
 export default function CGLayer({ cg }) {
   return (

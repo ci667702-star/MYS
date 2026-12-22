@@ -3,8 +3,9 @@ import { useTransition } from '../../hooks/useTransition.js';
 import SoundToggle from './SoundToggle.jsx';
 
 /**
- * 게임 창 맨 위의 메뉴 바. site.js 의 menu 로 자동 생성됩니다.
- * 각 메뉴의 key(단축키 글자)는 밑줄로 표시되고 Alt + 글자로 이동할 수 있습니다.
+ * 게임 화면 맨 위의 메뉴 줄. site.js 의 menu 에 적은 대로 만들어집니다.
+ * 메뉴마다 단축키 글자에 밑줄이 그어지고, Alt 를 누른 채 그 글자를 누르면 이동합니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  */
 export default function MenuBar() {
   const { route, navigate } = useTransition();

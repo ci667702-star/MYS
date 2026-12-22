@@ -6,12 +6,13 @@ import { getSpeakerName } from '../../hooks/useStoryEngine.js';
 import Panel from '../common/Panel.jsx';
 
 /**
- * 지나온 대사를 다시 볼 수 있는 기록 창.
+ * 지나온 대사를 다시 볼 수 있는 기록 창. [기록] 버튼, L 키, 마우스 휠을 위로 굴리면 열립니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {boolean} props.open
- * @param {Array<object>} props.history 엔진 state.history
- * @param {() => void} props.onClose
+ * @param {boolean} props.open 창이 열려 있는지
+ * @param {Array<object>} props.history 지나온 대사와 고른 선택지 목록
+ * @param {() => void} props.onClose 닫을 때 할 일
  */
 export default function BacklogPanel({ open, history, onClose }) {
   const listRef = useRef(null);

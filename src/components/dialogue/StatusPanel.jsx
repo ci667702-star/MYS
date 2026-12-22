@@ -2,13 +2,14 @@ import { site } from '../../data/site.js';
 import Panel from '../common/Panel.jsx';
 
 /**
- * 스토리 화면의 상태 창. 장소와, site.js 의 story.status 에 적은 변수들을 보여 줍니다.
+ * 이야기 화면의 상태 창. 지금 장소와, site.js 의 story.status 에 적은 숫자들을 보여 줍니다.
+ * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {string} props.place 현재 장소 이름
- * @param {string} [props.chapter] 장 이름
- * @param {object} props.variables 엔진 변수
- * @param {Array<object>} [props.fields] 보여 줄 변수 목록 (기본: site.story.status)
+ * @param {string} props.place 지금 장소 이름
+ * @param {string} [props.chapter] 장 이름 (장면의 chapter)
+ * @param {object} props.variables 지금 기억하고 있는 숫자들
+ * @param {Array<object>} [props.fields] 보여 줄 숫자 목록 (안 주면 site.js 의 story.status)
  */
 export default function StatusPanel({ place, chapter, variables, fields: list = site.story.status }) {
   const fields = (list || []).filter((f) => !f.hidden);

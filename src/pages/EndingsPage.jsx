@@ -9,7 +9,7 @@ import SceneBackground from '../components/effects/SceneBackground.jsx';
 import SafeImage from '../components/common/SafeImage.jsx';
 import Panel from '../components/common/Panel.jsx';
 
-/** 엔딩 목록. 본 엔딩만 제목이 보이고 다시 볼 수 있습니다. 목록은 data/endings.js 순서 */
+/** 엔딩 목록 화면. 플레이어가 본 엔딩만 제목이 보이고 다시 볼 수 있습니다. 순서는 src/data/endings.js 에 적힌 순서입니다. */
 export default function EndingsPage() {
   const { navigate } = useTransition();
   const [unlocked, setUnlocked] = useState(getUnlockedEndings);

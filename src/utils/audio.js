@@ -1,13 +1,13 @@
 import { resolveAsset } from './assets.js';
 import { settings } from '../data/settings.js';
 
-/**
+/*
  * ==================================================================
- *  간단한 사운드 관리자
+ *  소리 틀기
  * ==================================================================
- *  - 배경음(BGM)은 한 번에 하나만 재생되고, 바뀔 때 부드럽게 페이드됩니다.
- *  - 효과음(SFX)은 겹쳐서 재생됩니다.
- *  - 파일이 없거나 브라우저가 자동 재생을 막으면 조용히 무시합니다.
+ *  - 배경음은 한 번에 하나만 나오고, 바뀔 때 소리가 서서히 줄었다가 새 음악이 나옵니다.
+ *  - 효과음은 여러 개가 겹쳐서 나올 수 있습니다.
+ *  - 파일이 없거나 브라우저가 소리를 막으면, 오류 없이 그냥 소리만 안 납니다.
  * ==================================================================
  */
 
@@ -30,8 +30,8 @@ function fade(audio, to, ms, done) {
 }
 
 /**
- * 배경음을 바꿉니다. 같은 경로면 아무 일도 하지 않습니다.
- * @param {string | null | undefined} path 사운드 경로. null 이면 정지, undefined 면 유지
+ * 배경음을 바꿉니다. 지금 나오는 음악과 같으면 그대로 둡니다.
+ * @param {string | null | undefined} path 소리 파일 위치. null 이면 멈춤, 비어 있으면 지금 음악 유지
  */
 export function playBgm(path) {
   if (path === undefined || path === bgmPath) return;
@@ -50,9 +50,9 @@ export function playBgm(path) {
 }
 
 /**
- * 효과음을 한 번 재생합니다.
- * @param {string | null | undefined} path 사운드 경로
- * @param {number} [volume=0.8] 볼륨 (0~1)
+ * 효과음을 한 번 틉니다.
+ * @param {string | null | undefined} path 소리 파일 위치
+ * @param {number} [volume=0.8] 소리 크기 (0 무음 ~ 1 최대)
  */
 export function playSfx(path, volume = 0.8) {
   if (muted) return;
@@ -63,12 +63,12 @@ export function playSfx(path, volume = 0.8) {
   audio.play().catch(() => {});
 }
 
-/** @returns {boolean} 음소거 여부 */
+/** @returns {boolean} 지금 소리가 꺼져 있으면 true */
 export const isMuted = () => muted;
 
 /**
- * 음소거를 켜고 끕니다. 설정은 브라우저에 저장됩니다.
- * @param {boolean} value
+ * 소리를 끄거나 켭니다. 브라우저가 기억해서 다음에 와도 그대로입니다.
+ * @param {boolean} value true 면 소리 끔
  */
 export function setMuted(value) {
   muted = value;
@@ -78,9 +78,9 @@ export function setMuted(value) {
 }
 
 /**
- * 음소거 상태 변화를 구독합니다.
- * @param {(muted: boolean) => void} fn
- * @returns {() => void} 구독 해제 함수
+ * 소리를 켜고 끌 때마다 알려 달라고 등록합니다. (소리 버튼 글자를 바꾸는 데 씁니다)
+ * @param {(muted: boolean) => void} fn 바뀔 때마다 할 일
+ * @returns {() => void} 등록을 취소하는 방법
  */
 export function subscribeMuted(fn) {
   listeners.add(fn);

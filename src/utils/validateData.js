@@ -7,11 +7,12 @@ import { relationship } from '../data/relationship.js';
 import { themes } from '../data/theme.js';
 
 /**
- * 개발 모드(npm run dev)에서만 실행되는 데이터 검사기.
- * 오타로 없는 장면/캐릭터/배경 id 를 적으면 브라우저 콘솔(F12)에 경고를 띄웁니다.
- * 화면은 멈추지 않고, 대신 대체 이미지나 기본값으로 표시됩니다.
+ * 작업 중(npm run dev)일 때만 도는 오타 검사기입니다.
+ * data 파일에 없는 장면·캐릭터·배경·엔딩·테마 이름을 잘못 적으면,
+ * 브라우저에서 F12 를 눌렀을 때 나오는 Console 칸에 [데이터 검사] 로 알려 줍니다.
+ * 이때도 화면은 멈추지 않고, 대신할 그림이나 기본값으로 보여 줍니다.
  *
- * @returns {string[]} 발견된 문제 목록
+ * @returns {string[]} 찾은 문제 목록
  */
 export function validateData() {
   const problems = [];
