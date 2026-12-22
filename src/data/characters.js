@@ -26,12 +26,12 @@
  */
 
 export const characters = {
+  // 윤서오 (플레이어가 보는 시점의 주인공)
   char1: {
-    name: '캐릭터 1', // 대사 창과 목록에 보이는 이름
-    // fullName: '',  // (넣고 싶을 때만) 인물 화면에 크게 보일 전체 이름. 없으면 name 을 씁니다
-    // subName: '',   // (넣고 싶을 때만) 큰 이름 아래 작은 글씨 (영어 이름, 별명 등)
-    //                // 쓰려면 줄 맨 앞의 // 를 지우세요
-    color: '#3f6e8e', // 이름 글자 색
+    name: '서오', // 대사 창과 목록에 보이는 이름
+    fullName: '윤서오', // 인물 화면에 크게 보일 전체 이름
+    subName: 'Yoon Seo-oh', // 큰 이름 아래 작은 글씨
+    color: '#c94f78', // 이름 글자 색 (밝은 대사 창과 어두운 대사 창 둘 다에서 읽히는 중간 밝기)
 
     // 표정별 서 있는 그림. 왼쪽이 표정 이름(마음대로), 오른쪽이 그림 경로입니다.
     // 표정을 늘리려면 한 줄씩 더 적습니다.  예) smile: 'characters/char1/smile.png',
@@ -53,32 +53,43 @@ export const characters = {
 
     // 인물 화면에 나오는 소개. 비워 둔 항목은 화면에 안 나옵니다
     profile: {
-      quote: '', // 대표 대사 한 줄
-      description: '', // 소개 글. 여러 줄로 쓰려면 ' ' 대신 ` ` (키보드 1 왼쪽 키) 로 감싸고 줄을 바꿉니다
-      fields: [{ label: '나이', value: '' }], // 표 한 줄씩. 예) { label: '키', value: '160cm' },
-      tags: [], // 특징 단어들. 예) ['상냥함', '고양이를 좋아함']
-      relation: [], // 다른 캐릭터와의 관계. 예) [{ target: 'char2', text: '소꿉친구' }]
+      quote: '됐어. 내가 할게.', // 대표 대사 한 줄
+      description: `말은 틱틱대지만, 서운했던 건 날짜까지 다 기억해 두는 사람.
+도해를 만난 지 3년. 아직도 먼저 안기는 쪽은 언제나 서오다.`,
+      fields: [
+        { label: '나이', value: '25' },
+        { label: '만난 지', value: '3년' },
+      ],
+      tags: ['틱틱댐', '다 기억함', '먼저 안기는 쪽'],
+      relation: [{ target: 'char2', text: '3년째 연인. 아직도 엄청 좋아한다. 그래서 더 서운하다.' }],
     },
   },
 
+  // 민도해
   char2: {
-    name: '캐릭터 2',
-    color: '#8a4b79',
+    name: '도해',
+    fullName: '민도해',
+    subName: 'Min Do-hae',
+    color: '#4f86ad',
     standing: {
       default: '',
     },
     defaultExpression: 'default',
     face: {},
     faceCrop: { x: 50, y: 22, zoom: 1.8 },
-    scale: 1,
+    scale: 1.1,
     offsetY: 0,
     float: false,
     profile: {
-      quote: '',
-      description: '',
-      fields: [{ label: '나이', value: '' }],
-      tags: [],
-      relation: [],
+      quote: '으응, 서오가 정해애.',
+      description: `말끝을 길게 늘이는, 누구에게나 다정한 사람.
+다정한 건 3년 전과 똑같다. 다만 이제는, 먼저 다가가지 않는다.`,
+      fields: [
+        { label: '나이', value: '32' },
+        { label: '만난 지', value: '3년' },
+      ],
+      tags: ['다정함', '말끝을 늘임', '받아 주는 쪽'],
+      relation: [{ target: 'char1', text: '3년째 연인. 편해진 만큼, 조금씩 소홀해졌다.' }],
     },
   },
 };

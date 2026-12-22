@@ -20,17 +20,17 @@
 export const relationship = {
   // ───────── 1) 창에 들어가는 글 ─────────
   pair: ['char1', 'char2'], // 관계의 두 사람 (characters.js 의 이름표)
-  title: '', // 관계 이름
-  subtitle: '', // 관계 이름 아래 작은 한 줄
-  intro: '', // 소개 글
+  title: '3년째 연인', // 관계 이름
+  subtitle: '사랑하는 건 맞는데', // 관계 이름 아래 작은 한 줄
+  intro: '연남동 카페에서 처음 만나 3년. 먼저 안기는 건 서오, 받아 주는 건 도해. 그 순서가 한 번도 바뀌지 않았다는 걸, 서오만 세고 있었다.', // 소개 글
   heroImage: '', // 두 사람이 함께 있는 그림 경로. 일화 창에 그림이 없을 때 대신 나옵니다
-  keywords: [], // 관계를 나타내는 단어들.  예) ['소꿉친구', '라이벌']
+  keywords: ['3년', '권태기', '다정함', '틱틱'], // 관계를 나타내는 단어들.  예) ['소꿉친구', '라이벌']
 
   // 서로에 대해 생각하는 것
   //  from : 생각하는 사람 / to : 상대 / text : 생각 내용. text 가 비면 안 나옵니다
   thoughts: [
-    { from: 'char1', to: 'char2', text: '' },
-    { from: 'char2', to: 'char1', text: '' },
+    { from: 'char1', to: 'char2', text: '다정한 거 알아. 근데 다정한 거 말고, 나를 좀 봐 줘.' },
+    { from: 'char2', to: 'char1', text: '서오는 늘 거기 있잖아아. ……있는 거, 맞지?' },
   ],
 
   // 일화 목록. 일화 창 위쪽에서 골라 읽습니다.
@@ -41,9 +41,21 @@ export const relationship = {
   //  illustration : (필요할 때만) 일화 그림 경로
   episodes: [
     {
-      title: '첫 번째 일화',
-      text: '',
-      dialogue: [],
+      title: '연남동, 처음',
+      text: '비 오는 날 연남동의 작은 카페. 자리가 없어 합석한 게 시작이었다. 먼저 번호를 물어본 건 도해였다.',
+      dialogue: [
+        { speaker: 'char2', text: '저기이, 혹시…… 다음에 이 카페 또 오세요?' },
+        { speaker: 'char1', text: '왜요. 오면 뭐, 커피라도 사 주게요?' },
+        { speaker: 'char2', text: '네에. 사 주고 싶어서어.' },
+      ],
+    },
+    {
+      title: '1주년, 사진 부스',
+      text: '처음 맞은 기념일. 도해는 사진 부스 앞에서 서오를 기어이 끌고 들어갔다. 그때 찍은 사진은 지금도 서오 지갑에 있다.',
+      dialogue: [
+        { speaker: 'char1', text: '싫다니까? 나 오늘 머리 망했어.' },
+        { speaker: 'char2', text: '아니이, 서오 오늘 제일 예뻐어. 한 장만, 응?' },
+      ],
     },
   ],
 
@@ -62,14 +74,14 @@ export const relationship = {
       size: 120,
       speed: 40,
       start: { x: 35, y: 82 },
-      lines: ['캐릭터 1이 누르면 하는 말입니다.', '말은 relationship.js 의 pets 에 적습니다.'],
+      lines: ['뭐. 왜 눌러.', '……오빠 어딨어?', '안 삐졌거든?', '됐어, 내가 할게.'],
     },
     char2: {
       image: '',
       size: 120,
       speed: 32,
       start: { x: 62, y: 86 },
-      lines: ['캐릭터 2가 누르면 하는 말입니다.'],
+      lines: ['으응? 왜애~', '서오 어딨어어?', '놀고 싶어어? ㅋㅋ', '졸려어……'],
     },
   },
 
@@ -79,8 +91,17 @@ export const relationship = {
   // 비워 두면 ( meet: [], ) 마주쳐도 그냥 지나갑니다.
   meet: [
     [
-      { speaker: 'char1', text: '마주치면 나오는 대화입니다.' },
-      { speaker: 'char2', text: 'relationship.js 의 meet 에 적습니다.' },
+      { speaker: 'char2', text: '서오야아! 여기 있었어어?' },
+      { speaker: 'char1', text: '……찾았어?' },
+      { speaker: 'char2', text: '으응, 찾았지이.' },
+    ],
+    [
+      { speaker: 'char1', text: '오빠, 폰 좀 내려놔.' },
+      { speaker: 'char2', text: '아 미안 미안~ 서오만 볼게에.' },
+    ],
+    [
+      { speaker: 'char2', text: '서오 오늘 기분 안 좋아아?' },
+      { speaker: 'char1', text: '……아니. 그냥.' },
     ],
   ],
 

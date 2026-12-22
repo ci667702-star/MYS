@@ -13,15 +13,15 @@
 
 export const site = {
   // 브라우저 탭에 보이는 제목
-  documentTitle: '제목 없음',
+  documentTitle: '다정해서 문제',
 
   // 타이틀(첫) 화면
   title: {
-    main: '제목 없음', // 큰 제목. 화면 맨 위 메뉴 줄 왼쪽에도 나옵니다
-    sub: '', // 제목 아래 작은 한 줄. 비우면 안 나옵니다
+    main: '다정해서 문제', // 큰 제목. 화면 맨 위 메뉴 줄 왼쪽에도 나옵니다
+    sub: '윤서오 × 민도해', // 제목 아래 작은 한 줄. 비우면 안 나옵니다
     menuTitle: '메뉴', // 메뉴 창의 이름
     startLabel: '처음부터', // 메뉴 첫 줄 (누르면 이야기가 처음부터 시작)
-    background: 'sea', // 타이틀 화면 배경. backgrounds.js 에 있는 배경 이름을 적습니다
+    background: 'house_front', // 타이틀 화면 배경. backgrounds.js 에 있는 배경 이름을 적습니다
     logo: '', // 글자 제목 대신 로고 그림을 쓰려면 그림 경로 (예: 'illustrations/logo.png')
   },
 
@@ -54,7 +54,10 @@ export const site = {
     //  type   : 'gauge' 칸 채우기 ■■□□□ (max 에 칸 수) / 'number' 숫자 그대로 / 'text' 글자 그대로
     //  hidden : true 로 적으면 화면에 안 보입니다 (플레이어에게 비밀로 할 때)
     //  아무것도 보이기 싫으면 status: [] 로 비우세요. 장소 이름만 나옵니다.
-    status: [{ label: '점수', var: 'score', type: 'gauge', max: 5 }],
+    status: [
+      { label: '날짜', var: 'date', type: 'text' },
+      { label: '서운함 ♥', var: 'hurt', type: 'gauge', max: 5 },
+    ],
   },
 
   // 이야기 화면의 창 배치 (숫자 단위는 화면 점 하나. 게임 화면 전체는 가로 1280, 세로 800)

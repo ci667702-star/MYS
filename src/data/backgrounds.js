@@ -33,6 +33,38 @@ export const backgrounds = {
     effects: {},
   },
 
+  // ───── 서오·도해 이야기의 장소 (그림이 없어서 색으로 분위기만 냅니다. image 에 그림 경로를 넣으면 그림이 나옵니다) ─────
+  dohae_home: {
+    label: '도해네 거실',
+    image: '',
+    color: 'linear-gradient(#ecdcd2, #b9a2b8)', // 해 질 무렵의 따뜻한 방
+    effects: {},
+  },
+  seoh_room: {
+    label: '서오의 방',
+    image: '',
+    color: 'linear-gradient(#2c2846, #4a3f66)', // 불 끈 밤의 방
+    effects: {},
+  },
+  date_street: {
+    label: '주말의 거리',
+    image: '',
+    color: 'linear-gradient(#f4dccb, #c9b6dc)', // 겨울 오후 햇빛
+    effects: {},
+  },
+  restaurant: {
+    label: '기념일 레스토랑',
+    image: '',
+    color: 'linear-gradient(#6a4456, #33243a)', // 촛불 켠 저녁
+    effects: {},
+  },
+  house_front: {
+    label: '서오네 집 앞',
+    image: '',
+    color: 'linear-gradient(#1d1a2c, #3a3150)', // 가로등 하나 있는 밤길
+    effects: {},
+  },
+
   // 물속 효과 예시: 그림 없이도 물속 느낌을 낼 수 있습니다
   underwater_fx: {
     label: '물속',
