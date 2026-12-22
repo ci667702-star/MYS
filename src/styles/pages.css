@@ -575,3 +575,104 @@
 .ending-card__actions .cmd {
   flex: 1;
 }
+
+/* =====================================================================
+   편지·인물·엔딩 화면: 가운데 그림이 화면을 꽉 채우고, 목록·소개 창이 그 위에 떠 있는 배치
+   (이야기 화면과 같은 방식. 떠 있는 창은 이야기 화면의 상태 상자와 같은 모양)
+   ===================================================================== */
+
+.bottles-screen,
+.chars-screen,
+.endings-screen {
+  display: block;
+  padding: 0;
+}
+
+/* 가운데 그림 창: 테두리·이름 띠 없이 화면 전체 */
+.bottles-screen__scene,
+.chars-screen__scene,
+.endings-screen__preview {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.bottles-screen__scene > .panel__bar,
+.chars-screen__scene > .panel__bar,
+.endings-screen__preview > .panel__bar {
+  display: none;
+}
+.bottles-screen__scene > .panel__body,
+.chars-screen__scene > .panel__body,
+.endings-screen__preview > .panel__body {
+  border: 0;
+}
+
+/* 그 위에 떠 있는 창 */
+.bottles-screen__side,
+.chars-screen__side > .panel,
+.chars-screen__profile,
+.endings-screen__list {
+  z-index: 6;
+  padding: 0;
+  background: color-mix(in srgb, var(--face) 82%, transparent);
+  border: 2px solid var(--hi);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.bottles-screen__side > .panel__body,
+.chars-screen__side > .panel > .panel__body,
+.chars-screen__profile > .panel__body,
+.endings-screen__list > .panel__body {
+  background: color-mix(in srgb, var(--body) 70%, transparent);
+  border: 0;
+}
+
+/* 편지: 보낸 사람 목록은 왼쪽 위 */
+.bottles-screen__side {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 260px;
+}
+
+/* 인물: 목록과 얼굴은 왼쪽 세로로, 소개는 오른쪽 세로로 */
+.chars-screen__side {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  bottom: 20px;
+  z-index: 6;
+  width: 230px;
+}
+.chars-screen__face {
+  flex: 0 0 210px;
+}
+.chars-screen__profile {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  bottom: 20px;
+  width: 360px;
+}
+/* 표정 버튼은 그림 아래 가운데 */
+.chars-screen__expressions {
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+}
+
+/* 엔딩: 목록은 왼쪽 위, 다시 보기 상자는 오른쪽 아래 */
+.endings-screen__list {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 320px;
+  max-height: calc(100% - 40px);
+}
+.endings-screen__caption {
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+}
