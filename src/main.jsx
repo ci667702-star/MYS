@@ -9,6 +9,7 @@ import './styles/global.css';
 import './styles/animation.css';
 import './styles/visual-novel.css';
 import './styles/pages.css';
+import './styles/skin.css';
 
 if (import.meta.env.DEV) {
   import('./utils/validateData.js').then(({ validateData }) => validateData());

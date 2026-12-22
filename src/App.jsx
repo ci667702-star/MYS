@@ -5,6 +5,7 @@ import { site } from './data/site.js';
 import GameWindow from './components/common/GameWindow.jsx';
 import MenuBar from './components/common/MenuBar.jsx';
 import PageCurtain from './components/common/PageCurtain.jsx';
+import SceneBackground from './components/effects/SceneBackground.jsx';
 
 /*
  * 사이트 전체의 뼈대입니다. 맨 위 메뉴 줄과, 지금 열려 있는 화면을 그립니다.
@@ -44,6 +45,12 @@ export default function App() {
       <GameWindow>
         <MenuBar />
         <div className="gw__content">
+          {/* 모든 화면 뒤에 까는 장면 그림 (site.js 의 pageBackground). 창이 반투명이라 비쳐 보입니다 */}
+          {site.pageBackground && (
+            <div className="page-backdrop" aria-hidden>
+              <SceneBackground id={site.pageBackground} />
+            </div>
+          )}
           <CurrentPage />
         </div>
         {/* 화면 전환 하트: 메뉴 줄까지 게임 창 전체를 덮습니다 */}

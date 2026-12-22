@@ -423,6 +423,7 @@ layout: {
 - 옆 칸에 `'commands'` 가 없으면 기록·자동·빨리감기 버튼은 대사 창 맨 위 띠 오른쪽에 작은 글자로 나옵니다.
 - 예전처럼 왼쪽에 상태·명령·얼굴 창을 두려면 `side: 'left', text: 'below'` 로 적습니다.
 - 얼굴 창만 오른쪽에 두려면 `side: 'right', sidePanels: ['portrait']` 로 적습니다.
+- 모든 화면 뒤에 깔 그림은 `site.js` 의 `pageBackground` 에 배경 이름으로 적습니다. 창은 반투명 상자 모양이고, 예전의 입체 창으로 돌리려면 `src/main.jsx` 에서 `skin.css` 줄을 지웁니다.
 - 대사 창이 장면 창 테두리에서 떨어진 거리는 `visual-novel.css` 의 `.vn--text-float .vn-text` 의 `margin` 에서 바꿉니다.
 
 다른 화면의 칸 너비는 `src/styles/pages.css` 의 `grid-template-columns` 숫자로 정합니다. 창 사이 간격은 `global.css` 의 `--gap`, 게임 창 크기는 `settings.js` 의 `screen` 에서 정합니다.
