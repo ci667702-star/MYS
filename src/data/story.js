@@ -6,6 +6,9 @@
  *  모든 장면은 id(객체의 key)로 연결됩니다.
  *
  *  ┌─ 장면(scene) 필드 ───────────────────────────────────────────
+ *  │ title        (선택) 장면 창 타이틀 바에 표시할 장소/장면 이름
+ *  │              (없으면 배경의 label 이 표시됨)
+ *  │ chapter      (선택) 타이틀 바 오른쪽 작은 글씨 (예: '제1장')
  *  │ background   장면 시작 배경 id (backgrounds.js)
  *  │ characters   장면 시작 시 무대에 서 있는 캐릭터
  *  │              [{ id: 'girl', position: 'left', expression: 'smile' }]
@@ -68,6 +71,8 @@ export const initialVariables = {
 
 export const scenes = {
   prologue: {
+    title: '해변',
+    chapter: 'PROLOGUE',
     background: 'shore',
     characters: [],
     lines: [
@@ -85,6 +90,8 @@ export const scenes = {
   },
 
   meet: {
+    title: '얕은 바다',
+    chapter: 'CHAPTER 1',
     background: 'sea_surface',
     characters: [{ id: 'girl', position: 'left', expression: 'default' }],
     lines: [
@@ -105,6 +112,8 @@ export const scenes = {
   },
 
   deep_talk: {
+    title: '심해',
+    chapter: 'CHAPTER 2',
     background: 'deep_sea',
     lines: [
       { text: '[더미 나레이션] 선택한 결과는 변수에 기록됩니다.', effect: 'dark' },
@@ -123,6 +132,8 @@ export const scenes = {
   },
 
   final: {
+    title: '심연',
+    chapter: 'CHAPTER 3',
     background: 'abyss',
     lines: [
       { exit: 'girl', text: '[더미 나레이션] 캐릭터가 퇴장하는 예시입니다.' },

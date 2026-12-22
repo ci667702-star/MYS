@@ -69,7 +69,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 26vh;
+  height: 26%;
   pointer-events: none;
 }
 .waves__layer {
@@ -168,8 +168,9 @@
 }
 .screen-fx--ripple {
   margin: auto;
-  width: 60vmin;
-  height: 60vmin;
+  width: 60%;
+  aspect-ratio: 1;
+  height: auto;
   border-radius: 50%;
   border: 2px solid rgba(200, 250, 255, 0.7);
   box-shadow: 0 0 40px rgba(127, 232, 224, 0.5), inset 0 0 40px rgba(127, 232, 224, 0.3);
@@ -225,10 +226,10 @@
   50% { transform: scaleY(1); }
 }
 @keyframes next-bounce {
-  0%, 100% { transform: translateY(0) rotate(45deg); }
-  50% { transform: translateY(5px) rotate(45deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
 }
-@keyframes caret-blink {
+@keyframes cursor-blink {
   50% { opacity: 0; }
 }
 @keyframes shine-sweep {

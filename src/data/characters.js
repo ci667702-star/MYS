@@ -18,7 +18,11 @@
  *  standing          표정 이름 → 스탠딩 이미지 경로 (src/assets 기준)
  *                    표정은 원하는 만큼 추가 가능. 이름은 자유 (예: smile, angry)
  *  defaultExpression standing 중 기본으로 쓸 표정 이름
- *  scale             스탠딩 크기 배율 (1 = 화면 높이의 약 88%). 거대한 캐릭터는 1.2 등
+ *  face              (선택) 표정 이름 → 얼굴(초상화) 이미지 경로. 스토리 화면 왼쪽 아래
+ *                    초상화 창에 쓰입니다. 없으면 스탠딩 이미지에서 얼굴 부분을 확대해 보여 줌
+ *  faceCrop          face 가 없을 때 스탠딩의 어디를 확대할지 { x, y, zoom }
+ *                    x, y: 얼굴 중심 위치 (이미지 기준 %), zoom: 확대 배율
+ *  scale             스탠딩 크기 배율 (1 = 장면 창 높이의 약 95%). 거대한 캐릭터는 1.2 등
  *  offsetY           스탠딩을 아래로 내리는 정도 (%). 양수면 아래로
  *  voiceBlip         (선택) 타이핑할 때 재생할 짧은 효과음 경로
  *
@@ -47,6 +51,8 @@ export const characters = {
       dark: 'characters/mermaid/dark.svg',
     },
     defaultExpression: 'default',
+    face: {}, // 예) { default: 'characters/mermaid/face_default.png' }
+    faceCrop: { x: 50, y: 33, zoom: 1.25 },
     scale: 1.22,
     offsetY: 6,
     voiceBlip: null,
@@ -79,6 +85,8 @@ export const characters = {
       blush: 'characters/girl/blush.svg',
     },
     defaultExpression: 'default',
+    face: {},
+    faceCrop: { x: 50, y: 30, zoom: 1.5 },
     scale: 0.92,
     offsetY: 0,
     voiceBlip: null,

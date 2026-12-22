@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { bottles, bottleAuthors } from '../data/memories.js';
 import { site } from '../data/site.js';
 import OceanBackground from '../components/effects/OceanBackground.jsx';
-import SectionTitle from '../components/common/SectionTitle.jsx';
+import Panel from '../components/common/Panel.jsx';
 import Bottle from '../components/memories/Bottle.jsx';
 import LetterModal from '../components/memories/LetterModal.jsx';
 
@@ -25,11 +24,11 @@ function layoutBottles(list) {
   return list.map((b, i) => {
     if (b.position) return b.position;
     const row = Math.floor(i / cols);
-    const inRow = row === rows - 1 ? list.length - row * cols : cols; // 마지막 줄은 개수가 적을 수 있음
+    const inRow = row === rows - 1 ? list.length - row * cols : cols;
     const col = i % cols;
-    const shift = row % 2 ? 0.25 : -0.05; // 줄마다 살짝 엇갈리게
+    const shift = row % 2 ? 0.25 : -0.05;
     const x = 10 + ((col + 0.5 + (inRow < cols ? 0 : shift)) / inRow) * 80 + (seeded(b.id, 1) - 0.5) * 7;
-    const y = 20 + (rows > 1 ? (row / (rows - 1)) * 50 : 26) + (seeded(b.id, 2) - 0.5) * 10;
+    const y = 34 + (rows > 1 ? (row / (rows - 1)) * 44 : 22) + (seeded(b.id, 2) - 0.5) * 8;
     return { x: Math.min(92, Math.max(8, x)), y };
   });
 }
@@ -41,38 +40,51 @@ export default function BottlesPage() {
 
   const visible = useMemo(() => (filter === 'all' ? bottles : bottles.filter((b) => b.author === filter)), [filter]);
   const positions = useMemo(() => layoutBottles(visible), [visible]);
+  const filters = [['all', { label: site.bottles.allLabel }], ...Object.entries(bottleAuthors)];
 
   return (
-    <main className="bottles-page">
-      <div className="page-bg">
+    <div className="screen bottles-screen">
+      <aside className="bottles-screen__side">
+        <Panel title={site.bottles.filterTitle} pad>
+          <ol className="pick-list">
+            {filters.map(([id, a]) => {
+              const count = id === 'all' ? bottles.length : bottles.filter((b) => b.author === id).length;
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    className={`pick-list__item ${filter === id ? 'is-current' : ''}`}
+                    onClick={() => setFilter(id)}
+                  >
+                    <span className="pick-list__cursor">▶</span>
+                    <i className="bottles-screen__dot" style={{ '--c': a.glass || 'var(--c-foam)' }} />
+                    <span>{a.label}</span>
+                    <span className="bottles-screen__count">{count}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </Panel>
+        <Panel title={site.bottles.infoTitle} pad className="bottles-screen__info">
+          <p>{site.bottles.sub}</p>
+          <p className="bottles-screen__total">
+            {visible.length}
+            {site.bottles.countLabel}
+          </p>
+        </Panel>
+      </aside>
+
+      <Panel title={site.bottles.title} extra={`${visible.length}${site.bottles.countLabel}`} className="bottles-screen__scene">
         <OceanBackground id={site.bottles.background} />
-      </div>
-
-      <div className="bottles-page__head">
-        <SectionTitle title={site.bottles.title} sub={site.bottles.sub} />
-        <motion.div className="author-filter" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
-          {[['all', { label: site.bottles.allLabel }], ...Object.entries(bottleAuthors)].map(([id, a]) => (
-            <button
-              type="button"
-              key={id}
-              className={`author-filter__btn ${filter === id ? 'is-active' : ''}`}
-              style={{ '--c': a.glass || 'var(--c-foam)' }}
-              onClick={() => setFilter(id)}
-            >
-              <i aria-hidden />
-              {a.label}
-            </button>
+        <div className="bottle-field" key={filter}>
+          {visible.map((b, i) => (
+            <Bottle key={b.id} bottle={b} index={i} position={positions[i]} onOpen={setOpened} />
           ))}
-        </motion.div>
-      </div>
-
-      <div className="bottle-field" key={filter}>
-        {visible.map((b, i) => (
-          <Bottle key={b.id} bottle={b} index={i} position={positions[i]} onOpen={setOpened} />
-        ))}
-      </div>
+        </div>
+      </Panel>
 
       <LetterModal bottle={opened} onClose={() => setOpened(null)} />
-    </main>
+    </div>
   );
 }

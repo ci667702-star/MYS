@@ -1,145 +1,122 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { relationship } from '../data/relationship.js';
 import { characters } from '../data/characters.js';
 import { site } from '../data/site.js';
 import OceanBackground from '../components/effects/OceanBackground.jsx';
 import CharacterStanding from '../components/character/CharacterStanding.jsx';
+import Portrait from '../components/character/Portrait.jsx';
 import SafeImage from '../components/common/SafeImage.jsx';
-import Reveal from '../components/common/Reveal.jsx';
+import Panel from '../components/common/Panel.jsx';
 
-/** 일러스트가 없을 때 쓰는 물결 액자 */
-function IllustFrame({ src, label }) {
-  return (
-    <div className="illust-frame">
-      <SafeImage src={src} alt="" className="illust-frame__img" fallback={<div className="illust-frame__empty">{label}</div>} />
-    </div>
-  );
-}
+/** '{from} → {to}' 같은 틀에 이름을 채웁니다. */
+const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
 /** 관계성 소개 — 내용은 data/relationship.js */
 export default function RelationshipPage() {
   const r = relationship;
   const [leftId, rightId] = r.pair || [];
-  const { scrollYProgress } = useScroll();
-  const heroY = useTransform(scrollYProgress, [0, 0.3], ['0%', '18%']);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0.2]);
+  const episodes = r.episodes || [];
+  const [index, setIndex] = useState(0);
+  const ep = episodes[index];
 
   return (
-    <main className="relation-page page-scroll">
-      <div className="page-bg">
-        <OceanBackground id={site.relationship.background} />
+    <div className="screen rel-screen">
+      <aside className="rel-screen__side">
+        <Panel title={site.relationship.aboutTitle} scroll pad className="rel-screen__about">
+          <p className="rel-about__names">
+            <span style={{ color: characters[leftId]?.color }}>{characters[leftId]?.name}</span>
+            <i> × </i>
+            <span style={{ color: characters[rightId]?.color }}>{characters[rightId]?.name}</span>
+          </p>
+          <h1 className="rel-about__title">{r.title}</h1>
+          <p className="rel-about__sub">{r.subtitle}</p>
+          <p className="rel-about__intro">{r.intro}</p>
+          {r.keywords?.length > 0 && (
+            <ul className="profile__traits">
+              {r.keywords.map((k) => (
+                <li key={k}>{k}</li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+
+        <Panel title={site.relationship.episodesTitle} extra={`${episodes.length}`} pad className="rel-screen__index">
+          <ol className="pick-list">
+            {episodes.map((e, i) => (
+              <li key={i}>
+                <button type="button" className={`pick-list__item ${i === index ? 'is-current' : ''}`} onClick={() => setIndex(i)}>
+                  <span className="pick-list__cursor">▶</span>
+                  <span>
+                    {e.label} {e.title}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </Panel>
+      </aside>
+
+      <div className="rel-screen__thoughts">
+        {(r.thoughts || []).slice(0, 2).map((t, i) => {
+          const from = characters[t.from] || {};
+          const to = characters[t.to] || {};
+          return (
+            <Panel key={i} title={fill(site.relationship.thoughtTitle, { from: from.name, to: to.name })} className="thought">
+              <div className="thought__inner" style={{ '--c': from.color }}>
+                <div className="thought__face">
+                  <Portrait id={t.from} />
+                </div>
+                <p className="thought__text">{t.text}</p>
+              </div>
+            </Panel>
+          );
+        })}
       </div>
 
-      <section className="relation-hero">
-        <motion.div className="relation-hero__visual" style={{ y: heroY, opacity: heroOpacity }}>
-          {r.heroImage ? (
-            <SafeImage src={r.heroImage} className="relation-hero__img" alt="" />
-          ) : (
-            <>
-              <motion.div
-                className="relation-hero__char relation-hero__char--left"
-                initial={{ opacity: 0, x: -80 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1.4, ease: 'easeOut' }}
-              >
-                <CharacterStanding id={leftId} />
-              </motion.div>
-              <motion.div
-                className="relation-hero__char relation-hero__char--right"
-                initial={{ opacity: 0, x: 80 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1.4, delay: 0.2, ease: 'easeOut' }}
-              >
-                <CharacterStanding id={rightId} />
-              </motion.div>
-            </>
-          )}
-        </motion.div>
-        <div className="relation-hero__text">
-          <Reveal>
-            <p className="relation-hero__names">
-              <span style={{ color: characters[leftId]?.color }}>{characters[leftId]?.name}</span>
-              <i aria-hidden>×</i>
-              <span style={{ color: characters[rightId]?.color }}>{characters[rightId]?.name}</span>
-            </p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <h1 className="relation-hero__title">{r.title}</h1>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <p className="relation-hero__sub">{r.subtitle}</p>
-          </Reveal>
-        </div>
-        <span className="scroll-cue" aria-hidden />
-      </section>
-
-      <section className="relation-intro">
-        <Reveal>
-          <p className="relation-intro__text">{r.intro}</p>
-        </Reveal>
-        {r.keywords?.length > 0 && (
-          <div className="relation-keywords" aria-label="keywords">
-            <div className="relation-keywords__track">
-              {[...r.keywords, ...r.keywords, ...r.keywords].map((k, i) => (
-                <span key={i}>{k}</span>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
-
-      {r.thoughts?.length > 0 && (
-        <section className="relation-thoughts">
-          {r.thoughts.map((t, i) => {
-            const from = characters[t.from] || {};
-            const to = characters[t.to] || {};
-            return (
-              <Reveal key={i} delay={0.1} className={`thought thought--${i % 2 ? 'right' : 'left'}`}>
-                <div className="thought__portrait" style={{ '--c': from.color }}>
-                  <CharacterStanding id={t.from} />
-                </div>
-                <div className="thought__bubble" style={{ '--c': from.color }}>
-                  <p className="thought__who">
-                    {from.name} <span>→</span> {to.name}
-                  </p>
-                  <p className="thought__text">{t.text}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </section>
-      )}
-
-      <section className="relation-episodes">
-        {(r.episodes || []).map((ep, i) => (
-          <article key={i} className={`episode ${i % 2 ? 'episode--reverse' : ''}`}>
-            <Reveal className="episode__visual" y={60}>
-              <IllustFrame src={ep.illustration} label={ep.label} />
-            </Reveal>
-            <div className="episode__body">
-              <Reveal>
-                <p className="episode__label">{ep.label}</p>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <h2 className="episode__title">{ep.title}</h2>
-              </Reveal>
-              <Reveal delay={0.2}>
-                <p className="episode__text">{ep.text}</p>
-              </Reveal>
-              {ep.dialogue?.length > 0 && (
-                <div className="episode__dialogue">
-                  {ep.dialogue.map((d, j) => (
-                    <Reveal key={j} delay={0.3 + j * 0.15} className="episode__line" style={{ '--c': characters[d.speaker]?.color }}>
-                      <span>{characters[d.speaker]?.name ?? d.speaker}</span>
-                      <p>{d.text}</p>
-                    </Reveal>
+      <Panel title={ep ? `${ep.label} — ${ep.title}` : r.title} className="rel-screen__episode">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            className="episode"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <div className="episode__visual">
+              {ep?.illustration ? (
+                <SafeImage src={ep.illustration} className="episode__img" alt="" />
+              ) : (
+                <>
+                  <OceanBackground id={site.relationship.background} />
+                  {!ep?.illustration && (r.heroImage ? (
+                    <SafeImage src={r.heroImage} className="episode__img" alt="" />
+                  ) : (
+                    <div className="episode__pair">
+                      <CharacterStanding id={leftId} />
+                      <CharacterStanding id={rightId} />
+                    </div>
                   ))}
-                </div>
+                </>
               )}
             </div>
-          </article>
-        ))}
-      </section>
-    </main>
+            <div className="episode__text">
+              {ep && (
+                <>
+                  <p className="episode__body">{ep.text}</p>
+                  {ep.dialogue?.map((d, j) => (
+                    <p key={j} className="episode__line" style={{ '--c': characters[d.speaker]?.color }}>
+                      <b>【{characters[d.speaker]?.name ?? d.speaker}】</b>
+                      {d.text}
+                    </p>
+                  ))}
+                </>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </Panel>
+    </div>
   );
 }

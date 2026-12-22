@@ -31,7 +31,16 @@ export function useTypewriter(text = '', options = {}) {
     let timer;
     const step = () => {
       i += 1;
-      setProgress({ id, count: i });
+      // complete() 로 이미 전부 표시했다면 타이머를 멈춤
+      let finished = false;
+      setProgress((p) => {
+        if (p.id === id && p.count === Infinity) {
+          finished = true;
+          return p;
+        }
+        return { id, count: i };
+      });
+      if (finished) return;
       onCharRef.current?.();
       if (i >= chars.length) return;
       const delay = 1000 / cps + (PAUSE_CHARS.test(chars[i - 1]) ? settings.typing.punctuationPause : 0);

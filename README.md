@@ -1,6 +1,7 @@
 # Abyss Bottle — 자캐 커플 미연시풍 웹사이트 템플릿
 
-바다 · 심해 · 유리병을 테마로 한 **비주얼 노벨(미연시)풍 인터랙티브 웹사이트 템플릿**입니다.
+바다 · 심해 · 유리병을 테마로 한 **레트로 미연시(비주얼 노벨)풍 인터랙티브 웹사이트 템플릿**입니다.
+화면 전체가 1280×800 "게임 창"이고, 그 안에 타이틀 바가 달린 액자 창(장면 창 · 대사 창 · 상태 창 · 초상화 창 · 명령 메뉴)이 배치됩니다. 글꼴은 픽셀 글꼴 [Galmuri](https://github.com/quiple/galmuri)(SIL OFL)를 씁니다.
 `src/data` 폴더의 파일에 캐릭터, 대사, 배경, 이미지 경로를 적는 것만으로 나만의 사이트를 만들 수 있습니다.
 UI 코드(`components`, `pages`)는 고치지 않아도 됩니다.
 
@@ -39,14 +40,33 @@ npm run build      # 배포용 파일을 dist 폴더에 만들기
 npm run preview    # 만든 dist 를 미리 보기
 ```
 
-### 조작 방법 (스토리 화면)
+### 화면 구성 (스토리)
+
+```
+┌ 메뉴 바: 이야기(S) 유리병 편지(B) 인물 소개(C) 관계(R) 엔딩 목록(E) ─────── 소리 ┐
+│┌ 상태 ──┐┌ 장소 이름 ───────────────────────────── CHAPTER ┐│
+││장소/변수││                                                ││
+│├ 명령 ──┤│   장면 창: 배경 + 캐릭터 스탠딩 + CG              ││
+││기록 자동││                                                ││
+││빨리감기 │└────────────────────────────────────────────────┘│
+│├ 이름 ──┤┌────────────────────────────────────────────────┐│
+││ 초상화 ││ 【이름】 대사 …  /  선택지: ▶1. … 2. … 3. …       ││
+│└────────┘└────────────────────────────────────────────────┘│
+└────────────────────────────────────────────────────────────┘
+```
+
+### 조작 방법
 
 | 조작 | 동작 |
 | --- | --- |
 | 클릭 / `Space` / `Enter` | 타이핑 중이면 문장 전체 표시, 다 나왔으면 다음 대사 |
-| 마우스 휠 위로 / `L` | 지나온 대사 보기 (LOG) |
-| `A` | 자동 진행 (AUTO) 켜기/끄기 |
-| `Esc` | 로그 / 편지 닫기 |
+| 선택지: 마우스 / `↑` `↓` + `Enter` / 숫자 `1`~`9` | 선택 (Space 는 실수 방지를 위해 선택하지 않음) |
+| 마우스 휠 위로 / `L` | 대사 기록 |
+| `A` | 자동 진행 켜기/끄기 |
+| `S` | 빨리감기 켜기/끄기 (선택지에서 자동으로 멈춤) |
+| `Alt` + 메뉴 글자 | 메뉴 바 이동 (예: `Alt+B` 유리병 편지) |
+| 타이틀 / 인물 화면: `↑` `↓` | 목록 이동 |
+| `Esc` | 기록 / 편지 닫기 |
 
 ---
 
@@ -72,9 +92,9 @@ src/
 │   └── relationship.js        관계성 소개 페이지
 │
 ├── components/              ← 화면 부품 (보통은 고칠 필요 없음)
-│   ├── common/                공통: 안전한 이미지, 상단 메뉴, 스크롤 등장 효과, 페이지 전환 커튼
-│   ├── dialogue/              대화창, 선택지, 로그, CG, VisualNovelPlayer(스토리 화면 조립)
-│   ├── character/             캐릭터 스탠딩, 무대 배치, 이미지 없을 때 실루엣
+│   ├── common/                공통: Panel(액자 창), GameWindow(1280×800 창), MenuBar, 안전한 이미지, 전환 커튼
+│   ├── dialogue/              VisualNovelPlayer(스토리 화면 조립), 대사 창(선택지 포함), 상태 창, 기록, CG
+│   ├── character/             스탠딩, 무대 배치, 초상화(얼굴 창), 이미지 없을 때 실루엣
 │   ├── memories/              유리병, 편지 팝업
 │   └── effects/               바다 배경, 파도, 빛줄기, 물빛, 물방울 입자, 화면 효과
 │
@@ -94,10 +114,12 @@ src/
 │   └── validateData.js        데이터 오타 검사 (개발 모드에서 콘솔에 경고)
 │
 ├── styles/
-│   ├── global.css             색상 변수, 글꼴, 공통 버튼, 상단 메뉴
+│   ├── global.css             색상 변수, 픽셀 글꼴, 게임 창, 액자 패널, 명령 버튼, 메뉴 바
 │   ├── animation.css          애니메이션 속도 변수, 바다 효과, 키프레임
-│   ├── visual-novel.css       스토리 화면 (대화창, 선택지, 캐릭터)
-│   └── pages.css              페이지별 스타일
+│   ├── visual-novel.css       스토리 화면 칸 배치 (상태/명령/초상화/장면/대사 창)
+│   └── pages.css              타이틀·유리병·인물·관계·엔딩 화면 칸 배치
+│
+├── assets/fonts/            Galmuri 픽셀 글꼴 (OFL 라이선스 파일 포함)
 │
 ├── App.jsx                  페이지 전환 틀
 └── main.jsx                 시작 파일
@@ -140,6 +162,10 @@ export const characters = {
       smile: 'characters/friend/smile.png',
     },
     defaultExpression: 'default',
+    face: {                          // (선택) 초상화 창에 쓸 얼굴 이미지
+      default: 'characters/friend/face_default.png',
+    },
+    faceCrop: { x: 50, y: 25, zoom: 1.5 }, // face 가 없을 때 스탠딩에서 얼굴을 잘라 보여 줄 위치
     scale: 1,                        // 스탠딩 크기 (거대한 캐릭터면 1.2 ~ 1.4)
     offsetY: 0,                      // 양수면 아래로 내려감 (%)
     profile: {
@@ -178,7 +204,17 @@ girl: {
   },
 ```
 
-3. 스토리 대사에서 `expression: 'angry'` 로 사용합니다. 캐릭터 소개 화면의 EXPRESSION 버튼에도 자동으로 추가됩니다.
+3. 스토리 대사에서 `expression: 'angry'` 로 사용합니다. 인물 소개 화면의 표정 버튼에도 자동으로 추가됩니다.
+
+### 초상화(얼굴) 창
+
+스토리 화면 왼쪽 아래 창에는 말하는 캐릭터의 얼굴이 표정과 함께 나옵니다.
+
+- 얼굴 전용 이미지를 쓰려면 `face` 에 표정 이름별로 경로를 적습니다 (권장 비율 약 3:2 가로).
+  ```js
+  face: { default: 'characters/girl/face_default.png', smile: 'characters/girl/face_smile.png' },
+  ```
+- `face` 가 비어 있으면 스탠딩 이미지에서 `faceCrop` 위치를 확대해 씁니다. 얼굴이 잘리면 `y`(위아래 %)와 `zoom`(확대 배율)을 조절하세요.
 
 ```js
 { speaker: 'girl', expression: 'angry', text: '정말 화났어!' },
@@ -241,6 +277,8 @@ export const initialVariables = {              // 선택지로 바뀌는 변수�
 
 export const scenes = {
   prologue: {
+    title: '해변',                             // 장면 창 타이틀 바 / 상태 창의 장소 이름 (없으면 배경 label)
+    chapter: 'PROLOGUE',                       // 타이틀 바 오른쪽 작은 글씨
     background: 'shore',                       // 배경 id
     characters: [                              // 장면 시작 시 서 있는 캐릭터
       { id: 'girl', position: 'left', expression: 'default' },
@@ -292,6 +330,20 @@ export const scenes = {
 ---
 
 ## 7. 대사 및 선택지 작성 방법
+
+### 상태 창에 변수 보여 주기
+
+왼쪽 위 상태 창에는 장소와 변수가 표시됩니다. 어떤 변수를 어떻게 보일지는 `src/data/site.js` 의 `story.status` 에서 정합니다.
+
+```js
+story: {
+  status: [
+    { label: '호감', var: 'affection', type: 'gauge', max: 5 },  // ■■□□□ 막대
+    { label: '두려움', var: 'fear', type: 'number' },             // 숫자
+    { label: '비밀', var: 'secret', hidden: true },               // 숨김
+  ],
+},
+```
 
 ### 대사(line)
 
@@ -449,7 +501,7 @@ next: [{ if: (v) => v.affection >= 5, ending: 'end03' }, { ending: 'end02' }],
 ```
 
 엔딩 흐름: 엔딩 대사 재생 → 엔딩 카드(코드, 제목, 부제, 에필로그, 버튼).
-도달한 엔딩은 브라우저에 기록되어 **ENDINGS** 화면에서 다시 볼 수 있고, 도달하지 않은 엔딩은 `???` 로 가려집니다. (기록은 엔딩 목록 하단 "기록 초기화"로 지울 수 있습니다)
+도달한 엔딩은 브라우저에 기록되어 **엔딩 목록** 화면에서 고른 뒤 "다시 보기"(또는 더블클릭)로 다시 볼 수 있고, 도달하지 않은 엔딩은 `???` 로 가려집니다. (기록은 엔딩 목록 하단 "기록 초기화"로 지울 수 있습니다)
 
 ---
 
@@ -459,6 +511,8 @@ next: [{ if: (v) => v.affection >= 5, ending: 'end03' }, { ending: 'end02' }],
 
 ```js
 export const settings = {
+  screen: { width: 1280, height: 800 },   // 게임 창 크기 (브라우저에 맞춰 확대·축소)
+  skip: { interval: 70 },                 // 빨리감기 속도 (ms)
   typing: {
     charsPerSecond: 38,      // 타이핑 속도 (클수록 빠름, 0 이면 한 번에 표시)
     punctuationPause: 160,   // 마침표·쉼표 뒤 멈춤 (ms)
@@ -491,6 +545,14 @@ export const settings = {
 }
 ```
 
+### 창 배치 / 색
+
+- 스토리 화면 칸 크기: `src/styles/visual-novel.css` 의 `.vn` → `grid-template-columns: 250px 1fr;` (왼쪽 칸 너비), `grid-template-rows: 1fr 214px;` (대사 창 높이)
+- 다른 화면의 칸 크기: `src/styles/pages.css` 의 각 화면 `grid-template-columns`
+- 액자 색: `src/styles/global.css` 맨 위의 `--frame-dark`, `--frame-mid`, `--frame-light`, `--bar-top`, `--bar-bottom`, `--panel-body`
+- 종이 창(편지·엔딩 카드) 색: `--paper`, `--paper-bar-top`, `--paper-bar-bottom`
+- 바탕 물결무늬: `global.css` 의 `.gw` 배경
+
 ### 효과 켜고 끄기
 
 - 배경별 파도/빛/물방울: `backgrounds.js` 의 `effects`
@@ -506,7 +568,7 @@ OS 에서 "동작 줄이기"를 켠 사용자에게는 반복 애니메이션과
 
 ### 사이트 문구 / 메뉴 — `src/data/site.js`
 
-타이틀, 부제, 시작 버튼, 메뉴 이름, 버튼 문구, 크레딧 등 화면의 모든 UI 문구가 여기 있습니다.
+타이틀, 부제, 시작 버튼, 메뉴 이름(과 단축키 글자 `key`), 창 타이틀 바 이름, 버튼 문구, 크레딧 등 화면의 모든 UI 문구가 여기 있습니다.
 로고 이미지를 쓰려면 `title.logo: 'illustrations/logo.png'`.
 
 ### 관계성 페이지 — `src/data/relationship.js`
@@ -518,11 +580,11 @@ export const relationship = {
   subtitle: 'Between the Abyss and the Shore',
   intro: `소개 문단`,
   heroImage: null,                     // 두 사람이 함께 있는 그림 (없으면 스탠딩 2개)
-  keywords: ['키워드', '...'],          // 흐르는 키워드 띠
+  keywords: ['키워드', '...'],          // 키워드 태그
   thoughts: [                          // 서로에 대한 생각
     { from: 'mermaid', to: 'girl', text: '...' },
   ],
-  episodes: [                          // 스크롤하면 나타나는 일화들
+  episodes: [                          // 일화 목록 (왼쪽 목록에서 골라 오른쪽 창에 표시)
     {
       label: 'EPISODE 01',
       title: '처음 만난 날',
@@ -541,7 +603,11 @@ export const relationship = {
 - 배경음: 장면의 `bgm`, 대사의 `bgm`, 엔딩의 `bgm` (`null` = 정지). 이것들이 지정되지 않았으면 그때 배경(`backgrounds.js`)의 `bgm` 이 재생됩니다. 타이틀 화면은 타이틀 배경의 `bgm` 을 씁니다.
 - 효과음: 대사의 `sfx`
 - 타이핑 소리: 캐릭터의 `voiceBlip`
-- 브라우저 정책상 사용자가 한 번 클릭한 뒤부터 소리가 납니다. 오른쪽 위 SOUND 버튼으로 끌 수 있습니다.
+- 브라우저 정책상 사용자가 한 번 클릭한 뒤부터 소리가 납니다. 메뉴 바 오른쪽 "소리" 버튼으로 끌 수 있습니다.
+
+### 모바일
+
+게임 창(1280×800)을 통째로 줄여서 보여 주므로 구도는 그대로 유지되지만, 세로 휴대폰 화면에서는 글씨가 작아집니다. 가로로 돌려 보는 것을 권장합니다.
 
 ### 배포 (GitHub Pages 등)
 
@@ -562,8 +628,8 @@ export const relationship = {
 - **이미지가 실루엣으로 나온다** → 경로 오타입니다. 브라우저에서 `F12` → Console 탭에 `[asset] ... 찾지 못했습니다` 경고와 함께 정확한 경로가 나옵니다.
 - **장면이 이어지지 않는다** → Console 의 `[데이터 검사]` 항목을 펼쳐 보세요. 없는 장면/캐릭터/배경/엔딩 id 를 알려 줍니다.
 - **선택지가 안 보인다** → 그 선택지의 `if` 조건이 맞지 않는 것입니다. 모든 선택지가 숨겨지면 `next`/`ending` 으로 넘어갑니다.
-- **엔딩 목록을 처음 상태로** → ENDINGS 화면 아래 "기록 초기화".
+- **엔딩 목록을 처음 상태로** → 엔딩 목록 화면의 "기록 초기화".
 
 ---
 
-기술 스택: React 19 · Vite · Framer Motion · CSS (Canvas 입자 효과)
+기술 스택: React 19 · Vite · Framer Motion · CSS (Canvas 입자 효과) · 글꼴 Galmuri (SIL Open Font License 1.1, `src/assets/fonts/OFL-Galmuri.md`)

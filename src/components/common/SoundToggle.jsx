@@ -9,17 +9,20 @@ export default function SoundToggle({ className = '' }) {
   return (
     <button
       type="button"
-      className={`ui-text-button ${muted ? 'is-off' : ''} ${className}`}
+      className={`sound-toggle ${muted ? 'is-off' : ''} ${className}`}
       onClick={(e) => {
         e.stopPropagation();
         setMuted(!muted);
       }}
       aria-pressed={!muted}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
     >
       <span className="sound-icon" aria-hidden>
-        <i /><i /><i />
+        <i />
+        <i />
+        <i />
       </span>
-      {site.ui.sound}
+      {muted ? site.ui.soundOff : site.ui.sound}
     </button>
   );
 }

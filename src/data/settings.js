@@ -11,6 +11,9 @@
  */
 
 export const settings = {
+  /** 게임 창 크기(px). 이 크기로 화면을 그린 뒤 브라우저 크기에 맞춰 확대·축소합니다. */
+  screen: { width: 1280, height: 800 },
+
   /** 대사 타이핑 효과 */
   typing: {
     charsPerSecond: 38, // 1초에 찍히는 글자 수. 클수록 빠름. 0이면 한 번에 표시
@@ -22,6 +25,9 @@ export const settings = {
     baseDelay: 1200,
     perCharDelay: 35, // 글자 수에 비례해 추가로 기다리는 시간
   },
+
+  /** SKIP 모드: 대사를 넘기는 간격 (선택지에서는 자동으로 멈춤) */
+  skip: { interval: 70 },
 
   /** 화면 전환 */
   transition: {

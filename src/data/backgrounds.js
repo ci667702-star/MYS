@@ -9,7 +9,7 @@
  *
  *  필드 설명
  *  ------------------------------------------------------------------
- *  label     배경 이름 (메모용, 화면에는 표시되지 않음)
+ *  label     배경 이름 (장면에 title 이 없으면 장면 창 타이틀 바에 표시됨)
  *  image     배경 이미지 경로 (src/assets 기준). 없으면 null
  *  gradient  이미지가 없거나 로딩 중일 때 보일 CSS 그라데이션
  *  overlay   이미지 위에 덮을 색 (가독성용). 예: 'rgba(4,16,31,.35)'
@@ -26,7 +26,7 @@
 
 export const backgrounds = {
   title_sea: {
-    label: '타이틀 - 달빛 바다',
+    label: '달빛 바다',
     image: null,
     gradient:
       'radial-gradient(120% 70% at 50% 0%, #2b6f9e 0%, #123d6b 35%, #071d3a 70%, #030b18 100%)',
@@ -34,7 +34,7 @@ export const backgrounds = {
   },
 
   shore: {
-    label: '해변 - 유리병이 떠밀려 오는 곳',
+    label: '해변',
     image: null,
     gradient:
       'linear-gradient(180deg, #1b4f7d 0%, #2a7c9c 38%, #3fa7b0 55%, #0e3a5c 56%, #072540 100%)',
@@ -42,7 +42,7 @@ export const backgrounds = {
   },
 
   sea_surface: {
-    label: '수면 아래 얕은 바다',
+    label: '얕은 바다',
     image: null,
     gradient: 'linear-gradient(180deg, #3ab0c4 0%, #1a6e99 35%, #0d3d6b 75%, #061f3d 100%)',
     effects: { waves: false, rays: true, caustics: true, bubbles: 40, dust: 40, tone: 'surface' },
@@ -70,14 +70,14 @@ export const backgrounds = {
   },
 
   ending_01: {
-    label: 'END 01 배경 - 밝은 수면',
+    label: '수면',
     image: null,
     gradient: 'radial-gradient(120% 80% at 50% 0%, #bff3ef 0%, #5cc4d4 30%, #1d7aa8 65%, #0b3767 100%)',
     effects: { waves: true, rays: true, caustics: true, bubbles: 30, dust: 50, tone: 'surface' },
   },
 
   ending_02: {
-    label: 'END 02 배경 - 붉은 심연',
+    label: '붉은 심연',
     image: null,
     gradient: 'radial-gradient(70% 55% at 50% 45%, #3a0f2a 0%, #160718 45%, #030105 100%)',
     effects: { waves: false, rays: false, caustics: false, bubbles: 14, dust: 40, tone: 'abyss' },
