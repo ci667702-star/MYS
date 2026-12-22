@@ -1,0 +1,400 @@
+/* ==================================================================
+   visual-novel.css — 스토리 화면 (무대 / 대화창 / 선택지 / 로그)
+   ================================================================== */
+
+.vn {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  background: var(--c-navy);
+}
+.vn__world {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------------- 무대 / 캐릭터 ---------------- */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage__slot {
+  position: absolute;
+  bottom: 0;
+  width: calc(56vh * var(--scale, 1));
+  max-width: 70vw;
+  height: calc(90vh * var(--scale, 1));
+  margin-left: calc(-1 * min(28vh * var(--scale, 1), 35vw)); /* 너비의 절반만큼 당겨 가운데 정렬 */
+  translate: 0 var(--offset-y, 0);
+  transition: filter 0.5s ease;
+}
+.stage__slot.is-dimmed .char-standing {
+  filter: brightness(0.55) saturate(0.7);
+}
+.stage__slot.is-speaking .char-standing {
+  filter: drop-shadow(0 0 24px rgba(127, 232, 224, 0.25));
+}
+.stage__bob {
+  width: 100%;
+  height: 100%;
+  animation: float-bob var(--anim-char-bob) ease-in-out infinite;
+}
+
+.char-standing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+.stage__slot.is-speaking .char-standing {
+  transform: scale(1.015);
+}
+.char-standing__frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.char-standing__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.char-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.char-placeholder svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 30px color-mix(in srgb, var(--c) 40%, transparent));
+}
+.char-placeholder__label {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-serif);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  color: var(--c);
+  text-align: center;
+  white-space: nowrap;
+}
+.char-placeholder__label small {
+  display: block;
+  font-family: var(--f-sans);
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+/* ---------------- CG ---------------- */
+
+.cg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #000;
+}
+.cg-layer__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cg-layer__missing {
+  position: absolute;
+  inset: 8%;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--c-line);
+  color: var(--c-text-dim);
+  letter-spacing: 0.2em;
+  background: linear-gradient(135deg, rgba(31, 111, 168, 0.2), rgba(43, 179, 177, 0.1));
+}
+
+/* ---------------- UI 레이어 ---------------- */
+
+.vn__ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.vn__ui > * {
+  pointer-events: auto;
+}
+.vn__ui.is-choosing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(2, 8, 20, 0.35), rgba(2, 8, 20, 0.7));
+  pointer-events: none;
+  animation: fade-in 0.6s ease both;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.vn__toolbar {
+  position: absolute;
+  top: 1rem;
+  right: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  gap: 1.2rem;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  background: rgba(2, 10, 24, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------------- 대화창 ---------------- */
+
+.dialogue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 4vh, 2.5rem);
+  translate: -50% 0;
+  width: min(1100px, calc(100% - 2rem));
+  min-height: clamp(150px, 24vh, 210px);
+  padding: 2.4rem clamp(1.4rem, 4vw, 3.4rem) 2rem;
+}
+.dialogue__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 30px 6px 30px;
+  background:
+    linear-gradient(180deg, rgba(14, 52, 92, 0.72), rgba(4, 18, 40, 0.86)),
+    radial-gradient(120% 140% at 0% 0%, rgba(127, 232, 224, 0.18), transparent 50%);
+  border: 1px solid rgba(160, 235, 255, 0.28);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 0 40px rgba(127, 232, 224, 0.06);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+.dialogue__glass::before {
+  /* 왼쪽 강조선 — 말하는 캐릭터 색 */
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--speaker-color);
+  box-shadow: 0 0 16px var(--speaker-color);
+  transition: background 0.4s;
+}
+.dialogue__shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  animation: shine-sweep 9s ease-in-out infinite;
+}
+.dialogue--narration .dialogue__glass {
+  background: linear-gradient(180deg, rgba(4, 18, 40, 0.55), rgba(2, 8, 20, 0.75));
+}
+.dialogue--narration .dialogue__text {
+  font-style: italic;
+  color: rgba(225, 245, 255, 0.85);
+}
+
+.dialogue__name {
+  position: absolute;
+  top: -1.1rem;
+  left: clamp(1rem, 3vw, 2.4rem);
+  padding: 0.35rem 1.6rem 0.35rem 1.2rem;
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  letter-spacing: 0.18em;
+  color: #fff;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--speaker-color) 55%, #04203f), rgba(4, 32, 63, 0.6));
+  border-left: 3px solid var(--speaker-color);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--speaker-color) 70%, transparent);
+}
+
+.dialogue__text {
+  position: relative;
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: clamp(1rem, 1.55vw, 1.22rem);
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  white-space: pre-line;
+  word-break: keep-all;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.dialogue__caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  border-bottom: 2px solid var(--c-aqua);
+  animation: caret-blink 0.8s steps(1) infinite;
+}
+.dialogue__next {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.dialogue__next.is-visible {
+  opacity: 1;
+}
+.dialogue__next i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--c-aqua);
+  border-bottom: 2px solid var(--c-aqua);
+  animation: next-bounce 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px var(--c-aqua));
+}
+
+/* ---------------- 선택지 ---------------- */
+
+.choices {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  translate: -50% -50%;
+  width: min(640px, calc(100% - 2rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  cursor: default;
+}
+.choices__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.1rem 1.6rem;
+  text-align: left;
+  font-family: var(--f-serif);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(160, 235, 255, 0.3);
+  background: linear-gradient(90deg, rgba(10, 46, 84, 0.85), rgba(4, 20, 44, 0.6));
+  backdrop-filter: blur(8px);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+.choices__item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(127, 232, 224, 0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.choices__item:hover {
+  border-color: var(--c-aqua);
+  box-shadow: 0 0 30px rgba(127, 232, 224, 0.25);
+}
+.choices__item:hover::before {
+  opacity: 1;
+}
+.choices__index {
+  position: relative;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--c-aqua);
+}
+.choices__text {
+  position: relative;
+}
+
+/* ---------------- 로그 ---------------- */
+
+.backlog {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(1, 6, 16, 0.7);
+  backdrop-filter: blur(6px);
+  cursor: default;
+}
+.backlog__panel {
+  width: min(820px, calc(100% - 2rem));
+  height: min(80vh, 720px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--c-line);
+  background: linear-gradient(180deg, rgba(10, 38, 71, 0.9), rgba(2, 10, 24, 0.95));
+  border-radius: 4px 24px 4px 24px;
+}
+.backlog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  border-bottom: 1px solid var(--c-line);
+}
+.backlog__head h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+}
+.backlog__list {
+  list-style: none;
+  margin: 0;
+  padding: 1.5rem 2rem 2rem;
+  overflow-y: auto;
+  flex: 1;
+}
+.backlog__item {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(160, 230, 255, 0.08);
+}
+.backlog__item p {
+  margin: 0.2rem 0 0;
+  font-family: var(--f-serif);
+  white-space: pre-line;
+}
+.backlog__name {
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--c, var(--c-text-dim));
+}
+.backlog__choice {
+  padding: 0.7rem 0;
+  color: var(--c-aqua);
+  font-family: var(--f-serif);
+  font-size: 0.9rem;
+}
+.backlog__empty {
+  color: var(--c-text-dim);
+}
+
+@media (max-width: 640px) {
+  .dialogue {
+    padding: 2rem 1.2rem 1.6rem;
+  }
+  .vn__toolbar {
+    gap: 0.6rem;
+    padding: 0.2rem 0.7rem;
+  }
+}

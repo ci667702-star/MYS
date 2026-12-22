@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2ff"/><stop offset="1" stop-color="#5f7fc0"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f6b"/><stop offset="1" stop-color="#1c2147"/></linearGradient></defs>
+<g opacity=".95">
+<path d="M300 300 C190 300 170 420 180 560 L160 1000 L440 1000 L420 560 C430 420 410 300 300 300Z" fill="url(#h)"/>
+<path d="M210 470 Q300 430 390 470 L430 1000 L170 1000Z" fill="url(#b)"/>
+<path d="M240 470 L300 560 L360 470" fill="none" stroke="#fff" stroke-width="10" opacity=".8"/>
+<path d="M285 520 l15 30 l15 -30z" fill="#e05a7a"/>
+<rect x="275" y="400" width="50" height="70" rx="20" fill="#f6dccd"/>
+<ellipse cx="300" cy="300" rx="110" ry="125" fill="#f9e4d6"/>
+<path d="M188 300 C185 170 415 170 412 300 C380 230 330 215 300 240 C270 215 220 230 188 300Z" fill="url(#h)"/>
+<g transform="translate(300 320)" stroke="#2a2d4a" stroke-width="6" fill="none" stroke-linecap="round"><path d="M-34 2 q8 -10 16 0 M18 2 q8 -10 16 0" /><path d="M-14 30 q14 14 28 0" stroke-width="5"/></g>
+
+</g>
+<text x="300" y="960" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#fff" opacity=".55">PLACEHOLDER · girl · smile</text></svg>

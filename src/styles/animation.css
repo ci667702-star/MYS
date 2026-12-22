@@ -1,0 +1,264 @@
+/* ==================================================================
+   animation.css — 바다 배경 효과 & 공통 키프레임
+   ------------------------------------------------------------------
+   ▸ 아래 :root 변수로 반복 애니메이션 속도를 조절합니다.
+     숫자가 클수록 느려집니다. (JS 쪽 속도는 src/data/settings.js)
+   ================================================================== */
+
+:root {
+  --anim-wave: 14s; /* 파도가 한 번 흐르는 시간 */
+  --anim-wave-bob: 6s; /* 파도 위아래 출렁임 */
+  --anim-caustics: 18s; /* 물빛 무늬 흐름 */
+  --anim-ray: 10s; /* 빛줄기 흔들림 (각 줄기마다 조금씩 다름) */
+  --anim-char-bob: 7s; /* 캐릭터가 물속에서 둥실거리는 주기 */
+  --anim-bottle-bob: 4.5s; /* 유리병 흔들림 */
+  --anim-shake: 0.5s; /* 화면 흔들림 효과 */
+}
+
+/* ---------------- 바다 배경 ---------------- */
+
+.ocean {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-navy);
+}
+.ocean__scene {
+  position: absolute;
+  inset: 0;
+}
+.ocean__gradient,
+.ocean__image,
+.ocean__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ocean__image {
+  object-fit: cover;
+}
+.ocean__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(1, 5, 14, 0.75) 100%);
+}
+.ocean--abyss .ocean__vignette {
+  background: radial-gradient(90% 70% at 50% 45%, transparent 35%, rgba(0, 0, 0, 0.9) 100%);
+}
+.ocean.is-dim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 8, 20, 0.35);
+}
+
+/* 입자 캔버스 */
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 파도 */
+.waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26vh;
+  pointer-events: none;
+}
+.waves__layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  animation:
+    wave-flow var(--anim-wave) linear infinite,
+    wave-bob var(--anim-wave-bob) ease-in-out infinite;
+}
+.waves__layer--0 {
+  fill: rgba(43, 179, 177, 0.18);
+  height: 100%;
+  animation-duration: calc(var(--anim-wave) * 1.6), var(--anim-wave-bob);
+}
+.waves__layer--1 {
+  fill: rgba(31, 111, 168, 0.35);
+  height: 75%;
+  animation-duration: var(--anim-wave), calc(var(--anim-wave-bob) * 0.8);
+  animation-direction: reverse, normal;
+}
+.waves__layer--2 {
+  fill: rgba(4, 22, 48, 0.85);
+  height: 50%;
+  animation-duration: calc(var(--anim-wave) * 0.7), calc(var(--anim-wave-bob) * 1.2);
+}
+.waves--dusk .waves__layer--0 {
+  fill: rgba(255, 190, 200, 0.14);
+}
+.waves__foam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 48%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(230, 251, 255, 0.5), transparent);
+  filter: blur(1px);
+  animation: foam-shimmer 5s ease-in-out infinite;
+}
+
+/* 빛줄기 */
+.light-rays {
+  position: absolute;
+  inset: -10% 0 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.light-rays__ray {
+  position: absolute;
+  top: -10%;
+  left: var(--x);
+  width: var(--w);
+  height: 120%;
+  background: linear-gradient(180deg, rgba(200, 250, 255, 0.35), rgba(160, 240, 255, 0.08) 55%, transparent 85%);
+  filter: blur(14px);
+  transform-origin: top center;
+  animation: ray-sway var(--dur, var(--anim-ray)) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+/* 물빛 무늬 */
+.caustics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: 0.28;
+}
+.caustics__layer {
+  position: absolute;
+  inset: -20%;
+  filter: url(#caustics-filter) blur(1px);
+  background: #fff;
+  animation: caustics-drift var(--anim-caustics) ease-in-out infinite alternate;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 50%, transparent 90%);
+}
+
+/* ---------------- 화면 효과 ---------------- */
+
+.fx-shake {
+  animation: screen-shake var(--anim-shake) cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.screen-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.screen-fx--flash {
+  background: radial-gradient(circle at 50% 40%, #fff, rgba(200, 250, 255, 0.85));
+}
+.screen-fx--dark {
+  background: #000;
+}
+.screen-fx--ripple {
+  margin: auto;
+  width: 60vmin;
+  height: 60vmin;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 250, 255, 0.7);
+  box-shadow: 0 0 40px rgba(127, 232, 224, 0.5), inset 0 0 40px rgba(127, 232, 224, 0.3);
+}
+
+/* ---------------- 키프레임 ---------------- */
+
+@keyframes wave-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes wave-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 8px; }
+}
+@keyframes foam-shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+@keyframes ray-sway {
+  0%, 100% { transform: rotate(-8deg); opacity: 0.55; }
+  50% { transform: rotate(6deg); opacity: 1; }
+}
+@keyframes caustics-drift {
+  from { transform: translate(-3%, -2%) scale(1); }
+  to { transform: translate(3%, 2%) scale(1.08); }
+}
+@keyframes screen-shake {
+  10%, 90% { transform: translate(-2px, 1px); }
+  20%, 80% { transform: translate(4px, -2px); }
+  30%, 50%, 70% { transform: translate(-7px, 3px); }
+  40%, 60% { transform: translate(7px, -3px); }
+}
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2%); }
+}
+@keyframes bottle-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  25% { transform: translateY(-8px) rotate(calc(var(--tilt, 0deg) + 4deg)); }
+  75% { transform: translateY(4px) rotate(calc(var(--tilt, 0deg) - 4deg)); }
+}
+@keyframes ripple-out {
+  0% { transform: translateX(-50%) scale(0.4); opacity: 0.7; }
+  100% { transform: translateX(-50%) scale(1.6); opacity: 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+@keyframes sound-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes next-bounce {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(5px) rotate(45deg); }
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+@keyframes shine-sweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.333%); }
+}
+@keyframes title-glow {
+  0%, 100% { text-shadow: 0 0 30px rgba(127, 232, 224, 0.35), 0 0 80px rgba(31, 111, 168, 0.4); }
+  50% { text-shadow: 0 0 45px rgba(127, 232, 224, 0.65), 0 0 120px rgba(31, 111, 168, 0.6); }
+}
+@keyframes ring-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+
+/* OS 의 "동작 줄이기"가 켜져 있으면 반복 애니메이션을 멈춤 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
