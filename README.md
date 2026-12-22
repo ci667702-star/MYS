@@ -1,106 +1,108 @@
 # 미연시 틀
 
-레트로 PC 미연시(비주얼 노벨) 화면의 **빈 틀**입니다. 이야기, 캐릭터, 엔딩, 창 색, 창 배치를 전부 데이터 파일에서 직접 정합니다. 정해진 줄거리나 엔딩은 없습니다.
+이 저장소는 옛날 PC 미연시(비주얼 노벨) 화면의 빈 틀입니다. 이야기, 캐릭터, 엔딩, 창 색, 창 배치는 사용자가 `src/data` 의 파일에 직접 적어서 정합니다. 틀에는 정해진 줄거리나 엔딩이 없습니다.
 
-들어 있는 예시 데이터(캐릭터 2명, 장면 2개, 엔딩 2개)는 동작 확인용입니다. 지우고 새로 쓰면 됩니다.
+들어 있는 예시 데이터는 동작을 확인하기 위한 것이며, 캐릭터 2명과 장면 2개, 엔딩 2개로 되어 있습니다. 사용자는 이 예시를 지우고 자기 내용을 쓰면 됩니다.
 
 ## 목차
 
-1. [실행 방법](#1-실행-방법)
-2. [어디를 고치면 되나](#2-어디를-고치면-되나)
+1. [실행](#1-실행)
+2. [고칠 파일](#2-고칠-파일)
 3. [캐릭터](#3-캐릭터)
 4. [배경](#4-배경)
-5. [스토리: 장면](#5-스토리-장면)
-6. [스토리: 대사와 선택지](#6-스토리-대사와-선택지)
+5. [장면](#5-장면)
+6. [대사와 선택지](#6-대사와-선택지)
 7. [변수와 조건 분기](#7-변수와-조건-분기)
 8. [엔딩](#8-엔딩)
-9. [창 색 (테마)](#9-창-색-테마)
+9. [창 색](#9-창-색)
 10. [창 배치](#10-창-배치)
-11. [메뉴와 화면 켜고 끄기](#11-메뉴와-화면-켜고-끄기)
+11. [메뉴](#11-메뉴)
 12. [편지 화면](#12-편지-화면)
 13. [관계 화면](#13-관계-화면)
-14. [연출 속도와 효과](#14-연출-속도와-효과)
-15. [사운드](#15-사운드)
+14. [연출 속도](#14-연출-속도)
+15. [소리](#15-소리)
 16. [배포](#16-배포)
-17. [문제가 생겼을 때](#17-문제가-생겼을-때)
+17. [문제 해결](#17-문제-해결)
 
 ---
 
-## 1. 실행 방법
+## 1. 실행
 
-[Node.js](https://nodejs.org) 20 이상이 필요합니다.
-
-```bash
-npm install        # 처음 한 번만
-npm run dev        # 개발 서버 → 터미널에 나오는 주소(보통 http://localhost:5173)를 브라우저로 열기
-```
-
-개발 서버가 켜진 동안 `src/data` 파일을 저장하면 브라우저에 바로 반영됩니다.
+실행하려면 [Node.js](https://nodejs.org) 20 이상이 있어야 합니다. 처음 한 번 `npm install` 로 패키지를 설치한 뒤 `npm run dev` 로 개발 서버를 켜고, 터미널에 나오는 주소(보통 `http://localhost:5173`)를 브라우저로 엽니다.
 
 ```bash
-npm run build      # 배포용 파일을 dist 폴더에 만들기
-npm run preview    # dist 미리 보기
+npm install
+npm run dev
 ```
 
-**개발 중(`npm run dev`)에만** 비어 있는 칸에 "어느 파일의 어디를 채우면 되는지" 작은 안내가 보입니다. 예: 배경 이미지가 없으면 장면 창 구석에 `backgrounds.js › sea › image`. 배포본(`npm run build`)에는 이 안내가 나오지 않습니다.
+개발 서버가 켜져 있으면 `src/data` 의 파일을 저장할 때마다 브라우저에 바로 반영됩니다.
+
+배포용 파일은 `npm run build` 로 `dist` 폴더에 만들고, `npm run preview` 로 미리 봅니다.
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run dev` 로 띄운 화면에서는 비어 있는 칸에 채울 파일과 항목이 작게 표시됩니다. 예를 들어 배경 이미지가 비어 있으면 장면 창 구석에 `backgrounds.js › sea › image` 가 보입니다. 이 안내는 `npm run build` 로 만든 배포본에는 나오지 않습니다.
 
 ### 조작
 
 | 조작 | 동작 |
 | --- | --- |
-| 클릭 / `Space` / `Enter` | 타이핑 중이면 문장 전체 표시, 다 나왔으면 다음 대사 |
-| 선택지: 마우스 / `↑` `↓` + `Enter` / 숫자 `1`~`9` | 선택 (Space 는 실수 방지를 위해 선택하지 않음) |
-| 마우스 휠 위로 / `L` | 대사 기록 |
-| `A` | 자동 진행 |
-| `S` | 빨리감기 (선택지에서 멈춤) |
-| `Alt` + 메뉴 글자 | 메뉴 이동 (예: `Alt+C` 인물) |
-| `Esc` | 기록 / 편지 닫기 |
+| 클릭, `Space`, `Enter` | 글자가 찍히는 중이면 문장을 한 번에 보여 주고, 다 찍혔으면 다음 대사로 넘어갑니다 |
+| 마우스, `↑` `↓` 와 `Enter`, 숫자 `1`~`9` | 선택지를 고릅니다. 실수로 고르지 않도록 `Space` 로는 고를 수 없습니다 |
+| 마우스 휠 위로, `L` | 대사 기록을 엽니다 |
+| `A` | 자동 진행을 켜고 끕니다 |
+| `S` | 빨리감기를 켜고 끕니다. 선택지가 나오면 멈춥니다 |
+| `Alt` 와 메뉴 글자 | 메뉴로 이동합니다 (예: `Alt+C` 인물) |
+| `Esc` | 대사 기록과 편지를 닫습니다 |
 
 ---
 
-## 2. 어디를 고치면 되나
+## 2. 고칠 파일
 
-콘텐츠와 모양은 전부 `src/data` 에 있습니다. 코드는 고칠 필요가 없습니다.
+내용과 모양은 모두 `src/data` 의 파일에서 바꾸므로, 사용자가 코드를 고칠 필요는 없습니다.
 
-| 파일 | 내용 |
+| 파일 | 정하는 것 |
 | --- | --- |
-| `site.js` | 제목, 메뉴, 버튼·창 이름, **창 배치**, 상태 창에 보일 변수 |
-| `theme.js` | **창 색**과 글꼴. 장면·엔딩마다 바꿀 수 있음 |
-| `characters.js` | 캐릭터 (이름, 색, 표정 이미지, 소개) |
+| `site.js` | 제목, 메뉴, 버튼과 창 이름, 창 배치, 상태 창에 보일 변수 |
+| `theme.js` | 창 색과 글꼴 |
+| `characters.js` | 캐릭터의 이름, 색, 표정 이미지, 소개 |
 | `backgrounds.js` | 배경 |
 | `story.js` | 장면, 대사, 선택지, 변수, 분기 |
-| `endings.js` | 엔딩의 개수·이름·조건·연출 |
+| `endings.js` | 엔딩의 개수, 이름, 조건, 연출 |
 | `memories.js` | 편지 화면 |
 | `relationship.js` | 관계 화면 |
-| `settings.js` | 타이핑 속도, 전환 시간 같은 연출 숫자 |
+| `settings.js` | 글자 찍히는 속도, 전환 시간 같은 연출 숫자 |
 
-이미지와 소리는 `src/assets` 에 넣고, 데이터 파일에는 **`src/assets/` 뒤의 경로만** 적습니다.
+이미지와 소리 파일은 `src/assets` 에 넣고, 데이터 파일에는 `src/assets/` 뒤의 경로만 적습니다.
 
 ```
 파일 위치:  src/assets/characters/char1/smile.png
 데이터에:   'characters/char1/smile.png'
 ```
 
-- 형식: `png jpg jpeg gif webp avif svg`, 소리는 `mp3 ogg wav m4a`
-- 대소문자까지 같아야 합니다. `https://...` 주소도 됩니다.
-- 파일이 없거나 경로가 틀려도 화면은 깨지지 않습니다. 캐릭터는 실루엣, 배경은 `color` 단색으로 대신 나옵니다.
+- 이미지는 `png jpg jpeg gif webp avif svg`, 소리는 `mp3 ogg wav m4a` 를 쓸 수 있습니다.
+- 경로는 대소문자까지 파일 이름과 같아야 하며, `https://` 로 시작하는 주소도 쓸 수 있습니다.
+- 파일이 없거나 경로가 틀리면 캐릭터는 실루엣으로, 배경은 `color` 에 적은 색으로 대신 그려지므로 화면이 깨지지 않습니다.
 
 <details>
-<summary>전체 폴더 구조</summary>
+<summary>폴더 구조</summary>
 
 ```
 src/
-├── assets/            이미지·소리·글꼴
-├── data/              ← 콘텐츠와 모양 (여기만 고치면 됨)
+├── assets/            이미지, 소리, 글꼴
+├── data/              내용과 모양 (사용자가 고치는 곳)
 ├── components/
-│   ├── common/          Panel(창), GameWindow(1280×800), MenuBar, SafeImage, DevNote, PageCurtain
+│   ├── common/          Panel(창), GameWindow(1280×800 게임 창), MenuBar, SafeImage, DevNote, PageCurtain
 │   ├── dialogue/        VisualNovelPlayer(스토리 화면 조립), TextWindow(대사·선택지), StatusPanel, BacklogPanel, CGLayer
 │   ├── character/       Stage(무대), CharacterStanding, Portrait(얼굴 창), CharacterPlaceholder
 │   ├── memories/        편지 병, 편지 창
 │   └── effects/         SceneBackground, 바다 연출(파도·빛줄기·물빛·입자), 화면 효과
 ├── hooks/             useStoryEngine(진행 엔진), useTransition(페이지 이동), useTypewriter
-├── pages/             화면들 + index.js(등록표)
-├── utils/             assets(경로→URL), theme(테마→CSS 변수), audio, storage(엔딩 기록), validateData
+├── pages/             화면과 등록표 index.js
+├── utils/             assets(경로를 주소로), theme(테마를 CSS 변수로), audio, storage(엔딩 기록), validateData
 └── styles/            global(창·버튼·목록), visual-novel(스토리 화면), pages(다른 화면), animation
 ```
 
@@ -110,7 +112,7 @@ src/
 
 ## 3. 캐릭터
 
-`src/data/characters.js`. 객체의 key 가 캐릭터 id 이고, 스토리에서 `speaker: 'char1'` 처럼 부릅니다. 몇 명이든 추가할 수 있고 인물 화면에는 적힌 순서대로 나옵니다.
+캐릭터는 `src/data/characters.js` 에 적습니다. 객체의 key 가 캐릭터 id 이고, 스토리에서는 `speaker: 'char1'` 처럼 이 id 로 캐릭터를 부릅니다. 캐릭터 수에는 제한이 없으며, 인물 화면에는 적힌 순서대로 나옵니다.
 
 ```js
 export const characters = {
@@ -147,44 +149,43 @@ export const characters = {
 
 비워 둔 항목은 인물 화면에서 자리째 사라집니다.
 
-**표정 추가**: 이미지를 넣고 `standing` 에 한 줄 추가 → 대사에서 `expression: 'angry'`. 인물 화면의 표정 버튼에도 자동으로 생깁니다.
+표정을 더하려면 이미지를 넣고 `standing` 에 한 줄을 추가한 뒤, 대사에 `expression: 'angry'` 처럼 적습니다. 추가한 표정은 인물 화면의 표정 버튼에도 생깁니다.
 
-**얼굴 창**: 스토리 화면의 얼굴 창은 `face` 이미지를 쓰고, 없으면 스탠딩의 `faceCrop` 위치를 확대해 씁니다. 얼굴이 잘리면 `y`(위아래 %)와 `zoom` 을 조절하세요.
+스토리 화면의 얼굴 창은 `face` 에 이미지가 있으면 그 이미지를 쓰고, 없으면 스탠딩 이미지에서 `faceCrop` 위치를 확대해 씁니다. 얼굴이 잘리면 `y`(위아래 위치, %)와 `zoom`(확대 배율)을 조절합니다.
 
 ---
 
 ## 4. 배경
 
-`src/data/backgrounds.js`
+배경은 `src/data/backgrounds.js` 에 적습니다.
 
 ```js
 classroom: {
   label: '교실',                          // 장소 이름 (장면에 title 이 없을 때 창 이름)
   image: 'backgrounds/classroom.jpg',
-  color: '#3a3a52',                       // 이미지가 없을 때 / 로딩 중 색
+  color: '#3a3a52',                       // 이미지가 없을 때와 불러오는 동안의 색
   fit: 'cover',                           // 'cover' 꽉 채움 | 'contain' 전체가 보이게
   bgm: 'sounds/school.mp3',               // (선택)
   effects: {},                            // (선택) 바다 연출
 },
 ```
 
-바다 연출은 원하는 것만 켭니다. 기본은 전부 꺼져 있습니다.
+바다 연출은 기본으로 모두 꺼져 있고, 사용자가 `effects` 에 원하는 것만 적어서 켭니다. `tone` 은 입자의 색감을 `'surface'`, `'deep'`, `'abyss'`, `'dusk'` 중에서 고릅니다.
 
 ```js
 effects: { waves: true, rays: true, caustics: true, bubbles: 24, dust: 30, tone: 'deep' }
-// tone: 'surface' | 'deep' | 'abyss' | 'dusk' (입자 색감)
 ```
 
 ---
 
-## 5. 스토리: 장면
+## 5. 장면
 
-`src/data/story.js`. 스토리는 **장면**들의 묶음이고, 장면끼리는 id 로 이어집니다.
+스토리는 `src/data/story.js` 에 적습니다. 스토리는 장면의 묶음이며, 장면끼리는 id 로 이어집니다.
 
 ```js
 export const storyStart = 'start';        // 처음 장면
 
-export const initialVariables = {         // 스토리 변수와 처음 값 (이름·개수 자유)
+export const initialVariables = {         // 스토리 변수와 처음 값 (이름과 개수는 자유)
   love: 0,
   metAtNight: false,
 };
@@ -201,7 +202,7 @@ export const scenes = {
     bgm: 'sounds/school.mp3',              // (선택) null 이면 정지
     lines: [ /* 대사들 (6장) */ ],
 
-    // 대사가 끝나면 → 아래 중 하나
+    // 대사가 끝나면 아래 중 하나로 이어짐
     choices: [ /* 선택지 */ ],
     // next: 'next_scene',
     // ending: 'auto',
@@ -209,22 +210,24 @@ export const scenes = {
 };
 ```
 
-| 장면 끝 | 동작 |
+장면의 대사가 끝나면 아래 표에 따라 다음으로 넘어갑니다.
+
+| 장면 끝에 적은 것 | 다음 동작 |
 | --- | --- |
-| `choices` | 선택지를 보여 줌 |
-| `next: '장면id'` | 그 장면으로 |
-| `next: [ ... ]` | 조건 분기 (7장) |
-| `ending: '엔딩id'` | 그 엔딩으로 |
-| `ending: 'auto'` | `endings.js` 의 조건으로 엔딩을 자동으로 고름 (8장) |
-| 셋 다 없음 | 엔딩 목록으로 |
+| `choices` | 선택지를 보여 줍니다 |
+| `next: '장면id'` | 그 장면으로 갑니다 |
+| `next: [ ... ]` | 조건에 맞는 곳으로 갑니다 (7장) |
+| `ending: '엔딩id'` | 그 엔딩으로 갑니다 |
+| `ending: 'auto'` | `endings.js` 에 적은 조건으로 엔딩을 고릅니다 (8장) |
+| 셋 다 없음 | 엔딩 목록 화면으로 갑니다 |
 
 ---
 
-## 6. 스토리: 대사와 선택지
+## 6. 대사와 선택지
 
 ### 대사
 
-`text` 외에는 전부 선택입니다.
+대사에는 `text` 만 꼭 적고, 나머지 항목은 필요할 때만 적습니다.
 
 ```js
 lines: [
@@ -249,7 +252,7 @@ lines: [
 ]
 ```
 
-위치: `'far-left' | 'left' | 'center' | 'right' | 'far-right'`
+캐릭터 위치는 `'far-left'`, `'left'`, `'center'`, `'right'`, `'far-right'` 중에서 고릅니다. `cg` 는 화면을 덮는 이벤트 그림(CG, computer graphics)이고, `null` 로 닫습니다.
 
 ### 선택지
 
@@ -261,34 +264,36 @@ choices: [
 ]
 ```
 
-| 필드 | 뜻 |
+| 항목 | 뜻 |
 | --- | --- |
-| `text` | 버튼 글자 |
-| `next` | 갈 장면 (또는 조건 분기 배열) |
-| `ending` | 바로 엔딩으로 (`'auto'` 가능) |
-| `add` | 숫자 변수 더하기 |
-| `set` | 변수 값 정하기 |
-| `if` | 보일 조건 |
+| `text` | 버튼에 보이는 글자 |
+| `next` | 고르면 갈 장면, 또는 조건 분기 배열 |
+| `ending` | 고르면 바로 갈 엔딩 (`'auto'` 도 됩니다) |
+| `add` | 숫자 변수에 더할 값 |
+| `set` | 변수에 정할 값 |
+| `if` | 선택지가 보일 조건 |
+
+`if` 조건이 맞지 않는 선택지는 화면에 나오지 않습니다. 모든 선택지가 숨겨지면 스토리는 장면의 `next` 나 `ending` 으로 넘어갑니다.
 
 ---
 
 ## 7. 변수와 조건 분기
 
-변수는 `story.js` 의 `initialVariables` 에 이름과 처음 값을 적고, 선택지·대사의 `add` / `set` 으로 바꿉니다.
+변수의 이름과 처음 값은 `story.js` 의 `initialVariables` 에 적고, 값은 선택지와 대사의 `add`, `set` 으로 바꿉니다.
 
-`next` 에 배열을 쓰면 위에서부터 처음 맞는 곳으로 갑니다.
+`next` 에 배열을 적으면 스토리는 위에서부터 조건을 보고 처음 맞는 곳으로 갑니다. `if` 가 없는 줄은 앞의 조건이 모두 맞지 않을 때 갈 곳입니다.
 
 ```js
 next: [
   { if: (v) => v.love >= 3 && v.metAtNight, scene: 'confession' },
   { if: (v) => v.love <= -2, ending: 'bad' },
-  { scene: 'normal' },               // if 가 없으면 '그 외 전부'
+  { scene: 'normal' },
 ],
 ```
 
 ### 상태 창에 변수 보여 주기
 
-`site.js` 의 `story.status`:
+상태 창에 보일 변수는 `site.js` 의 `story.status` 에 적습니다.
 
 ```js
 status: [
@@ -299,18 +304,18 @@ status: [
 ],
 ```
 
-비워 두면(`status: []`) 장소 이름만 보입니다.
+`status: []` 처럼 비워 두면 상태 창에는 장소 이름만 나옵니다.
 
 ---
 
 ## 8. 엔딩
 
-`src/data/endings.js`. 엔딩은 몇 개든 만들 수 있고, 이름·조건·연출을 전부 직접 정합니다.
+엔딩은 `src/data/endings.js` 에 적습니다. 사용자는 엔딩의 개수, 이름, 조건, 연출을 모두 직접 정합니다.
 
 ```js
 export const endings = {
   true_end: {
-    code: 'END 1',                          // 번호/이름표
+    code: 'END 1',                          // 번호나 이름표
     title: '엔딩 제목',
     subtitle: '',                           // (선택)
     condition: (v) => v.love >= 5,          // 'auto' 일 때 쓰는 조건
@@ -326,28 +331,28 @@ export const endings = {
   normal_end: {
     code: 'END 2',
     title: '엔딩 제목',
-    // condition 없음 = 위 조건이 전부 안 맞을 때
+    // condition 이 없으므로 위의 조건이 모두 맞지 않을 때 이 엔딩으로 감
     lines: [],
   },
 };
 ```
 
-### 엔딩으로 가는 두 가지 방법
+엔딩으로 보내는 방법은 두 가지입니다.
 
-1. **직접 지정**: 장면 끝·선택지·분기에 `ending: 'true_end'`
-2. **자동 결정**: `ending: 'auto'` → 엔딩을 **적힌 순서대로** 보면서 `condition` 이 처음 맞는 엔딩으로 갑니다. 그래서 조건이 까다로운 엔딩을 위에, `condition` 없는 엔딩을 맨 아래에 두세요.
+1. 장면 끝, 선택지, 조건 분기에 `ending: 'true_end'` 처럼 엔딩 id 를 적으면 그 엔딩으로 갑니다.
+2. `ending: 'auto'` 를 적으면 스토리는 엔딩을 적힌 순서대로 보면서 `condition` 이 처음 맞는 엔딩으로 갑니다. 따라서 조건이 까다로운 엔딩을 위에 두고, `condition` 이 없는 엔딩을 맨 아래에 두어야 합니다.
 
-본 엔딩은 브라우저에 기록되어 엔딩 목록에서 다시 볼 수 있습니다. 못 본 엔딩은 `???` 로 보입니다 (문구는 `site.js` 의 `endings.locked`).
+브라우저는 플레이어가 본 엔딩을 기록해 두고, 엔딩 목록 화면에서 다시 볼 수 있게 합니다. 아직 보지 않은 엔딩은 `site.js` 의 `endings.locked` 에 적은 글자(기본값 `???`)로 가려집니다.
 
 ---
 
-## 9. 창 색 (테마)
+## 9. 창 색
 
-`src/data/theme.js`. 화면의 모든 창이 이 색으로 그려집니다.
+창 색과 글꼴은 `src/data/theme.js` 에 적고, 화면의 모든 창이 이 색으로 그려집니다.
 
 ```
 ┌──────────────────┐ ← edge (바깥 1px 선)
-│▓ 타이틀 바 (bar) │   face 면, hi(밝은 쪽)/lo(어두운 쪽)로 입체
+│▓ 타이틀 바 (bar) │   face 면, hi(밝은 쪽)와 lo(어두운 쪽)로 입체
 │┌────────────────┐│
 ││ body / text    ││ ← 창 안쪽
 │└────────────────┘│
@@ -356,37 +361,37 @@ export const endings = {
 
 | 색 | 쓰이는 곳 |
 | --- | --- |
-| `desk` `deskDot` | 창 사이 바탕과 점무늬 (같은 색이면 무늬 없음) |
+| `desk`, `deskDot` | 창 사이 바탕과 바둑판무늬 (두 색이 같으면 무늬가 없음) |
 | `edge` | 창 바깥 선, 페이지 전환 막 |
-| `hi` `face` `lo` | 테두리·버튼·메뉴 바 (밝은 쪽 / 면 / 어두운 쪽) |
-| `bar` `barText` | 타이틀 바, 메뉴 선택 |
-| `body` `text` `dim` | 창 안쪽, 글자, 흐린 글자 |
-| `select` `selectText` | 고른 선택지 막대 |
+| `hi`, `face`, `lo` | 테두리, 버튼, 메뉴 바의 밝은 쪽, 면, 어두운 쪽 |
+| `bar`, `barText` | 타이틀 바, 메뉴 바에서 고른 항목 |
+| `body`, `text`, `dim` | 창 안쪽, 글자, 흐린 글자 |
+| `select`, `selectText` | 고른 선택지 막대 |
 | `buttonText` | 버튼 글자 |
-| `font` `displayFont` | 글꼴, 큰 글씨 글꼴 |
+| `font`, `displayFont` | 글꼴, 제목처럼 큰 글씨의 글꼴 |
 
 ### 테마 고르기
 
-| 어디 | 방법 |
+| 적용 범위 | 적는 곳 |
 | --- | --- |
-| 사이트 전체 | `defaultTheme: 'classic'` |
-| 장면부터 | 장면에 `theme: 'night'` |
-| 대사부터 | 대사에 `theme: 'night'` |
-| 엔딩 | 엔딩에 `theme: 'night'` |
-| 편지 창, 엔딩 카드 | `paperTheme: 'paper'` |
-| 보낸 사람별 편지 창 | `memories.js` 의 보낸 사람에 `theme` |
+| 사이트 전체 | `theme.js` 의 `defaultTheme: 'classic'` |
+| 어떤 장면부터 | 장면의 `theme: 'night'` |
+| 어떤 대사부터 | 대사의 `theme: 'night'` |
+| 엔딩 | 엔딩의 `theme: 'night'` |
+| 편지 창과 엔딩 카드 | `theme.js` 의 `paperTheme: 'paper'` |
+| 보낸 사람별 편지 창 | `memories.js` 의 보낸 사람 `theme` |
 
-새 테마는 `themes` 에 추가합니다. **바꾸고 싶은 색만** 적으면 나머지는 기본 테마 색을 씁니다.
+새 테마는 `themes` 에 추가하며, 바꾸고 싶은 색만 적으면 나머지 색은 기본 테마의 색을 씁니다.
 
 ```js
 sakura: { bar: '#c04a7a', desk: '#f2c6d6', deskDot: '#eab5c8', select: '#c04a7a', selectText: '#fff' },
 ```
 
-한 번만 쓸 색이면 이름 없이 바로 적어도 됩니다: `theme: { bar: '#226633' }`
+한 곳에서만 쓸 색은 이름을 붙이지 않고 `theme: { bar: '#226633' }` 처럼 바로 적어도 됩니다.
 
 ### 글꼴 바꾸기
 
-기본은 픽셀 글꼴 [Galmuri](https://github.com/quiple/galmuri)입니다. 다른 글꼴을 쓰려면 `index.html` 에 글꼴 링크(또는 `global.css` 에 `@font-face`)를 넣고 테마의 `font` 에 이름을 적습니다.
+기본 글꼴은 픽셀 글꼴 [Galmuri](https://github.com/quiple/galmuri)입니다. 다른 글꼴을 쓰려면 `index.html` 에 글꼴 링크를 넣거나 `global.css` 에 `@font-face` 를 적은 뒤, 테마의 `font` 에 그 글꼴 이름을 적습니다.
 
 ```js
 font: "'Noto Sans KR', sans-serif",
@@ -397,45 +402,44 @@ displayFont: "'Nanum Myeongjo', serif",
 
 ## 10. 창 배치
 
-스토리 화면의 배치는 `site.js` 의 `layout`:
+스토리 화면의 창 배치는 `site.js` 의 `layout` 에 적습니다. 숫자의 단위는 px 이며, 게임 창 전체는 1280×800 입니다.
 
 ```js
 layout: {
   side: 'left',                                   // 옆 칸: 'left' | 'right' | 'none'
-  sideWidth: 248,                                 // 옆 칸 너비 (px, 게임 창은 1280×800)
+  sideWidth: 248,                                 // 옆 칸 너비
   sidePanels: ['status', 'commands', 'portrait'], // 옆 칸 창과 순서. 빼면 사라짐
   textHeight: 212,                                // 대사 창 높이
   namePlate: 'inline',                            // 'inline' 【이름】 | 'bar' 대사 창 타이틀 바에 | 'none'
 },
 ```
 
-예) 얼굴 창만 오른쪽에: `side: 'right', sidePanels: ['portrait']`
-예) 장면을 크게, 옆 칸 없이: `side: 'none'`
+- 얼굴 창만 오른쪽에 두려면 `side: 'right', sidePanels: ['portrait']` 로 적습니다.
+- 옆 칸 없이 장면 창을 넓게 쓰려면 `side: 'none'` 으로 적습니다.
 
-다른 화면(타이틀, 인물, 엔딩 목록…)의 칸 너비는 `src/styles/pages.css` 의 `grid-template-columns` 숫자를 고칩니다. 창 사이 간격은 `global.css` 의 `--gap`, 게임 창 크기는 `settings.js` 의 `screen` 입니다.
+다른 화면의 칸 너비는 `src/styles/pages.css` 의 `grid-template-columns` 숫자로 정합니다. 창 사이 간격은 `global.css` 의 `--gap`, 게임 창 크기는 `settings.js` 의 `screen` 에서 정합니다.
 
 ---
 
-## 11. 메뉴와 화면 켜고 끄기
+## 11. 메뉴
 
-`site.js` 의 `menu`. 줄을 지우면 그 화면이 메뉴 바와 타이틀 메뉴에서 사라집니다. 순서를 바꾸면 메뉴 순서도 바뀝니다.
+메뉴는 `site.js` 의 `menu` 에 적습니다. 줄을 지우면 그 화면이 메뉴 바와 타이틀 메뉴에서 사라지고, 줄 순서를 바꾸면 메뉴 순서도 바뀝니다. `key` 에 적은 글자는 `Alt` 단축키가 되며, 비워 두면 단축키가 없습니다.
 
 ```js
 menu: [
-  { page: 'story', label: '이야기', key: 'S' },     // key: Alt + 글자 단축키 (비우면 없음)
+  { page: 'story', label: '이야기', key: 'S' },
   { page: 'characters', label: '인물', key: 'C' },
   { page: 'endings', label: '엔딩', key: 'E' },
-  // 편지, 관계 화면이 필요 없으면 그 줄을 지움
 ],
 ```
 
-제목·창 이름·버튼 문구도 전부 `site.js` 에 있습니다.
+제목, 창 이름, 버튼 문구도 모두 `site.js` 에 있습니다.
 
 ---
 
 ## 12. 편지 화면
 
-`src/data/memories.js`. 병을 누르면 편지가 열립니다.
+편지 화면은 `src/data/memories.js` 에 적습니다. 플레이어가 병을 누르면 편지가 열립니다.
 
 ```js
 export const bottleAuthors = {
@@ -461,7 +465,7 @@ export const bottles = [
 
 ## 13. 관계 화면
 
-`src/data/relationship.js`. 비워 둔 항목은 자리째 숨겨집니다.
+관계 화면은 `src/data/relationship.js` 에 적으며, 비워 둔 항목은 화면에서 자리째 숨겨집니다.
 
 ```js
 export const relationship = {
@@ -483,9 +487,9 @@ export const relationship = {
 
 ---
 
-## 14. 연출 속도와 효과
+## 14. 연출 속도
 
-`src/data/settings.js`
+연출 숫자는 `src/data/settings.js` 에 있습니다.
 
 ```js
 typing: { charsPerSecond: 38, punctuationPause: 160 },  // 0 이면 한 번에 표시
@@ -494,46 +498,48 @@ skip: { interval: 70 },                                 // 빨리감기 간격
 transition: {
   pageCurtain: 700,      // 페이지 전환 (ms)
   backgroundFade: 1.4,   // 배경 전환 (초)
-  characterEnter: 0.7,   // 등장/퇴장 (초)
+  characterEnter: 0.7,   // 등장과 퇴장 (초)
   expressionFade: 0.35,  // 표정 전환 (초)
-  cgFade: 1.0,           // CG (초)
+  cgFade: 1.0,           // 이벤트 그림 (초)
 },
-reducedMotion: 'auto',   // 'auto'(OS 설정 따름) | true | false
+reducedMotion: 'auto',   // 'auto'(운영체제 설정을 따름) | true | false
 ```
 
-반복 애니메이션(파도, 흔들림 주기)은 `src/styles/animation.css` 맨 위 `:root` 변수입니다.
+`ms` 는 밀리초이며, 1000 이 1초입니다. 파도나 흔들림처럼 반복되는 애니메이션의 주기는 `src/styles/animation.css` 맨 위 `:root` 변수에서 정합니다.
 
 ---
 
-## 15. 사운드
+## 15. 소리
 
-`src/assets/sounds/` 에 넣고 경로를 적습니다.
+소리 파일은 `src/assets/sounds/` 에 넣고 경로를 적습니다.
 
-- 배경음: 장면·대사·엔딩의 `bgm` (`null` = 정지). 지정이 없으면 배경의 `bgm`. 타이틀은 타이틀 배경의 `bgm`.
-- 효과음: 대사의 `sfx` / 타이핑 소리: 캐릭터의 `voiceBlip`
-- 브라우저 정책상 한 번 클릭한 뒤부터 소리가 납니다. 메뉴 바 오른쪽 버튼으로 끌 수 있습니다.
+- 배경음은 장면, 대사, 엔딩의 `bgm` 에 적고, `null` 로 멈춥니다. 이 세 곳에 지정이 없으면 그때 배경의 `bgm` 이 나오고, 타이틀 화면은 타이틀 배경의 `bgm` 을 씁니다.
+- 효과음은 대사의 `sfx` 에, 글자가 찍힐 때 나는 소리는 캐릭터의 `voiceBlip` 에 적습니다.
+- 브라우저 정책 때문에 소리는 플레이어가 화면을 한 번 클릭한 뒤부터 납니다. 플레이어는 메뉴 바 오른쪽 버튼으로 소리를 끌 수 있습니다.
 
 ---
 
 ## 16. 배포
 
-`npm run build` 로 만든 `dist` 폴더를 어디에 올려도 됩니다 (`vite.config.js` 의 `base: './'`). 주소가 `#/characters` 같은 해시 방식이라 서버 설정이 필요 없습니다.
+`npm run build` 로 만든 `dist` 폴더는 어느 주소 아래에 올려도 동작합니다. `vite.config.js` 에 `base: './'` 가 적혀 있고, 페이지 주소가 `#/characters` 같은 해시 방식이라 서버 설정이 필요 없기 때문입니다.
 
-같은 사이트에 이 틀을 여러 개 올리면 `settings.js` 의 `storageKey` 를 서로 다르게 바꾸세요 (엔딩 기록이 섞이지 않게).
+한 사이트에 이 틀을 여러 개 올리면 엔딩 기록이 섞이므로, 틀마다 `settings.js` 의 `storageKey` 를 다르게 적어야 합니다.
 
-**새 화면 추가 (개발자용)**: `src/pages/` 에 컴포넌트 → `src/pages/index.js` 에 등록 → `site.js` 의 `menu` 에 추가.
-
----
-
-## 17. 문제가 생겼을 때
-
-- **화면이 하얗다 / 안 바뀐다** → 터미널에 빨간 에러가 있는지 보세요. 쉼표(`,`)나 괄호가 빠지면 에러가 납니다.
-- **이미지가 실루엣으로 나온다** → 경로 오타입니다. `F12` → Console 에 `[asset]` 경고와 정확한 경로가 나옵니다.
-- **장면·엔딩이 이어지지 않는다** → Console 의 `[데이터 검사]` 를 펼치면 없는 장면/캐릭터/배경/엔딩/테마 id 를 알려 줍니다.
-- **`ending: 'auto'` 인데 엔딩 없이 끝난다** → 맞는 조건이 하나도 없는 것입니다. `condition` 없는 엔딩을 맨 아래에 하나 두세요.
-- **선택지가 안 보인다** → `if` 조건이 맞지 않는 것입니다. 모든 선택지가 숨겨지면 `next`/`ending` 으로 넘어갑니다.
-- **본 엔딩 기록 지우기** → 엔딩 목록 화면의 "기록 지우기".
+새 화면을 추가하려면 개발자가 `src/pages/` 에 컴포넌트를 만들고 `src/pages/index.js` 에 등록한 뒤, `site.js` 의 `menu` 에 줄을 추가합니다.
 
 ---
 
-React 19 · Vite · Framer Motion. 글꼴 Galmuri (SIL Open Font License 1.1, `src/assets/fonts/OFL-Galmuri.md`)
+## 17. 문제 해결
+
+| 증상 | 확인할 것 |
+| --- | --- |
+| 화면이 하얗거나 바뀌지 않습니다 | 터미널에 빨간 에러가 있는지 봅니다. 쉼표(`,`)나 괄호가 빠지면 에러가 납니다 |
+| 이미지가 실루엣으로 나옵니다 | 경로에 오타가 있습니다. 브라우저에서 `F12` 를 눌러 Console 의 `[asset]` 경고에서 경로를 확인합니다 |
+| 장면이나 엔딩이 이어지지 않습니다 | Console 의 `[데이터 검사]` 를 펼치면 없는 장면, 캐릭터, 배경, 엔딩, 테마 id 가 나옵니다 |
+| `ending: 'auto'` 인데 엔딩 없이 끝납니다 | 맞는 조건이 하나도 없는 경우입니다. `condition` 이 없는 엔딩을 맨 아래에 하나 둡니다 |
+| 선택지가 보이지 않습니다 | 그 선택지의 `if` 조건이 맞지 않는 경우입니다 |
+| 본 엔딩 기록을 지우고 싶습니다 | 엔딩 목록 화면의 "기록 지우기" 버튼을 누릅니다 |
+
+---
+
+이 틀은 React 19, Vite, Framer Motion 으로 만들었습니다. 글꼴 Galmuri 는 SIL Open Font License 1.1 을 따르며, 라이선스 전문은 `src/assets/fonts/OFL-Galmuri.md` 에 있습니다.

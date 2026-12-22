@@ -2,14 +2,14 @@
  * 에셋 경로 해석기
  * ------------------------------------------------------------------
  * 데이터 파일에서는 이미지/사운드 경로를 "문자열"로만 적습니다.
- *   예) 'characters/mermaid/default.png'  →  src/assets/characters/mermaid/default.png
+ *   예) 'characters/char1/default.png'  →  src/assets/characters/char1/default.png
  *
  * Vite의 import.meta.glob 으로 src/assets 안의 모든 파일을 미리 등록해 두고,
  * 문자열 경로를 실제 빌드 URL로 바꿔 줍니다. 그래서 data 파일에서 import 문을
  * 쓰지 않아도 되고, 파일을 assets 폴더에 넣기만 하면 바로 사용할 수 있습니다.
  *
  * 지원하는 경로 형식
- *  - 'characters/girl/smile.png'      : src/assets 기준 상대 경로 (권장)
+ *  - 'characters/char1/smile.png'      : src/assets 기준 상대 경로 (권장)
  *  - 'src/assets/characters/...'      : 앞부분은 자동으로 잘라냅니다
  *  - '/images/foo.png'                : public 폴더의 파일
  *  - 'https://...' / 'data:...'       : 외부 URL 그대로 사용
@@ -20,7 +20,7 @@ const modules = import.meta.glob(
   { eager: true, query: '?url', import: 'default' },
 );
 
-/** @type {Record<string, string>} 'characters/girl/smile.png' → 실제 URL */
+/** @type {Record<string, string>} 'characters/char1/smile.png' → 실제 URL */
 const assetTable = {};
 for (const [key, url] of Object.entries(modules)) {
   assetTable[key.replace('../assets/', '')] = url;
