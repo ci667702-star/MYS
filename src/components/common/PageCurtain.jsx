@@ -124,10 +124,18 @@ function WaveCanvas({ covering, half }) {
   const coveringRef = useRef(covering);
   coveringRef.current = covering;
 
-  // 덮기 시작하면 보이게
+  // 덮기 시작하면 보이게. 다 빠질 시간이 지났는데도 남아 있으면 (탭이 멈춰 그림이 늦을 때) 치웁니다
   useEffect(() => {
-    if (covering) setVisible(true);
-  }, [covering]);
+    if (covering) {
+      setVisible(true);
+      return undefined;
+    }
+    const id = setTimeout(() => {
+      state.current.p = 0;
+      setVisible(false);
+    }, half + 200);
+    return () => clearTimeout(id);
+  }, [covering, half]);
 
   useEffect(() => {
     if (!visible) return undefined;
@@ -142,7 +150,7 @@ function WaveCanvas({ covering, half }) {
     s.last = performance.now();
 
     const tick = (now) => {
-      const dt = Math.min(now - s.last, 100);
+      const dt = now - s.last; // 그림이 늦게 그려져도 흐른 시간만큼 바로 따라잡음
       s.last = now;
       s.t += dt / 1000;
       const target = coveringRef.current ? 1 : 0;
