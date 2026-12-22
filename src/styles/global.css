@@ -338,3 +338,14 @@ h2 {
   inset: 0;
   padding: var(--gap);
 }
+
+/* 테두리 없는 창: 메뉴 줄 아래를 꽉 채우는 큰 창 (타이틀 화면, 이야기 화면의 장면) */
+.panel--bare {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.panel--bare > .panel__body {
+  border: 0;
+}

@@ -33,7 +33,7 @@ export default function TitlePage() {
 
   return (
     <div className="screen title-screen">
-      <Panel className="title-screen__scene">
+      <Panel className="title-screen__scene panel--bare">
         <SceneBackground id={t.background} />
         <div className="title-screen__logo">
           {t.logo ? <SafeImage src={t.logo} alt={t.main} fallback={heading} /> : heading}

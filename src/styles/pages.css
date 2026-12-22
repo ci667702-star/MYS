@@ -11,7 +11,7 @@
 
 .title-screen__scene {
   position: absolute;
-  inset: var(--gap);
+  inset: 0; /* 메뉴 줄 아래를 빈틈 없이 꽉 채움 */
 }
 .title-screen__logo {
   position: absolute;

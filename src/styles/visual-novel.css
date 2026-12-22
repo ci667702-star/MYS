@@ -378,3 +378,8 @@
   background: var(--bar-text);
   color: var(--bar);
 }
+
+/* 장면 창이 메뉴 줄 아래를 꽉 채울 때: 바깥 여백 없음 */
+.vn--full {
+  padding: 0;
+}

@@ -179,6 +179,9 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
     ),
   };
 
+  // 옆 칸 없이 대사 창을 띄우면, 장면 창이 테두리·이름 띠 없이 메뉴 줄 아래를 꽉 채웁니다
+  const full = side.length === 0 && layout.text === 'float';
+
   // 명령 창이 없으면 같은 버튼을 대사 창 맨 위 띠에 작은 글자로 둡니다
   const tools = side.includes('commands') ? undefined : (
     <span className="vn-tools">
@@ -201,7 +204,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
 
   return (
     <div
-      className={`vn vn--side-${side.length ? layout.side : 'none'} vn--text-${layout.text === 'float' ? 'float' : 'below'}`}
+      className={`vn vn--side-${side.length ? layout.side : 'none'} vn--text-${layout.text === 'float' ? 'float' : 'below'} ${full ? 'vn--full' : ''}`}
       style={{
         ...themeStyle(state.theme || theme),
         '--side-w': `${layout.sideWidth}px`,
@@ -214,7 +217,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
     >
       {side.length > 0 && <aside className="vn-side">{side.map((id) => sidePanels[id]).filter(Boolean)}</aside>}
 
-      <Panel title={place} extra={scene?.chapter} className="vn-scene">
+      <Panel title={full ? undefined : place} extra={full ? undefined : scene?.chapter} className={`vn-scene ${full ? 'panel--bare' : ''}`}>
         <div key={shakeKey} className={`vn-scene__world ${shakeKey ? 'fx-shake' : ''}`}>
           <SceneBackground id={state.background} />
           <Stage stage={state.stage} speaker={speaker} />
