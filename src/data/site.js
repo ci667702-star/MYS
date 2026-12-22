@@ -59,11 +59,12 @@ export const site = {
 
   // 이야기 화면의 창 배치 (숫자 단위는 화면 점 하나. 게임 화면 전체는 가로 1280, 세로 800)
   layout: {
-    side: 'left', // 옆 칸 위치: 'left' 왼쪽 / 'right' 오른쪽 / 'none' 옆 칸 없이 그림을 크게
+    side: 'none', // 옆 칸 위치: 'left' 왼쪽 / 'right' 오른쪽 / 'none' 옆 칸 없이 그림을 크게
     sideWidth: 248, // 옆 칸 너비
     sidePanels: ['status', 'commands', 'portrait'], // 옆 칸에 넣을 창과 순서. 빼면 그 창이 사라집니다
     //                                                'status' 상태 / 'commands' 버튼 / 'portrait' 얼굴
-    textHeight: 212, // 아래 대사 창 높이
+    text: 'float', // 대사 창 위치: 'float' 장면 그림 위에 띄움 / 'below' 장면 아래에 따로
+    textHeight: 200, // 대사 창 높이
     namePlate: 'inline', // 말하는 사람 이름을 어디에 쓸지
     //                      'inline' 대사 첫 줄에 【이름】 / 'bar' 대사 창 맨 위 띠에 / 'none' 안 씀
   },

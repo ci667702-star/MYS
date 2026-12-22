@@ -147,7 +147,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
   // 버튼을 마우스로 누른 뒤 Space 를 치면 그 버튼이 또 눌리는 문제를 막습니다
   const noFocus = (e) => e.preventDefault();
 
-  const layout = { side: 'left', sideWidth: 248, sidePanels: ['status', 'commands', 'portrait'], textHeight: 212, namePlate: 'inline', ...site.layout };
+  const layout = { side: 'left', sideWidth: 248, sidePanels: ['status', 'commands', 'portrait'], textHeight: 212, namePlate: 'inline', text: 'below', ...site.layout };
   const side = layout.side === 'none' ? [] : layout.sidePanels;
 
   const sidePanels = {
@@ -179,9 +179,29 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
     ),
   };
 
+  // 명령 창이 없으면 같은 버튼을 대사 창 맨 위 띠에 작은 글자로 둡니다
+  const tools = side.includes('commands') ? undefined : (
+    <span className="vn-tools">
+      <button type="button" className="vn-tool" onMouseDown={noFocus} onClick={stop(() => setLogOpen(true))}>
+        {site.ui.log}
+      </button>
+      <button type="button" className={`vn-tool ${auto ? 'is-on' : ''}`} aria-pressed={auto} onMouseDown={noFocus} onClick={stop(() => setAuto((v) => !v))}>
+        {site.ui.auto}
+      </button>
+      <button type="button" className={`vn-tool ${skip ? 'is-on' : ''}`} aria-pressed={skip} onMouseDown={noFocus} onClick={stop(() => setSkip((v) => !v))}>
+        {site.ui.skip}
+      </button>
+      {commands.map((c) => (
+        <button type="button" key={c.label} className="vn-tool" onMouseDown={noFocus} onClick={stop(c.onClick)}>
+          {c.label}
+        </button>
+      ))}
+    </span>
+  );
+
   return (
     <div
-      className={`vn vn--side-${side.length ? layout.side : 'none'}`}
+      className={`vn vn--side-${side.length ? layout.side : 'none'} vn--text-${layout.text === 'float' ? 'float' : 'below'}`}
       style={{
         ...themeStyle(state.theme || theme),
         '--side-w': `${layout.sideWidth}px`,
@@ -210,6 +230,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
         choices={choices}
         onChoose={choose}
         namePlate={layout.namePlate}
+        tools={tools}
       />
 
       <BacklogPanel open={logOpen} history={state.history} onClose={() => setLogOpen(false)} />

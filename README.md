@@ -406,16 +406,21 @@ displayFont: "'Nanum Myeongjo', serif",
 
 ```js
 layout: {
-  side: 'left',                                   // 옆 칸: 'left' | 'right' | 'none'
+  side: 'none',                                   // 옆 칸: 'left' | 'right' | 'none'
   sideWidth: 248,                                 // 옆 칸 너비
   sidePanels: ['status', 'commands', 'portrait'], // 옆 칸 창과 순서. 빼면 사라짐
-  textHeight: 212,                                // 대사 창 높이
+  text: 'float',                                  // 대사 창: 'float' 장면 위에 띄움 | 'below' 장면 아래에 따로
+  textHeight: 200,                                // 대사 창 높이
   namePlate: 'inline',                            // 'inline' 【이름】 | 'bar' 대사 창 타이틀 바에 | 'none'
 },
 ```
 
+기본 배치는 장면 창이 화면 전체를 차지하고, 대사 창이 그 위 아래쪽에 떠 있는 모양입니다.
+
+- 옆 칸에 `'commands'` 가 없으면 기록·자동·빨리감기 버튼은 대사 창 맨 위 띠 오른쪽에 작은 글자로 나옵니다.
+- 예전처럼 왼쪽에 상태·명령·얼굴 창을 두려면 `side: 'left', text: 'below'` 로 적습니다.
 - 얼굴 창만 오른쪽에 두려면 `side: 'right', sidePanels: ['portrait']` 로 적습니다.
-- 옆 칸 없이 장면 창을 넓게 쓰려면 `side: 'none'` 으로 적습니다.
+- 대사 창이 장면 창 테두리에서 떨어진 거리는 `visual-novel.css` 의 `.vn--text-float .vn-text` 의 `margin` 에서 바꿉니다.
 
 다른 화면의 칸 너비는 `src/styles/pages.css` 의 `grid-template-columns` 숫자로 정합니다. 창 사이 간격은 `global.css` 의 `--gap`, 게임 창 크기는 `settings.js` 의 `screen` 에서 정합니다.
 

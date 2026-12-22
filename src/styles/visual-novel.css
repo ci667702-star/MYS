@@ -337,3 +337,44 @@
 .backlog__empty {
   color: var(--dim);
 }
+
+/* ---------------- 대사 창을 장면 위에 띄울 때 (site.js 의 layout.text: 'float') ---------------- */
+
+.vn--text-float {
+  grid-template-rows: 1fr;
+  grid-template-areas: 'side scene';
+}
+.vn--text-float.vn--side-right {
+  grid-template-areas: 'scene side';
+}
+.vn--text-float.vn--side-none {
+  grid-template-areas: 'scene';
+}
+.vn--text-float .vn-text {
+  grid-area: scene;
+  align-self: end;
+  height: var(--text-h, 200px);
+  margin: 0 40px 28px; /* 장면 창 테두리에서 떨어진 거리: 위아래 0, 양옆 40, 아래 28 */
+  z-index: 5;
+}
+
+/* 대사 창 맨 위 띠의 작은 버튼 (기록·자동·빨리감기) */
+.vn-tools {
+  display: flex;
+  gap: 2px;
+}
+.vn-tool {
+  height: 16px;
+  padding: 0 6px;
+  font-size: 11px;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+}
+.vn-tool:hover {
+  border-color: currentColor;
+}
+.vn-tool.is-on {
+  background: var(--bar-text);
+  color: var(--bar);
+}

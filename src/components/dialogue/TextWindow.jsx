@@ -19,8 +19,9 @@ import Panel from '../common/Panel.jsx';
  * @param {Array<object>} props.choices 지금 보이는 선택지 (없으면 빈 목록)
  * @param {(choice: object) => void} props.onChoose 선택지를 골랐을 때 할 일
  * @param {'inline' | 'bar' | 'none'} [props.namePlate='inline'] 이름을 어디에 쓸지 (site.js 의 layout.namePlate)
+ * @param {React.ReactNode} [props.tools] 대사 창 맨 위 띠 오른쪽에 둘 작은 버튼 (기록·자동·빨리감기)
  */
-export default function TextWindow({ line, shown, done, choices, onChoose, namePlate = 'inline' }) {
+export default function TextWindow({ line, shown, done, choices, onChoose, namePlate = 'inline', tools }) {
   const choosing = choices.length > 0;
   const [cursor, setCursor] = useState(0);
 
@@ -51,6 +52,7 @@ export default function TextWindow({ line, shown, done, choices, onChoose, nameP
   return (
     <Panel
       title={namePlate === 'bar' ? name : undefined}
+      extra={tools}
       className={`vn-text ${narration ? 'is-narration' : ''}`}
       style={color ? { '--speaker': color } : undefined}
     >

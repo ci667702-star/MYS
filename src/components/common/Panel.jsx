@@ -31,7 +31,7 @@ export default function Panel({
 }) {
   return (
     <section className={`panel ${className}`} style={{ ...themeStyle(theme), ...style }} {...rest}>
-      {title != null && title !== '' && (
+      {((title != null && title !== '') || (extra != null && extra !== '')) && (
         <header className="panel__bar">
           <span className="panel__title">{title}</span>
           {extra != null && extra !== '' && <span className="panel__extra">{extra}</span>}
