@@ -16,9 +16,6 @@ export const site = {
   documentTitle: '제목 없음',
 
   // 타이틀(첫) 화면
-  // 모든 화면 뒤에 깔 장면 그림 (backgrounds.js 의 이름). 창이 반투명이라 비쳐 보입니다. 비우면 바둑판 무늬 바탕
-  pageBackground: 'sea',
-
   title: {
     main: '제목 없음', // 큰 제목. 화면 맨 위 메뉴 줄 왼쪽에도 나옵니다
     sub: '', // 제목 아래 작은 한 줄. 비우면 안 나옵니다
