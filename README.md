@@ -95,10 +95,11 @@ src/
 ├── assets/            이미지, 소리, 글꼴
 ├── data/              내용과 모양 (사용자가 고치는 곳)
 ├── components/
-│   ├── common/          Panel(창), GameWindow(1280×800 게임 창), MenuBar, SafeImage, DevNote, PageCurtain
+│   ├── common/          Panel(창), FloatWindow(끌어서 옮기는 창), GameWindow(1280×800 게임 창), MenuBar, SafeImage, DevNote, PageCurtain
 │   ├── dialogue/        VisualNovelPlayer(스토리 화면 조립), TextWindow(대사·선택지), StatusPanel, BacklogPanel, CGLayer
 │   ├── character/       Stage(무대), CharacterStanding, Portrait(얼굴 창), CharacterPlaceholder
 │   ├── memories/        편지 병, 편지 창
+│   ├── relationship/    DesktopPets(관계 화면의 펫)
 │   └── effects/         SceneBackground, 바다 연출(파도·빛줄기·물빛·입자), 화면 효과
 ├── hooks/             useStoryEngine(진행 엔진), useTransition(페이지 이동), useTypewriter
 ├── pages/             화면과 등록표 index.js
@@ -470,7 +471,7 @@ export const bottles = [
 
 ## 13. 관계 화면
 
-관계 화면은 `src/data/relationship.js` 에 적으며, 비워 둔 항목은 화면에서 자리째 숨겨집니다.
+관계 화면은 바탕화면처럼 생겼습니다. 두 캐릭터가 데스크톱 펫처럼 돌아다니고, 소개·생각·일화는 끌어서 옮길 수 있는 창에 나옵니다. 내용은 `src/data/relationship.js` 에 적으며, 비워 둔 글은 화면에서 자리째 숨겨집니다.
 
 ```js
 export const relationship = {
@@ -487,8 +488,46 @@ export const relationship = {
   episodes: [
     { title: '일화 제목', illustration: '', text: `본문`, dialogue: [{ speaker: 'hana', text: '대사' }] },
   ],
+
+  pets: {
+    hana: { image: 'characters/hana/pet.png', size: 120, speed: 40, start: { x: 35, y: 82 }, lines: ['안녕', '배고파'] },
+    jun: { image: '', size: 130, speed: 30, start: { x: 62, y: 86 }, lines: ['…'] },
+  },
+  meet: [
+    [{ speaker: 'hana', text: '어, 준이다' }, { speaker: 'jun', text: '또 만났네' }],
+  ],
+  windows: [
+    { id: 'about', x: 28, y: 28, w: 320, h: 300 },
+    { id: 'thoughts', x: 380, y: 28, w: 460, h: 190 },
+    { id: 'episodes', x: 872, y: 28, w: 380, h: 440 },
+  ],
+  movableWindows: true,
 };
 ```
+
+**펫 (`pets`)**
+
+| 항목 | 뜻 |
+| --- | --- |
+| `image` | 펫 그림 경로. 배경이 투명한 작은 전신 png 가 좋습니다. 비우면 사람 모양으로 나옵니다 |
+| `size` | 펫 키 (화면 점 단위) |
+| `speed` | 1초에 걷는 거리. `0` 이면 제자리에 서 있습니다 |
+| `start` | 처음 자리. 왼쪽 위 `0`, 오른쪽 아래 `100` |
+| `flip` | 그림이 왼쪽을 보고 있으면 `true` |
+| `lines` | 펫을 눌렀을 때 하는 말. 여러 개면 하나를 골라 말합니다 |
+
+- 펫은 걷다가 멈추기를 되풀이하고, 마우스로 집어서 옮길 수 있습니다.
+- 두 펫이 가까이 붙으면 마주 보고 `meet` 의 대화 한 묶음을 한 줄씩 말풍선으로 주고받습니다. `meet: []` 로 비우면 그냥 지나갑니다.
+- `settings.js` 의 `reducedMotion` 을 `true` 로 하면 펫이 걷지 않고 제자리에 서 있습니다.
+
+**창 (`windows`)**
+
+- `id` 는 `'about'` 소개, `'thoughts'` 서로의 생각, `'episodes'` 일화 중 하나입니다. 줄을 지우면 그 창이 사라집니다.
+- `x`, `y` 는 창 왼쪽 위 모서리 자리, `w`, `h` 는 너비와 높이입니다. 메뉴 줄 아래 바탕화면은 가로 1280, 세로 약 780 입니다.
+- `movableWindows: true` 면 창 맨 위 띠를 끌어서 옮길 수 있고, 옮긴 자리는 브라우저가 기억합니다. 오른쪽 아래 `창 자리 되돌리기` 버튼을 누르면 처음 자리로 돌아갑니다.
+- `movableWindows: false` 면 창이 `windows` 에 적은 자리에 고정됩니다.
+
+창 이름과 버튼 글자는 `site.js` 의 `relationship` 에서 바꿉니다.
 
 ---
 

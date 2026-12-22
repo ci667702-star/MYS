@@ -110,8 +110,10 @@ export const site = {
   relationship: {
     title: '관계',
     episodesTitle: '일화',
+    thoughtsTitle: '서로의 생각', // 생각 창의 이름
     thoughtTitle: '{from}의 시선', // {from} 자리에 생각하는 사람, {to} 자리에 상대 이름이 들어갑니다
-    background: 'sea',
+    background: 'sea', // 바탕화면에 깔리는 배경 (backgrounds.js 의 이름표)
+    resetLayout: '창 자리 되돌리기', // 창을 옮긴 뒤 오른쪽 아래에 나오는 버튼
   },
 
   // 엔딩 화면과 엔딩 목록 화면

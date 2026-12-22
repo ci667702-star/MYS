@@ -79,6 +79,11 @@ export function validateData() {
   });
 
   (relationship.pair || []).forEach((id) => checkChar(id, 'relationship.js pair'));
+  Object.keys(relationship.pets || {}).forEach((id) => checkChar(id, 'relationship.js pets'));
+  (relationship.meet || []).flat().forEach((l) => l && checkChar(l.speaker, 'relationship.js meet'));
+  (relationship.windows || []).forEach((w) => {
+    if (!['about', 'thoughts', 'episodes'].includes(w.id)) warn(`relationship.js windows: '${w.id}' 라는 창은 없습니다. ('about', 'thoughts', 'episodes' 중 하나)`);
+  });
 
   if (problems.length) {
     console.groupCollapsed(`%c[데이터 검사] 확인할 항목 ${problems.length}개`, 'color:#5fe0cf');
