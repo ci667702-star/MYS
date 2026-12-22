@@ -20,13 +20,13 @@
 //     theme     : (필요할 때만) 편지 창 색. theme.js 의 테마 이름 (안 적으면 paperTheme)
 export const bottleAuthors = {
   char1: {
-    label: '캐릭터 1',
+    label: '바다',
     character: 'char1',
     glass: '#a9d9e6',
     paper: '#fdf9fb',
   },
   char2: {
-    label: '캐릭터 2',
+    label: '인어',
     character: 'char2',
     glass: '#c9aedb',
     paper: '#fdf9fb',
@@ -52,8 +52,7 @@ export const bottles = [
     id: 'letter-01',
     author: 'char1',
     title: '편지 제목',
-    content: `편지 내용은 memories.js 의 bottles 에 적습니다.
-줄을 바꾸면 그대로 줄이 바뀝니다.`,
+    content: ``,
   },
   {
     id: 'letter-02',
