@@ -12,6 +12,7 @@ export default function MenuBar() {
   return (
     <nav className="menubar" onClick={(e) => e.stopPropagation()}>
       <button type="button" className="menubar__home" onClick={() => navigate('title')}>
+        <PixelDisk />
         {site.title.main}
       </button>
       {site.menu.map((m) => (
@@ -34,5 +35,16 @@ export default function MenuBar() {
         <SoundToggle />
       </div>
     </nav>
+  );
+}
+
+/** 제목 왼쪽의 작은 픽셀 플로피 디스크 아이콘 */
+function PixelDisk() {
+  return (
+    <svg className="menubar__icon" viewBox="0 0 12 12" width="20" height="20" shapeRendering="crispEdges" aria-hidden>
+      <path fill="currentColor" d="M0 0h10l2 2v10H0z" />
+      <path fill="var(--bar)" d="M3 1h5v3H3zM2 7h8v4H2z" />
+      <path fill="currentColor" d="M6 1h1v2H6zM3 8h6v1H3z" />
+    </svg>
   );
 }

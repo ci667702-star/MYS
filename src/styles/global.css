@@ -27,7 +27,7 @@
 }
 
 :root {
-  --menubar-h: 26px;
+  --menubar-h: 40px;
   --gap: 8px; /* 창과 창 사이 간격 */
 }
 
@@ -138,15 +138,24 @@ h2 {
   flex: 0 0 auto;
   display: flex;
   align-items: stretch;
-  padding: 0 2px;
-  background: var(--face);
-  color: var(--button-text);
+  padding: 0 6px;
+  background: var(--bar); /* 맨 위 제목 띠: 창 이름 띠와 같은 색 */
+  color: var(--bar-text);
   border-bottom: 1px solid var(--edge);
-  box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo);
 }
+/* 왼쪽: 아이콘 + 게임 제목 (누르면 타이틀 화면) */
 .menubar__home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
   padding: 0 12px;
+  font-family: var(--font-display);
+  font-size: 18px;
   font-weight: 700;
+}
+.menubar__icon {
+  flex: 0 0 auto;
 }
 .menubar__item,
 .menubar__tools > * {
@@ -155,15 +164,17 @@ h2 {
 .menubar__item u {
   text-underline-offset: 2px;
 }
+.menubar__item {
+  font-size: 13px;
+}
 .menubar__home:hover,
 .menubar__item:hover,
 .menubar__item.is-active,
 .menubar__tools > *:hover {
-  background: var(--bar);
-  color: var(--bar-text);
+  background: var(--select);
+  color: var(--select-text);
 }
 .menubar__tools {
-  margin-left: auto;
   display: flex;
   align-items: stretch;
 }

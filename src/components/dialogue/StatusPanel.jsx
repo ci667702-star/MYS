@@ -10,11 +10,17 @@ import Panel from '../common/Panel.jsx';
  * @param {string} [props.chapter] 장 이름 (장면의 chapter)
  * @param {object} props.variables 지금 기억하고 있는 숫자들
  * @param {Array<object>} [props.fields] 보여 줄 숫자 목록 (안 주면 site.js 의 story.status)
+ * @param {boolean} [props.floating=false] 장면 왼쪽 위에 띄운 상자로 보일지 (이름 띠 없음, 게이지는 긴 막대)
  */
-export default function StatusPanel({ place, chapter, variables, fields: list = site.story.status }) {
+export default function StatusPanel({ place, chapter, variables, fields: list = site.story.status, floating = false }) {
   const fields = (list || []).filter((f) => !f.hidden);
   return (
-    <Panel title={site.story.statusTitle} className="vn-status" pad>
+    <Panel
+      title={floating ? undefined : site.story.statusTitle}
+      className={`vn-status ${floating ? 'vn-status--float' : ''}`}
+      pad
+      onClick={floating ? (e) => e.stopPropagation() : undefined}
+    >
       {chapter && <p className="vn-status__chapter">{chapter}</p>}
       <p className="vn-status__place">{place}</p>
       {fields.length > 0 && (

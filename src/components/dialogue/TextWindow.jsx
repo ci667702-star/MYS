@@ -18,7 +18,7 @@ import Panel from '../common/Panel.jsx';
  * @param {boolean} props.done 글자가 다 찍혔는지
  * @param {Array<object>} props.choices 지금 보이는 선택지 (없으면 빈 목록)
  * @param {(choice: object) => void} props.onChoose 선택지를 골랐을 때 할 일
- * @param {'inline' | 'bar' | 'none'} [props.namePlate='inline'] 이름을 어디에 쓸지 (site.js 의 layout.namePlate)
+ * @param {'inline' | 'above' | 'bar' | 'none'} [props.namePlate='inline'] 이름을 어디에 쓸지 (site.js 의 layout.namePlate)
  * @param {React.ReactNode} [props.tools] 대사 창 맨 위 띠 오른쪽에 둘 작은 버튼 (기록·자동·빨리감기)
  */
 export default function TextWindow({ line, shown, done, choices, onChoose, namePlate = 'inline', tools }) {
@@ -58,6 +58,7 @@ export default function TextWindow({ line, shown, done, choices, onChoose, nameP
     >
       <div className="vn-text__inner">
         {namePlate === 'inline' && name && <p className="vn-text__name">【{name}】</p>}
+        {namePlate === 'above' && name && <p className="vn-text__name vn-text__name--above">{name}</p>}
         {choosing ? (
           <ol className="pick-list vn-text__choices" onClick={(e) => e.stopPropagation()}>
             {choices.map((choice, i) => (

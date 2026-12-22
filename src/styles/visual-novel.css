@@ -383,3 +383,109 @@
 .vn--full {
   padding: 0;
 }
+
+/* ---------------- 장면 왼쪽 위에 띄운 상태 상자 (site.js 의 layout.statusFloat) ---------------- */
+
+.vn-status--float {
+  grid-area: scene;
+  align-self: start;
+  justify-self: start;
+  z-index: 5;
+  width: 300px;
+  margin: 20px;
+  padding: 0;
+  background: color-mix(in srgb, var(--face) 80%, transparent);
+  border: 2px solid var(--hi);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.vn-status--float > .panel__body {
+  background: none;
+  border: 0;
+  padding: 16px 22px 18px;
+}
+.vn-status--float .vn-status__place {
+  font-size: 20px;
+}
+.vn-status--float .vn-status__row {
+  flex-wrap: wrap;
+  padding: 4px 0;
+  font-size: 16px;
+}
+.vn-status--float .vn-status__row dt {
+  color: var(--text);
+}
+/* 게이지는 이름 아래에 길게 차오르는 막대로 */
+.vn-status--float .vn-status__row dd:has(.gauge) {
+  flex: 1 0 100%;
+}
+.vn-status--float .gauge {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  height: 12px;
+  margin-top: 6px;
+  background: var(--lo);
+  border: 1px solid var(--edge);
+}
+.vn-status--float .gauge i {
+  flex: 1;
+  width: auto;
+  height: auto;
+  border: 0;
+}
+.vn-status--float .gauge i.is-on {
+  background: var(--select);
+}
+
+/* ---------------- 이름: 대사 위 줄에 괄호 없이 (site.js 의 layout.namePlate: 'above') ---------------- */
+
+.vn-text__name--above {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+/* ---------------- 띠 없는 반투명 대사 창 (site.js 의 layout.textStyle: 'clear') ----------------
+   화면 아래를 양옆까지 꽉 채우고, 위쪽에 가는 밝은 선 하나. 뒤의 캐릭터가 비쳐 보입니다. */
+
+.vn--text-clear .vn-text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 2px solid var(--hi);
+  box-shadow: none;
+  background: color-mix(in srgb, var(--body) 84%, transparent);
+}
+.vn--text-clear .vn-text > .panel__body {
+  background: none;
+  border: 0;
+}
+/* 기록·자동·빨리감기: 띠 없이 오른쪽 위 구석에 작게 */
+.vn--text-clear .vn-text > .panel__bar {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 2;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--dim);
+}
+.vn--text-clear .vn-tool.is-on {
+  background: var(--select);
+  color: var(--select-text);
+}
+.vn--text-clear .vn-text__inner {
+  padding: 20px 40px 40px;
+}
+.vn--text-clear .vn-text__body {
+  font-size: 22px;
+}
+/* ▼ 는 왼쪽 아래 */
+.vn--text-clear .vn-text__next {
+  left: 40px;
+  right: auto;
+  bottom: 14px;
+  font-size: 16px;
+}

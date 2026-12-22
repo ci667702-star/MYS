@@ -64,9 +64,11 @@ export const site = {
     sidePanels: ['status', 'commands', 'portrait'], // 옆 칸에 넣을 창과 순서. 빼면 그 창이 사라집니다
     //                                                'status' 상태 / 'commands' 버튼 / 'portrait' 얼굴
     text: 'float', // 대사 창 위치: 'float' 장면 그림 위에 띄움 / 'below' 장면 아래에 따로
-    textHeight: 230, // 대사 창 높이
-    namePlate: 'inline', // 말하는 사람 이름을 어디에 쓸지
-    //                      'inline' 대사 첫 줄에 【이름】 / 'bar' 대사 창 맨 위 띠에 / 'none' 안 씀
+    textHeight: 210, // 대사 창 높이
+    textStyle: 'clear', // 대사 창 모양: 'window' 이름 띠가 있는 창 / 'clear' 띠 없이 화면 아래를 꽉 채운 반투명 창
+    namePlate: 'above', // 말하는 사람 이름을 어디에 쓸지
+    //                      'above' 대사 위 줄에 캐릭터 색으로 / 'inline' 대사 첫 줄에 【이름】 / 'bar' 대사 창 맨 위 띠에 / 'none' 안 씀
+    statusFloat: true, // 옆 칸이 없을 때 상태 상자를 장면 왼쪽 위에 띄울지 (true / false)
   },
 
   // 여러 화면에 나오는 버튼과 안내 문구

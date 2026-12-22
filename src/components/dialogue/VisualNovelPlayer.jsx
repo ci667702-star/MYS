@@ -204,7 +204,7 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
 
   return (
     <div
-      className={`vn vn--side-${side.length ? layout.side : 'none'} vn--text-${layout.text === 'float' ? 'float' : 'below'} ${full ? 'vn--full' : ''}`}
+      className={`vn vn--side-${side.length ? layout.side : 'none'} vn--text-${layout.text === 'float' ? 'float' : 'below'} ${full ? 'vn--full' : ''} ${layout.textStyle === 'clear' ? 'vn--text-clear' : ''}`}
       style={{
         ...themeStyle(state.theme || theme),
         '--side-w': `${layout.sideWidth}px`,
@@ -225,6 +225,11 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
         </div>
         <ScreenEffect effect={state.effect} />
       </Panel>
+
+      {/* 옆 칸이 없을 때 상태 상자를 장면 왼쪽 위에 띄움 (site.js 의 layout.statusFloat) */}
+      {full && layout.statusFloat && (
+        <StatusPanel place={place} chapter={scene?.chapter} variables={state.variables} fields={statusFields} floating />
+      )}
 
       <TextWindow
         line={state.phase === 'end' ? undefined : line}
