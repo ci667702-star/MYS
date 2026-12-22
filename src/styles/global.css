@@ -326,11 +326,63 @@ h2 {
    페이지 전환 막 / 페이지 공통
    ================================================================== */
 
-.page-curtain {
+.page-wave {
   position: absolute;
   inset: 0;
   z-index: 1000;
-  background: var(--edge);
+  overflow: hidden;
+  pointer-events: none;
+}
+/* 바다 전체: 위쪽 72 는 출렁이는 파도 머리, 나머지는 물 */
+.page-wave__sea {
+  position: absolute;
+  top: -72px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+.page-wave__crest {
+  display: block;
+  flex: 0 0 auto;
+  margin-bottom: -1px;
+}
+.page-wave__back {
+  fill: color-mix(in srgb, var(--bar) 55%, var(--hi));
+  animation: wave-slosh-back 0.9s steps(5) infinite;
+}
+.page-wave__front {
+  fill: var(--bar);
+  animation: wave-slosh 0.7s steps(5) infinite;
+}
+.page-wave__front .page-wave__foam {
+  fill: var(--hi); /* 물거품 */
+}
+/* 물: 위에서 아래로 깊어지는 띠 (픽셀 게임처럼 경계가 딱 끊어짐) */
+.page-wave__body {
+  flex: 1;
+  background: linear-gradient(
+    var(--bar) 0 18%,
+    color-mix(in srgb, var(--bar) 65%, var(--edge)) 18% 46%,
+    color-mix(in srgb, var(--bar) 30%, var(--edge)) 46% 74%,
+    var(--edge) 74%
+  );
+}
+.page-wave__plain {
+  position: absolute;
+  inset: 0;
+  background: var(--bar);
+  pointer-events: auto;
+}
+@keyframes wave-slosh {
+  from { transform: translateX(0); }
+  to { transform: translateX(-160px); }
+}
+@keyframes wave-slosh-back {
+  from { transform: translateX(-160px); }
+  to { transform: translateX(0); }
 }
 
 .screen {
