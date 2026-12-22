@@ -31,7 +31,7 @@ export const characters = {
     // fullName: '',  // (넣고 싶을 때만) 인물 화면에 크게 보일 전체 이름. 없으면 name 을 씁니다
     // subName: '',   // (넣고 싶을 때만) 큰 이름 아래 작은 글씨 (영어 이름, 별명 등)
     //                // 쓰려면 줄 맨 앞의 // 를 지우세요
-    color: '#9dc4d8', // 이름 글자 색
+    color: '#3f6e8e', // 이름 글자 색
 
     // 표정별 서 있는 그림. 왼쪽이 표정 이름(마음대로), 오른쪽이 그림 경로입니다.
     // 표정을 늘리려면 한 줄씩 더 적습니다.  예) smile: 'characters/char1/smile.png',
@@ -63,7 +63,7 @@ export const characters = {
 
   char2: {
     name: '캐릭터 2',
-    color: '#deb67f',
+    color: '#8a4b79',
     standing: {
       default: '',
     },

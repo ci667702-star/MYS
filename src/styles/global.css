@@ -108,7 +108,7 @@ h2 {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #000;
+  background: var(--desk);
   font-family: var(--font);
   color: var(--text);
 }

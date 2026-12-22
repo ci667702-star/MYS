@@ -22,14 +22,14 @@ export const bottleAuthors = {
   char1: {
     label: '캐릭터 1',
     character: 'char1',
-    glass: '#94c3b3',
-    paper: '#f2ebd9',
+    glass: '#a9d9e6',
+    paper: '#fdf9fb',
   },
   char2: {
     label: '캐릭터 2',
     character: 'char2',
-    glass: '#cc9961',
-    paper: '#f2ebd9',
+    glass: '#c9aedb',
+    paper: '#fdf9fb',
   },
 };
 

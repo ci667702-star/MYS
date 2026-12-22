@@ -28,8 +28,8 @@
   font-size: 72px;
   line-height: 1.1;
   word-break: keep-all;
-  color: var(--text);
-  /* 글자 뒤 검은 그림자: 배경 그림이 밝아도 제목이 잘 보이게 */
+  color: var(--hi);
+  /* 글자 뒤 진한 테두리 그림자: 배경 그림이 밝아도 제목이 잘 보이게 */
   text-shadow:
     4px 4px 0 var(--edge),
     2px 2px 0 var(--edge);
