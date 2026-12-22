@@ -567,6 +567,12 @@ reducedMotion: 'auto',   // 'auto'(운영체제 설정을 따름) | true | false
 
 `npm run build` 로 만든 `dist` 폴더는 어느 주소 아래에 올려도 동작합니다. `vite.config.js` 에 `base: './'` 가 적혀 있고, 페이지 주소가 `#/characters` 같은 해시 방식이라 서버 설정이 필요 없기 때문입니다.
 
+**GitHub Pages 로 올리기**
+
+1. 저장소 Settings → Pages → Build and deployment → Source 를 `GitHub Actions` 로 바꿉니다.
+2. `main` 에 올리면 `.github/workflows/deploy.yml` 이 사이트를 만들어 올립니다. 진행 상황은 Actions 탭에서 봅니다.
+3. 주소는 `https://아이디.github.io/저장소이름/` 입니다.
+
 한 사이트에 이 틀을 여러 개 올리면 엔딩 기록이 섞이므로, 틀마다 `settings.js` 의 `storageKey` 를 다르게 적어야 합니다.
 
 새 화면을 추가하려면 개발자가 `src/pages/` 에 컴포넌트를 만들고 `src/pages/index.js` 에 등록한 뒤, `site.js` 의 `menu` 에 줄을 추가합니다.
