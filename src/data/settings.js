@@ -31,7 +31,7 @@ export const settings = {
 
   /** 화면 전환 */
   transition: {
-    pageCurtain: 900, // 페이지가 바뀔 때 물결 커튼이 덮였다 걷히는 시간 (전체)
+    pageCurtain: 700, // 페이지가 바뀔 때 화면을 덮었다 걷히는 시간 (전체)
     backgroundFade: 1.4, // 배경 크로스페이드 (초)
     characterEnter: 0.7, // 캐릭터 등장/퇴장 (초)
     expressionFade: 0.35, // 표정 변경 크로스페이드 (초)
@@ -45,9 +45,9 @@ export const settings = {
     maxDevicePixelRatio: 1.5, // 고해상도 화면에서 캔버스 해상도 상한 (성능용)
   },
 
-  /** 유리병 */
+  /** 편지 화면의 병 */
   bottles: {
-    enterStagger: 0.12, // 병이 하나씩 떠오르는 간격 (초)
+    enterStagger: 0.12, // 병이 하나씩 나타나는 간격 (초)
   },
 
   /**
@@ -58,5 +58,5 @@ export const settings = {
   reducedMotion: 'auto',
 
   /** 엔딩 달성 기록을 브라우저에 저장할 때 쓰는 키 (사이트를 여러 개 만들면 바꿔 주세요) */
-  storageKey: 'abyss-bottle-vn',
+  storageKey: 'vn-template',
 };

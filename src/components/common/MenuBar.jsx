@@ -11,7 +11,6 @@ export default function MenuBar() {
   return (
     <nav className="menubar" onClick={(e) => e.stopPropagation()}>
       <button type="button" className="menubar__home" onClick={() => navigate('title')}>
-        <img className="menubar__icon" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
         {site.title.main}
       </button>
       {site.menu.map((m) => (
@@ -20,9 +19,9 @@ export default function MenuBar() {
           key={m.page}
           className={`menubar__item ${route.page === m.page ? 'is-active' : ''}`}
           onClick={() => navigate(m.page)}
-          title={m.label}
+          aria-keyshortcuts={m.key ? `Alt+${m.key}` : undefined}
         >
-          {m.desc}
+          {m.label}
           {m.key && (
             <>
               (<u>{m.key}</u>)

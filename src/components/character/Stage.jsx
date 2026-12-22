@@ -37,12 +37,12 @@ export default function Stage({ stage, speaker }) {
               key={id}
               className={`stage__slot ${isSpeaking ? 'is-speaking' : ''} ${dimmed ? 'is-dimmed' : ''}`}
               style={{ '--scale': def.scale ?? 1, '--offset-y': `${def.offsetY ?? 0}%`, zIndex: isSpeaking ? 5 : 1 }}
-              initial={{ opacity: 0, left: `${x}%`, x: fromSide, y: 30, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, left: `${x}%`, x: 0, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: 40, filter: 'blur(10px)', transition: { duration: d * 0.8 } }}
+              initial={{ opacity: 0, left: `${x}%`, x: fromSide }}
+              animate={{ opacity: 1, left: `${x}%`, x: 0 }}
+              exit={{ opacity: 0, transition: { duration: d * 0.6 } }}
               transition={{ duration: d, ease: [0.25, 0.8, 0.25, 1] }}
             >
-              <div className="stage__bob">
+              <div className={def.float ? 'stage__bob' : undefined}>
                 <CharacterStanding id={id} expression={info.expression} />
               </div>
             </motion.div>

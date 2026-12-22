@@ -30,7 +30,7 @@ export default function Bottle({ bottle, index, position, onOpen }) {
       whileHover={{ scale: 1.08, y: -10 }}
       whileTap={{ scale: 0.96 }}
       onClick={() => onOpen(bottle)}
-      aria-label={`${author.label || ''} — ${bottle.title || ''}`}
+      aria-label={[author.label, bottle.title].filter(Boolean).join(', ')}
     >
       <span className="bottle__float">
         <SafeImage

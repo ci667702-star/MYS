@@ -1,9 +1,9 @@
 /* ==================================================================
-   global.css — 색상 / 글꼴 / 게임 창 / 액자 패널 / 공통 버튼
+   global.css — 글꼴 / 게임 창 / 창(패널) / 버튼 / 목록
    ------------------------------------------------------------------
-   사이트 전체 색감은 아래 :root 변수만 고치면 바뀝니다.
-   화면은 1280×800 "게임 창" 안에 그려지고, 브라우저 크기에 맞춰 확대·축소됩니다.
-   (창 크기는 src/data/settings.js 의 screen)
+   색은 여기서 고치지 않습니다. src/data/theme.js 의 테마 색이
+   CSS 변수(--face, --bar, --body …)로 들어와 모든 창에 쓰입니다.
+   화면은 1280×800 "게임 창" 안에 그려지고 브라우저 크기에 맞춰 확대·축소됩니다.
    ================================================================== */
 
 @font-face {
@@ -26,43 +26,8 @@
 }
 
 :root {
-  /* 바다 팔레트 */
-  --c-abyss: #020814;
-  --c-navy: #061630;
-  --c-deep: #0b2547;
-  --c-sea: #14406c;
-  --c-blue: #2272a8;
-  --c-teal: #2fb2b6;
-  --c-aqua: #8ff0e8;
-  --c-foam: #eafcff;
-  --c-coral: #ff8a9a;
-
-  /* 액자(패널) */
-  --frame-dark: #03112a; /* 가장 바깥 테두리 */
-  --frame-mid: #1c5a85; /* 테두리 사이 */
-  --frame-light: #9fe9ee; /* 안쪽 밝은 선 */
-  --bar-top: #43b6c4; /* 타이틀 바 그라데이션 위 */
-  --bar-bottom: #17577f; /* 타이틀 바 그라데이션 아래 */
-  --panel-body: #0a2141; /* 패널 안쪽 배경 */
-
-  /* 종이 패널 (편지, 엔딩 카드) */
-  --paper: #f2e7d1;
-  --paper-ink: #3a2b22;
-  --paper-frame: #5d3e31;
-  --paper-bar-top: #ec9a86;
-  --paper-bar-bottom: #c0636b;
-
-  --c-text: #e9f8ff;
-  --c-text-dim: #9fc3d8;
-  --c-select: #8ff0e8; /* 선택 막대 배경 */
-  --c-select-text: #03112a;
-
-  /* 글꼴 (픽셀 글꼴 Galmuri, SIL OFL) */
-  --f-pixel: 'Galmuri11', 'Galmuri14', 'Noto Sans KR', monospace;
-  --f-pixel-big: 'Galmuri14', 'Galmuri11', 'Noto Sans KR', monospace;
-  --f-sans: 'Noto Sans KR', system-ui, sans-serif;
-
-  --menubar-h: 30px;
+  --menubar-h: 26px;
+  --gap: 8px; /* 창과 창 사이 간격 */
 }
 
 *,
@@ -80,11 +45,9 @@ body,
 }
 
 body {
-  color: var(--c-text);
-  font-family: var(--f-pixel);
-  font-size: 14px;
-  line-height: 1.6;
-  background: #01040b;
+  font-size: 13px;
+  line-height: 1.55;
+  background: #000;
   -webkit-font-smoothing: none;
 }
 
@@ -99,45 +62,54 @@ button {
 button:disabled {
   cursor: default;
 }
-button:focus-visible {
-  outline: 2px dashed var(--c-aqua);
-  outline-offset: 2px;
+:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
 }
 img {
   display: block;
   max-width: 100%;
 }
-p {
+p,
+h1,
+h2 {
   margin: 0;
 }
+h1,
+h2 {
+  font-weight: 400;
+}
 ::selection {
-  background: var(--c-aqua);
-  color: var(--c-select-text);
+  background: var(--select);
+  color: var(--select-text);
 }
 
-/* 패널 안 스크롤바 */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 14px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--frame-dark);
+  background: var(--face);
+  border-left: 1px solid var(--lo);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--frame-mid);
-  border: 2px solid var(--frame-dark);
+  background: var(--face);
+  border: 1px solid var(--edge);
+  box-shadow:
+    inset 1px 1px 0 var(--hi),
+    inset -1px -1px 0 var(--lo);
 }
 
 /* ==================================================================
-   게임 창 (고정 비율 캔버스)
+   게임 창
    ================================================================== */
 
 .gw-viewport {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 40%, rgba(31, 111, 168, 0.25), transparent 70%),
-    #01040b;
+  background: #000;
+  font-family: var(--font);
+  color: var(--text);
 }
 .gw {
   position: absolute;
@@ -146,18 +118,9 @@ p {
   transform-origin: center center;
   display: flex;
   flex-direction: column;
-  border: 2px solid #000;
-  box-shadow:
-    0 0 0 1px #2a5c80,
-    0 20px 80px rgba(0, 0, 0, 0.8);
-  /* 물결무늬(청해파) 바탕 */
-  background-color: #0b2a50;
-  background-image:
-    radial-gradient(circle at 100% 150%, #0b2a50 24%, #13406f 24%, #13406f 28%, #0b2a50 28%, #0b2a50 36%, #13406f 36%, #13406f 40%, transparent 40%),
-    radial-gradient(circle at 0 150%, #0b2a50 24%, #13406f 24%, #13406f 28%, #0b2a50 28%, #0b2a50 36%, #13406f 36%, #13406f 40%, transparent 40%),
-    radial-gradient(circle at 50% 100%, #13406f 10%, #0b2a50 10%, #0b2a50 23%, #13406f 23%, #13406f 30%, #0b2a50 30%, #0b2a50 43%, #13406f 43%, #13406f 50%, #0b2a50 50%, #0b2a50 63%, #13406f 63%, #13406f 71%, transparent 71%);
-  background-size: 48px 24px;
   overflow: hidden;
+  /* 바탕: desk 와 deskDot 의 2px 바둑판 무늬 */
+  background: repeating-conic-gradient(var(--desk-dot) 0 25%, var(--desk) 0 50%) 0 0 / 4px 4px;
 }
 .gw__content {
   position: relative;
@@ -174,56 +137,44 @@ p {
   flex: 0 0 auto;
   display: flex;
   align-items: stretch;
-  background: linear-gradient(180deg, #dff4f6, #a9cdd6);
-  border-bottom: 2px solid var(--frame-dark);
-  color: var(--frame-dark);
-  font-size: 13px;
+  padding: 0 2px;
+  background: var(--face);
+  color: var(--button-text);
+  border-bottom: 1px solid var(--edge);
+  box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo);
 }
 .menubar__home {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 14px 0 10px;
+  padding: 0 12px;
   font-weight: 700;
-  background: linear-gradient(180deg, var(--bar-top), var(--bar-bottom));
-  color: #fff;
-  text-shadow: 1px 1px 0 var(--frame-dark);
-  border-right: 2px solid var(--frame-dark);
 }
-.menubar__icon {
-  width: 16px;
-  height: 16px;
-  image-rendering: pixelated;
-}
-.menubar__item {
-  padding: 0 14px;
-  border-right: 1px solid rgba(3, 17, 42, 0.25);
+.menubar__item,
+.menubar__tools > * {
+  padding: 0 10px;
 }
 .menubar__item u {
-  text-decoration: underline;
   text-underline-offset: 2px;
 }
+.menubar__home:hover,
 .menubar__item:hover,
-.menubar__item.is-active {
-  background: var(--frame-dark);
-  color: var(--c-aqua);
+.menubar__item.is-active,
+.menubar__tools > *:hover {
+  background: var(--bar);
+  color: var(--bar-text);
 }
 .menubar__tools {
   margin-left: auto;
   display: flex;
   align-items: stretch;
 }
-.menubar__tools > * {
-  padding: 0 14px;
-  border-left: 1px solid rgba(3, 17, 42, 0.25);
-}
-.menubar__tools > *:hover {
-  background: var(--frame-dark);
-  color: var(--c-aqua);
-}
 
 /* ==================================================================
-   액자 패널
+   창 (Panel)
+   ┌──────────────────┐  edge 1px
+   │▒ 타이틀 바       │  face 면 + hi/lo 입체
+   │┌────────────────┐│
+   ││ 본문 (body)    ││  안으로 들어간 입체
+   │└────────────────┘│
+   └──────────────────┘
    ================================================================== */
 
 .panel {
@@ -231,46 +182,29 @@ p {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 4px;
-  background: var(--frame-mid);
-  border: 2px solid var(--frame-dark);
+  padding: 3px;
+  background: var(--face);
+  border: 1px solid var(--edge);
   box-shadow:
-    inset 0 0 0 2px var(--frame-light),
-    4px 4px 0 rgba(0, 0, 0, 0.45);
+    inset 1px 1px 0 var(--hi),
+    inset -1px -1px 0 var(--lo);
+  color: var(--text);
+  font-family: var(--font);
 }
 .panel__bar {
-  position: relative;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 28px;
-  margin: 2px 2px 4px;
-  padding: 0 10px 0 22px;
-  color: #fff;
+  gap: 12px;
+  height: 20px;
+  margin-bottom: 3px;
+  padding: 0 6px;
+  background: var(--bar);
+  color: var(--bar-text);
   font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  text-shadow: 1px 1px 0 var(--frame-dark), -1px 0 0 var(--frame-dark);
-  background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 5px),
-    linear-gradient(180deg, var(--bar-top), var(--bar-bottom));
-  border: 2px solid var(--frame-dark);
+  font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
-}
-.panel__bar::before {
-  /* 왼쪽 작은 보석 장식 */
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  translate: 0 -50%;
-  rotate: 45deg;
-  background: var(--c-aqua);
-  border: 1px solid var(--frame-dark);
 }
 .panel__title {
   overflow: hidden;
@@ -279,113 +213,65 @@ p {
 .panel__extra {
   margin-left: auto;
   font-weight: 400;
-  font-size: 12px;
-  opacity: 0.9;
 }
 .panel__body {
   position: relative;
   flex: 1;
   min-height: 0;
-  margin: 2px;
-  background: var(--panel-body);
-  border: 2px solid var(--frame-dark);
-  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.45);
+  background: var(--body);
+  color: var(--text);
+  border: 1px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
   overflow: hidden;
 }
 .panel__body--scroll {
   overflow-y: auto;
 }
 .panel__body--pad {
-  padding: 14px 16px;
-}
-
-/* 종이 패널 */
-.panel--paper {
-  background: #b88d6c;
-  border-color: var(--paper-frame);
-  box-shadow:
-    inset 0 0 0 2px #fff3dc,
-    4px 4px 0 rgba(0, 0, 0, 0.45);
-}
-.panel--paper .panel__bar {
-  background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 5px),
-    linear-gradient(180deg, var(--paper-bar-top), var(--paper-bar-bottom));
-  border-color: var(--paper-frame);
-  text-shadow: 1px 1px 0 #5a2a2e;
-}
-.panel--paper .panel__bar::before {
-  background: #fff3dc;
-  border-color: var(--paper-frame);
-}
-.panel--paper .panel__body {
-  background:
-    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.5), transparent 40%),
-    var(--paper);
-  color: var(--paper-ink);
-  border-color: var(--paper-frame);
-  box-shadow: inset 2px 2px 0 rgba(93, 62, 49, 0.25);
-}
-
-/* 어두운 패널 (심연 엔딩) */
-.panel--abyss {
-  --frame-mid: #5a1a33;
-  --frame-light: #ff9fb2;
-  --bar-top: #c4436a;
-  --bar-bottom: #5d1430;
-  --panel-body: #12040c;
+  padding: 12px 14px;
 }
 
 /* ==================================================================
-   공통 버튼
+   버튼
    ================================================================== */
 
-/* 명령 버튼 (왼쪽 메뉴, 툴바) */
 .cmd {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 32px;
+  height: 28px;
   padding: 0 12px;
-  font-size: 14px;
-  color: var(--frame-dark);
-  background: linear-gradient(180deg, #f3fdff, #b7dbe3);
-  border: 2px solid var(--frame-dark);
+  color: var(--button-text);
+  background: var(--face);
+  border: 1px solid var(--edge);
   box-shadow:
-    inset -2px -2px 0 #7aa9b8,
-    inset 2px 2px 0 #fff;
-}
-.cmd:hover {
-  background: linear-gradient(180deg, #ffffff, #cdeef3);
+    inset 1px 1px 0 var(--hi),
+    inset -1px -1px 0 var(--lo);
 }
 .cmd:active,
 .cmd.is-on {
-  color: var(--c-aqua);
-  background: var(--frame-dark);
   box-shadow:
-    inset 2px 2px 0 #000,
-    inset -2px -2px 0 var(--frame-mid);
+    inset 1px 1px 0 var(--lo),
+    inset -1px -1px 0 var(--hi);
+  padding-top: 2px;
+}
+.cmd.is-on {
+  background: color-mix(in srgb, var(--face) 82%, var(--edge));
+  font-weight: 700;
 }
 .cmd--small {
-  height: 24px;
-  font-size: 12px;
+  height: 22px;
   padding: 0 8px;
-}
-.cmd--paper {
-  color: var(--paper-ink);
-  background: linear-gradient(180deg, #fff8ea, #e4cfae);
-  border-color: var(--paper-frame);
-  box-shadow:
-    inset -2px -2px 0 #c6a57f,
-    inset 2px 2px 0 #fff;
+  font-size: 12px;
 }
 .cmd:disabled {
-  opacity: 0.45;
+  color: var(--lo);
 }
 
-/* 번호 목록 (선택지, 타이틀 메뉴 등): 고른 줄은 밝은 막대로 반전 */
+/* ==================================================================
+   목록 (선택지, 메뉴, 엔딩 목록…) — 고른 줄은 막대로 반전
+   ================================================================== */
+
 .pick-list {
   list-style: none;
   margin: 0;
@@ -394,87 +280,60 @@ p {
 .pick-list__item {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 3px 10px 3px 6px;
+  padding: 2px 8px 2px 4px;
   text-align: left;
 }
 .pick-list__cursor {
-  width: 14px;
+  width: 1em;
   flex: 0 0 auto;
   visibility: hidden;
 }
 .pick-list__item.is-current {
-  background: var(--c-select);
-  color: var(--c-select-text);
+  background: var(--select);
+  color: var(--select-text);
 }
 .pick-list__item.is-current .pick-list__cursor {
   visibility: visible;
-  color: var(--c-select-text);
   animation: cursor-blink 0.8s steps(1) infinite;
 }
+.pick-list__item.is-locked:not(.is-current) {
+  color: var(--dim);
+}
+.pick-list__grow {
+  flex: 1;
+}
+.pick-list__count {
+  color: inherit;
+  opacity: 0.7;
+}
 .pick-list__item:disabled {
-  opacity: 0.45;
+  color: var(--dim);
 }
 
-/* 사운드 아이콘 */
-.sound-icon {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 10px;
-}
-.sound-icon i {
-  width: 2px;
-  height: 100%;
-  background: currentColor;
-  animation: sound-bar 1s ease-in-out infinite;
-}
-.sound-icon i:nth-child(2) {
-  animation-delay: -0.3s;
-}
-.sound-icon i:nth-child(3) {
-  animation-delay: -0.6s;
-}
-.is-off .sound-icon i {
-  animation: none;
-  height: 2px;
+/* 개발 중에만 보이는 안내 쪽지 */
+.dev-note {
+  margin-top: 10px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--dim);
+  border: 1px dashed var(--dim);
 }
 
 /* ==================================================================
-   페이지 전환 커튼 (게임 창 안에서)
+   페이지 전환 막 / 페이지 공통
    ================================================================== */
 
 .page-curtain {
   position: absolute;
   inset: 0;
   z-index: 1000;
-  background: linear-gradient(180deg, #0b3b66 0%, #052244 50%, #020a18 100%);
-}
-.page-curtain__wave {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 120px;
-}
-.page-curtain__wave--top {
-  top: -119px;
-  fill: #0b3b66;
-}
-.page-curtain__wave--bottom {
-  bottom: -119px;
-  fill: #020a18;
-}
-.page-curtain__glow {
-  position: absolute;
-  inset: 30% 20%;
-  background: radial-gradient(closest-side, rgba(127, 232, 224, 0.25), transparent);
-  filter: blur(20px);
+  background: var(--edge);
 }
 
-/* 페이지 공통 레이아웃: 게임 창 안쪽 여백 */
 .screen {
   position: absolute;
   inset: 0;
-  padding: 10px;
+  padding: var(--gap);
 }

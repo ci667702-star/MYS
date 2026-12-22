@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useReducer } from 'react';
 import { characters } from '../data/characters.js';
+import { endings } from '../data/endings.js';
 
 /**
  * ==================================================================
@@ -56,6 +57,27 @@ export function resolveTarget(target, variables) {
     }
   }
   return null;
+}
+
+/**
+ * 엔딩 id 를 확정합니다. 'auto' 면 endings.js 를 위에서부터 보며 condition 이
+ * 처음으로 맞는 엔딩을 고릅니다 (condition 이 없는 엔딩은 '그 외 전부').
+ *
+ * @param {string} id 데이터에 적힌 엔딩 id 또는 'auto'
+ * @param {object} variables 현재 변수
+ * @returns {string | null} 엔딩 id. 맞는 엔딩이 하나도 없으면 null
+ */
+export function resolveEnding(id, variables) {
+  if (id !== 'auto') return id;
+  const hit = Object.entries(endings).find(([, e]) => typeof e.condition !== 'function' || checkCondition(e.condition, variables));
+  if (!hit) console.warn("[story] ending: 'auto' 에 맞는 엔딩이 없습니다. endings.js 에 condition 없는 엔딩을 하나 두세요.");
+  return hit ? hit[0] : null;
+}
+
+/** 엔딩 결과 state 를 만듭니다. */
+function toEnding(state, id) {
+  const resolved = resolveEnding(id, state.variables);
+  return { ...state, phase: 'end', result: resolved ? { type: 'ending', id: resolved } : { type: 'finished' } };
 }
 
 /**
@@ -142,6 +164,7 @@ function applyLine(state, line) {
     stage,
     orderSeed: seed,
     background: line.background || state.background,
+    theme: line.theme || state.theme,
     cg: 'cg' in line ? line.cg : state.cg,
     bgm: 'bgm' in line ? line.bgm : state.bgm,
     sfx: line.sfx ? { path: line.sfx, key: state.tick + 1 } : state.sfx,
@@ -169,6 +192,7 @@ function enterScene(state, sceneId, scenes, depth = 0) {
     phase: 'line',
     cg: null,
     background: scene.background || state.background,
+    theme: scene.theme || state.theme,
     bgm: 'bgm' in scene ? scene.bgm : state.bgm,
     stage: scene.characters ? buildStage(scene.characters) : state.stage,
   };
@@ -190,10 +214,10 @@ function finishScene(state, scenes, depth = 0) {
   const visible = toArray(scene.choices).filter((c) => checkCondition(c.if, state.variables));
   if (visible.length > 0) return { ...state, phase: 'choices' };
 
-  if (scene.ending) return { ...state, phase: 'end', result: { type: 'ending', id: scene.ending } };
+  if (scene.ending) return toEnding(state, scene.ending);
 
   const target = resolveTarget(scene.next, state.variables);
-  if (target?.ending) return { ...state, phase: 'end', result: { type: 'ending', id: target.ending } };
+  if (target?.ending) return toEnding(state, target.ending);
   if (target?.scene) return enterScene(state, target.scene, scenes, depth + 1);
 
   return { ...state, phase: 'end', result: { type: 'finished' } };
@@ -217,6 +241,7 @@ function createInitialState({ scenes, start, initialVariables }) {
     stage: {},
     orderSeed: 0,
     background: null,
+    theme: null,
     cg: null,
     bgm: undefined,
     sfx: null,
@@ -246,9 +271,9 @@ function reducer(state, action) {
         variables,
         history: [...state.history, { choice: true, text: choice.text }],
       };
-      if (choice.ending) return { ...withChoice, phase: 'end', result: { type: 'ending', id: choice.ending } };
+      if (choice.ending) return toEnding(withChoice, choice.ending);
       const target = resolveTarget(choice.next, variables);
-      if (target?.ending) return { ...withChoice, phase: 'end', result: { type: 'ending', id: target.ending } };
+      if (target?.ending) return toEnding(withChoice, target.ending);
       if (target?.scene) return enterScene(withChoice, target.scene, scenes);
       return { ...withChoice, phase: 'end', result: { type: 'finished' } };
     }

@@ -16,9 +16,9 @@ import Panel from '../common/Panel.jsx';
  * @param {boolean} props.done 타이핑이 끝났는지
  * @param {Array<object>} props.choices 보이는 선택지 (없으면 빈 배열)
  * @param {(choice: object) => void} props.onChoose
- * @param {'sea' | 'abyss'} [props.variant]
+ * @param {'inline' | 'bar' | 'none'} [props.namePlate='inline'] 이름 표시 방식 (site.js 의 layout.namePlate)
  */
-export default function TextWindow({ line, shown, done, choices, onChoose, variant = 'sea' }) {
+export default function TextWindow({ line, shown, done, choices, onChoose, namePlate = 'inline' }) {
   const choosing = choices.length > 0;
   const [cursor, setCursor] = useState(0);
 
@@ -47,9 +47,13 @@ export default function TextWindow({ line, shown, done, choices, onChoose, varia
   const narration = !choosing && !line?.speaker && !line?.name;
 
   return (
-    <Panel variant={variant} className={`vn-text ${narration ? 'is-narration' : ''}`} style={{ '--speaker': color || 'var(--c-aqua)' }}>
+    <Panel
+      title={namePlate === 'bar' ? name : undefined}
+      className={`vn-text ${narration ? 'is-narration' : ''}`}
+      style={color ? { '--speaker': color } : undefined}
+    >
       <div className="vn-text__inner">
-        {name && <p className="vn-text__name">【{name}】</p>}
+        {namePlate === 'inline' && name && <p className="vn-text__name">【{name}】</p>}
         {choosing ? (
           <ol className="pick-list vn-text__choices" onClick={(e) => e.stopPropagation()}>
             {choices.map((choice, i) => (
@@ -61,10 +65,9 @@ export default function TextWindow({ line, shown, done, choices, onChoose, varia
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => onChoose(choice)}
                 >
-                  <span className="pick-list__cursor">▶</span>
-                  <span>
-                    {i + 1}. {choice.text}
-                  </span>
+                  <span className="pick-list__cursor" aria-hidden>▶</span>
+                  <span className="pick-list__num">{i + 1}.</span>
+                  <span>{choice.text}</span>
                 </button>
               </li>
             ))}

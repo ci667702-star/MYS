@@ -7,8 +7,9 @@ import { useStoryEngine } from '../../hooks/useStoryEngine.js';
 import { useTypewriter } from '../../hooks/useTypewriter.js';
 import { playBgm, playSfx } from '../../utils/audio.js';
 import { preloadImages } from '../../utils/assets.js';
+import { themeStyle } from '../../utils/theme.js';
 import Panel from '../common/Panel.jsx';
-import OceanBackground from '../effects/OceanBackground.jsx';
+import SceneBackground from '../effects/SceneBackground.jsx';
 import ScreenEffect from '../effects/ScreenEffect.jsx';
 import Stage from '../character/Stage.jsx';
 import Portrait from '../character/Portrait.jsx';
@@ -19,11 +20,12 @@ import CGLayer from './CGLayer.jsx';
 
 /**
  * 비주얼 노벨 화면 전체를 조립한 컴포넌트. 스토리 화면과 엔딩 화면이 함께 씁니다.
+ * 창 배치는 site.js 의 layout, 색은 theme.js (장면/대사의 theme 로 바뀜) 를 따릅니다.
  *
- *  ┌ 상태 창 ┐┌──────── 장면 창 (배경 + 캐릭터 + CG) ────────┐
- *  │ 명령    ││                                               │
- *  │ 메뉴    │└───────────────────────────────────────────────┘
- *  ┌ 초상화 ┐┌──────── 대사 창 / 선택지 ───────────────────────┐
+ *  ┌ 상태 ──┐┌──────── 장면 창 (배경 + 캐릭터 + CG) ────────┐
+ *  │ 명령   ││                                               │
+ *  │ 얼굴   │└───────────────────────────────────────────────┘
+ *  │        │┌──────── 대사 창 / 선택지 ───────────────────────┐
  *  └────────┘└───────────────────────────────────────────────┘
  *
  * 조작: 클릭 / Space / Enter = 다음, 휠 위로·L = 기록, A = 자동, S = 빨리감기
@@ -34,10 +36,10 @@ import CGLayer from './CGLayer.jsx';
  * @param {object} [props.initialVariables] 변수 초기값
  * @param {(result: { type: string, id?: string }, variables: object) => void} [props.onEnd] 끝났을 때
  * @param {Array<{ label: string, onClick: () => void }>} [props.commands] 명령 메뉴에 추가할 버튼
- * @param {'sea' | 'abyss'} [props.variant='sea'] 창 색 테마
+ * @param {string | object} [props.theme] 시작 테마 (장면/대사의 theme 가 있으면 그쪽이 우선)
  * @param {Array<object>} [props.statusFields] 상태 창에 보일 변수 (기본: site.story.status)
  */
-export default function VisualNovelPlayer({ scenes, start, initialVariables, onEnd, commands = [], variant = 'sea', statusFields }) {
+export default function VisualNovelPlayer({ scenes, start, initialVariables, onEnd, commands = [], theme, statusFields }) {
   const config = useMemo(() => ({ scenes, start, initialVariables }), [scenes, start, initialVariables]);
   const { state, scene, line, choices, advance, choose } = useStoryEngine(config);
   const [auto, setAuto] = useState(false);
@@ -144,52 +146,70 @@ export default function VisualNovelPlayer({ scenes, start, initialVariables, onE
   // 버튼이 포커스를 가져가면 Space 가 버튼을 눌러 버리므로, 마우스 클릭 시 포커스를 주지 않음
   const noFocus = (e) => e.preventDefault();
 
+  const layout = { side: 'left', sideWidth: 248, sidePanels: ['status', 'commands', 'portrait'], textHeight: 212, namePlate: 'inline', ...site.layout };
+  const side = layout.side === 'none' ? [] : layout.sidePanels;
+
+  const sidePanels = {
+    status: <StatusPanel key="status" place={place} chapter={scene?.chapter} variables={state.variables} fields={statusFields} />,
+    commands: (
+      <Panel key="commands" title={site.story.commandTitle} className="vn-commands" pad>
+        <div className="vn-commands__grid">
+          <button type="button" className="cmd" onMouseDown={noFocus} onClick={stop(() => setLogOpen(true))}>
+            {site.ui.log}
+          </button>
+          <button type="button" onMouseDown={noFocus} className={`cmd ${auto ? 'is-on' : ''}`} aria-pressed={auto} onClick={stop(() => setAuto((v) => !v))}>
+            {site.ui.auto}
+          </button>
+          <button type="button" onMouseDown={noFocus} className={`cmd ${skip ? 'is-on' : ''}`} aria-pressed={skip} onClick={stop(() => setSkip((v) => !v))}>
+            {site.ui.skip}
+          </button>
+          {commands.map((c) => (
+            <button type="button" key={c.label} className="cmd" onMouseDown={noFocus} onClick={stop(c.onClick)}>
+              {c.label}
+            </button>
+          ))}
+        </div>
+      </Panel>
+    ),
+    portrait: (
+      <Panel key="portrait" title={portraitTitle} className="vn-portrait">
+        <Portrait id={speaker} expression={portraitExpression} />
+      </Panel>
+    ),
+  };
+
   return (
     <div
-      className={`vn vn--${variant}`}
+      className={`vn vn--side-${side.length ? layout.side : 'none'}`}
+      style={{
+        ...themeStyle(state.theme || theme),
+        '--side-w': `${layout.sideWidth}px`,
+        '--text-h': `${layout.textHeight}px`,
+      }}
       onClick={proceed}
       onWheel={(e) => {
         if (e.deltaY < 0 && !logOpen && state.history.length) setLogOpen(true);
       }}
     >
-      <aside className="vn-side">
-        <StatusPanel place={place} chapter={scene?.chapter} variables={state.variables} variant={variant} fields={statusFields} />
+      {side.length > 0 && <aside className="vn-side">{side.map((id) => sidePanels[id]).filter(Boolean)}</aside>}
 
-        <Panel title={site.story.commandTitle} variant={variant} className="vn-commands" pad>
-          <div className="vn-commands__grid">
-            <button type="button" className="cmd" onMouseDown={noFocus} onClick={stop(() => setLogOpen(true))}>
-              {site.ui.log}
-            </button>
-            <button type="button" onMouseDown={noFocus} className={`cmd ${auto ? 'is-on' : ''}`} aria-pressed={auto} onClick={stop(() => setAuto((v) => !v))}>
-              {site.ui.auto}
-            </button>
-            <button type="button" onMouseDown={noFocus} className={`cmd ${skip ? 'is-on' : ''}`} aria-pressed={skip} onClick={stop(() => setSkip((v) => !v))}>
-              {site.ui.skip}
-            </button>
-            {commands.map((c) => (
-              <button type="button" key={c.label} className="cmd" onMouseDown={noFocus} onClick={stop(c.onClick)}>
-                {c.label}
-              </button>
-            ))}
-          </div>
-        </Panel>
-
-        <Panel title={portraitTitle} variant={variant} className="vn-portrait">
-          <Portrait id={speaker} expression={portraitExpression} />
-        </Panel>
-      </aside>
-
-      <Panel title={place} extra={scene?.chapter} variant={variant} className="vn-scene">
+      <Panel title={place} extra={scene?.chapter} className="vn-scene">
         <div key={shakeKey} className={`vn-scene__world ${shakeKey ? 'fx-shake' : ''}`}>
-          <OceanBackground id={state.background} />
+          <SceneBackground id={state.background} />
           <Stage stage={state.stage} speaker={speaker} />
           <CGLayer cg={state.cg} />
         </div>
         <ScreenEffect effect={state.effect} />
-        {(auto || skip) && <span className="vn-scene__mode">{skip ? `▶▶ ${site.ui.skip}` : `▶ ${site.ui.auto}`}</span>}
       </Panel>
 
-      <TextWindow line={state.phase === 'end' ? undefined : line} shown={shown} done={done} choices={choices} onChoose={choose} variant={variant} />
+      <TextWindow
+        line={state.phase === 'end' ? undefined : line}
+        shown={shown}
+        done={done}
+        choices={choices}
+        onChoose={choose}
+        namePlate={layout.namePlate}
+      />
 
       <BacklogPanel open={logOpen} history={state.history} onClose={() => setLogOpen(false)} />
     </div>

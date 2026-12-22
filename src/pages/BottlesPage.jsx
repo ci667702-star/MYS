@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { bottles, bottleAuthors } from '../data/memories.js';
 import { site } from '../data/site.js';
-import OceanBackground from '../components/effects/OceanBackground.jsx';
+import SceneBackground from '../components/effects/SceneBackground.jsx';
 import Panel from '../components/common/Panel.jsx';
 import Bottle from '../components/memories/Bottle.jsx';
 import LetterModal from '../components/memories/LetterModal.jsx';
@@ -33,7 +33,9 @@ function layoutBottles(list) {
   });
 }
 
-/** 유리병 페이지 — 병 내용은 data/memories.js */
+const fill = (tpl, n) => tpl.replace('{n}', n);
+
+/** 편지 화면. 병과 편지 내용은 data/memories.js */
 export default function BottlesPage() {
   const [filter, setFilter] = useState('all');
   const [opened, setOpened] = useState(null);
@@ -44,39 +46,30 @@ export default function BottlesPage() {
 
   return (
     <div className="screen bottles-screen">
-      <aside className="bottles-screen__side">
-        <Panel title={site.bottles.filterTitle} pad>
-          <ol className="pick-list">
-            {filters.map(([id, a]) => {
-              const count = id === 'all' ? bottles.length : bottles.filter((b) => b.author === id).length;
-              return (
-                <li key={id}>
-                  <button
-                    type="button"
-                    className={`pick-list__item ${filter === id ? 'is-current' : ''}`}
-                    onClick={() => setFilter(id)}
-                  >
-                    <span className="pick-list__cursor">▶</span>
-                    <i className="bottles-screen__dot" style={{ '--c': a.glass || 'var(--c-foam)' }} />
-                    <span>{a.label}</span>
-                    <span className="bottles-screen__count">{count}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </Panel>
-        <Panel title={site.bottles.infoTitle} pad className="bottles-screen__info">
-          <p>{site.bottles.sub}</p>
-          <p className="bottles-screen__total">
-            {visible.length}
-            {site.bottles.countLabel}
-          </p>
-        </Panel>
-      </aside>
+      <Panel title={site.bottles.filterTitle} className="bottles-screen__side" pad>
+        <ol className="pick-list">
+          {filters.map(([id, a]) => {
+            const count = id === 'all' ? bottles.length : bottles.filter((b) => b.author === id).length;
+            return (
+              <li key={id}>
+                <button
+                  type="button"
+                  className={`pick-list__item ${filter === id ? 'is-current' : ''}`}
+                  onClick={() => setFilter(id)}
+                >
+                  <span className="pick-list__cursor" aria-hidden>▶</span>
+                  <span className="pick-list__grow">{a.label}</span>
+                  <span className="pick-list__count">{count}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="bottles-screen__hint">{visible.length ? site.bottles.hint : site.bottles.empty}</p>
+      </Panel>
 
-      <Panel title={site.bottles.title} extra={`${visible.length}${site.bottles.countLabel}`} className="bottles-screen__scene">
-        <OceanBackground id={site.bottles.background} />
+      <Panel title={site.bottles.title} extra={fill(site.bottles.countLabel, visible.length)} className="bottles-screen__scene">
+        <SceneBackground id={site.bottles.background} />
         <div className="bottle-field" key={filter}>
           {visible.map((b, i) => (
             <Bottle key={b.id} bottle={b} index={i} position={positions[i]} onOpen={setOpened} />

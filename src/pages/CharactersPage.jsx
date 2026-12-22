@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { characters } from '../data/characters.js';
 import { site } from '../data/site.js';
-import OceanBackground from '../components/effects/OceanBackground.jsx';
+import SceneBackground from '../components/effects/SceneBackground.jsx';
 import CharacterStanding from '../components/character/CharacterStanding.jsx';
 import Portrait from '../components/character/Portrait.jsx';
 import Panel from '../components/common/Panel.jsx';
+import DevNote from '../components/common/DevNote.jsx';
 
-/** 캐릭터 소개 — characters.js 에 등록된 순서대로 목록이 생깁니다. ↑↓ 키로도 고를 수 있습니다. */
+/** 인물 화면. characters.js 에 적힌 순서대로 목록이 생깁니다. ↑↓ 키로도 고를 수 있습니다. */
 export default function CharactersPage() {
   const ids = Object.keys(characters);
   const [activeId, setActiveId] = useState(ids[0]);
@@ -16,6 +17,8 @@ export default function CharactersPage() {
   const p = c.profile || {};
   const expressions = Object.keys(c.standing || {});
   const exp = expression || c.defaultExpression;
+  const fields = (p.fields || []).filter((f) => f.value);
+  const empty = !p.quote && !p.description && !fields.length && !p.tags?.length && !p.relation?.length;
 
   const select = (id) => {
     setActiveId(id);
@@ -34,21 +37,19 @@ export default function CharactersPage() {
   });
 
   return (
-    <div className="screen chars-screen" style={{ '--accent': c.color }}>
+    <div className="screen chars-screen">
       <aside className="chars-screen__side">
         <Panel title={site.characters.title} pad>
           <ol className="pick-list">
-            {ids.map((id, i) => (
+            {ids.map((id) => (
               <li key={id}>
                 <button
                   type="button"
                   className={`pick-list__item ${id === activeId ? 'is-current' : ''}`}
                   onClick={() => select(id)}
                 >
-                  <span className="pick-list__cursor">▶</span>
-                  <span>
-                    {i + 1}. {characters[id].name}
-                  </span>
+                  <span className="pick-list__cursor" aria-hidden>▶</span>
+                  <span>{characters[id].name}</span>
                 </button>
               </li>
             ))}
@@ -59,26 +60,25 @@ export default function CharactersPage() {
         </Panel>
       </aside>
 
-      <Panel title={c.nameEn || c.name} extra={exp} className="chars-screen__scene">
-        <OceanBackground id={site.characters.background} />
+      <Panel title={c.name} extra={expressions.length > 1 ? exp : undefined} className="chars-screen__scene">
+        <SceneBackground id={site.characters.background} />
         <AnimatePresence mode="wait">
           <motion.div
             key={activeId}
             className="chars-screen__standing"
             style={{ '--scale': Math.min(c.scale ?? 1, 1.1) }}
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 40 }}
-            transition={{ duration: 0.35 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
           >
             <CharacterStanding id={activeId} expression={expression || undefined} image={!expression ? p.image : undefined} />
           </motion.div>
         </AnimatePresence>
         {expressions.length > 1 && (
-          <div className="chars-screen__expressions">
-            <span>{site.characters.expressionLabel}</span>
+          <div className="chars-screen__expressions" role="group" aria-label={site.characters.expressionLabel}>
             {expressions.map((e) => (
-              <button type="button" key={e} className={`cmd cmd--small ${exp === e ? 'is-on' : ''}`} onClick={() => setExpression(e)}>
+              <button type="button" key={e} className={`cmd cmd--small ${exp === e ? 'is-on' : ''}`} aria-pressed={exp === e} onClick={() => setExpression(e)}>
                 {e}
               </button>
             ))}
@@ -87,15 +87,17 @@ export default function CharactersPage() {
       </Panel>
 
       <Panel title={site.characters.profileTitle} scroll pad className="chars-screen__profile">
-        <motion.div key={activeId} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-          <p className="profile__en">{c.nameEn}</p>
-          <h1 className="profile__name">{c.fullName || c.name}</h1>
-          {p.catchphrase && <p className="profile__quote">「{p.catchphrase}」</p>}
+        <div key={activeId}>
+          <h1 className="profile__name" style={{ color: c.color }}>
+            {c.fullName || c.name}
+          </h1>
+          {c.subName && <p className="profile__sub">{c.subName}</p>}
+          {p.quote && <p className="profile__quote">「{p.quote}」</p>}
 
-          {p.fields?.length > 0 && (
+          {fields.length > 0 && (
             <table className="profile__table">
               <tbody>
-                {p.fields.map((f) => (
+                {fields.map((f) => (
                   <tr key={f.label}>
                     <th>{f.label}</th>
                     <td>{f.value}</td>
@@ -107,28 +109,33 @@ export default function CharactersPage() {
 
           {p.description && <p className="profile__desc">{p.description}</p>}
 
-          {p.traits?.length > 0 && (
-            <>
-              <p className="profile__label">■ {site.characters.traitsLabel}</p>
-              <ul className="profile__traits">
-                {p.traits.map((t) => (
+          {p.tags?.length > 0 && (
+            <section className="profile__block">
+              <h2>{site.characters.traitsLabel}</h2>
+              <ul className="profile__tags">
+                {p.tags.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-            </>
+            </section>
           )}
 
           {p.relation?.length > 0 && (
-            <>
-              <p className="profile__label">■ {site.characters.relationLabel}</p>
-              {p.relation.map((r) => (
-                <p key={r.target} className="profile__relation" style={{ '--c': characters[r.target]?.color }}>
-                  <b>→ {characters[r.target]?.name ?? r.target}</b> {r.text}
-                </p>
-              ))}
-            </>
+            <section className="profile__block">
+              <h2>{site.characters.relationLabel}</h2>
+              <dl className="profile__relation">
+                {p.relation.map((r) => (
+                  <div key={r.target}>
+                    <dt style={{ color: characters[r.target]?.color }}>{characters[r.target]?.name ?? r.target}</dt>
+                    <dd>{r.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           )}
-        </motion.div>
+
+          {empty && <DevNote>characters.js › {activeId} › profile 을 채우면 여기에 소개가 나옵니다.</DevNote>}
+        </div>
       </Panel>
     </div>
   );

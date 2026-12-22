@@ -6,6 +6,7 @@ import { site } from '../../data/site.js';
 import SafeImage from '../common/SafeImage.jsx';
 import Panel from '../common/Panel.jsx';
 import BottleSVG from './BottleSVG.jsx';
+import { paperTheme } from '../../data/theme.js';
 
 /**
  * 유리병을 열었을 때의 팝업. 병이 흔들리며 마개가 열리고, 종이 창(편지)이 펼쳐집니다.
@@ -48,7 +49,6 @@ export default function LetterModal({ bottle, onClose }) {
 
           <motion.div
             className="letter"
-            style={{ '--paper': author.paper, '--paper-ink': author.ink }}
             initial={{ opacity: 0, scaleY: 0.04 }}
             animate={{ opacity: 1, scaleY: 1 }}
             exit={{ opacity: 0, scaleY: 0.04, transition: { duration: 0.2 } }}
@@ -56,10 +56,10 @@ export default function LetterModal({ bottle, onClose }) {
             onClick={(e) => e.stopPropagation()}
           >
             <Panel
-              variant="paper"
-              title={`${site.bottles.fromLabel} · ${author.label}`}
+              theme={author.theme || paperTheme}
+              title={bottle.title || author.label}
               extra={
-                <button type="button" className="cmd cmd--paper cmd--small" onClick={onClose}>
+                <button type="button" className="cmd cmd--small" onClick={onClose}>
                   {site.ui.close}
                 </button>
               }
@@ -67,10 +67,9 @@ export default function LetterModal({ bottle, onClose }) {
               pad
             >
               {bottle.date && <p className="letter__date">{bottle.date}</p>}
-              {bottle.title && <h2 className="letter__title">{bottle.title}</h2>}
               {bottle.image && <SafeImage src={bottle.image} className="letter__image" alt="" />}
               <p className="letter__body">{bottle.content}</p>
-              {signName && <p className="letter__sign">— {signName}</p>}
+              {signName && <p className="letter__sign">{signName}</p>}
             </Panel>
           </motion.div>
         </motion.div>
