@@ -411,7 +411,7 @@ layout: {
   sideWidth: 248,                                 // 옆 칸 너비
   sidePanels: ['status', 'commands', 'portrait'], // 옆 칸 창과 순서. 빼면 사라짐
   text: 'float',                                  // 대사 창: 'float' 장면 위에 띄움 | 'below' 장면 아래에 따로
-  textHeight: 200,                                // 대사 창 높이
+  textHeight: 230,                                // 대사 창 높이
   namePlate: 'inline',                            // 'inline' 【이름】 | 'bar' 대사 창 타이틀 바에 | 'none'
 },
 ```

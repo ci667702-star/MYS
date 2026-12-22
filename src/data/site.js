@@ -64,7 +64,7 @@ export const site = {
     sidePanels: ['status', 'commands', 'portrait'], // 옆 칸에 넣을 창과 순서. 빼면 그 창이 사라집니다
     //                                                'status' 상태 / 'commands' 버튼 / 'portrait' 얼굴
     text: 'float', // 대사 창 위치: 'float' 장면 그림 위에 띄움 / 'below' 장면 아래에 따로
-    textHeight: 200, // 대사 창 높이
+    textHeight: 230, // 대사 창 높이
     namePlate: 'inline', // 말하는 사람 이름을 어디에 쓸지
     //                      'inline' 대사 첫 줄에 【이름】 / 'bar' 대사 창 맨 위 띠에 / 'none' 안 씀
   },

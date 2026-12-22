@@ -354,7 +354,7 @@
   grid-area: scene;
   align-self: end;
   height: var(--text-h, 200px);
-  margin: 0 40px 28px; /* 장면 창 테두리에서 떨어진 거리: 위아래 0, 양옆 40, 아래 28 */
+  margin: 0 12px 12px; /* 장면 창 테두리에서 떨어진 거리: 위 0, 양옆 12, 아래 12 */
   z-index: 5;
 }
 
