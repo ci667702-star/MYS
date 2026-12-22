@@ -71,23 +71,23 @@
     wave-bob var(--anim-wave-bob) ease-in-out infinite;
 }
 .waves__layer--0 {
-  fill: rgba(43, 179, 177, 0.18);
+  fill: rgba(94, 150, 150, 0.18);
   height: 100%;
   animation-duration: calc(var(--anim-wave) * 1.6), var(--anim-wave-bob);
 }
 .waves__layer--1 {
-  fill: rgba(31, 111, 168, 0.35);
+  fill: rgba(52, 92, 120, 0.35);
   height: 75%;
   animation-duration: var(--anim-wave), calc(var(--anim-wave-bob) * 0.8);
   animation-direction: reverse, normal;
 }
 .waves__layer--2 {
-  fill: rgba(4, 22, 48, 0.85);
+  fill: rgba(12, 20, 32, 0.85);
   height: 50%;
   animation-duration: calc(var(--anim-wave) * 0.7), calc(var(--anim-wave-bob) * 1.2);
 }
 .waves--dusk .waves__layer--0 {
-  fill: rgba(255, 190, 200, 0.14);
+  fill: rgba(220, 180, 170, 0.14);
 }
 .waves__foam {
   position: absolute;
@@ -95,7 +95,7 @@
   right: 0;
   bottom: 48%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(230, 251, 255, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(232, 236, 232, 0.5), transparent);
   filter: blur(1px);
   animation: foam-shimmer 5s ease-in-out infinite;
 }
@@ -113,7 +113,7 @@
   left: var(--x);
   width: var(--w);
   height: 120%;
-  background: linear-gradient(180deg, rgba(200, 250, 255, 0.35), rgba(160, 240, 255, 0.08) 55%, transparent 85%);
+  background: linear-gradient(180deg, rgba(214, 228, 226, 0.35), rgba(170, 205, 205, 0.08) 55%, transparent 85%);
   filter: blur(14px);
   transform-origin: top center;
   animation: ray-sway var(--dur, var(--anim-ray)) ease-in-out infinite;
@@ -149,7 +149,7 @@
   z-index: 40;
 }
 .screen-fx--flash {
-  background: radial-gradient(circle at 50% 40%, #fff, rgba(200, 250, 255, 0.85));
+  background: radial-gradient(circle at 50% 40%, #fff, rgba(214, 228, 226, 0.85));
 }
 .screen-fx--dark {
   background: #000;
@@ -160,8 +160,8 @@
   aspect-ratio: 1;
   height: auto;
   border-radius: 50%;
-  border: 2px solid rgba(200, 250, 255, 0.7);
-  box-shadow: 0 0 40px rgba(127, 232, 224, 0.5), inset 0 0 40px rgba(127, 232, 224, 0.3);
+  border: 2px solid rgba(214, 228, 226, 0.7);
+  box-shadow: 0 0 40px rgba(150, 195, 185, 0.5), inset 0 0 40px rgba(150, 195, 185, 0.3);
 }
 
 /* ---------------- 움직임 정의 (아래는 고칠 필요 없음) ---------------- */
@@ -229,8 +229,8 @@
   to { transform: translateX(-33.333%); }
 }
 @keyframes title-glow {
-  0%, 100% { text-shadow: 0 0 30px rgba(127, 232, 224, 0.35), 0 0 80px rgba(31, 111, 168, 0.4); }
-  50% { text-shadow: 0 0 45px rgba(127, 232, 224, 0.65), 0 0 120px rgba(31, 111, 168, 0.6); }
+  0%, 100% { text-shadow: 0 0 30px rgba(150, 195, 185, 0.35), 0 0 80px rgba(52, 92, 120, 0.4); }
+  50% { text-shadow: 0 0 45px rgba(150, 195, 185, 0.65), 0 0 120px rgba(52, 92, 120, 0.6); }
 }
 @keyframes ring-pulse {
   0% { transform: scale(1); opacity: 0.7; }

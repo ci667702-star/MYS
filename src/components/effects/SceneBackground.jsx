@@ -8,10 +8,10 @@ import Caustics from './Caustics.jsx';
 import ParticleCanvas from './ParticleCanvas.jsx';
 
 const TINTS = {
-  surface: '200,250,255',
-  dusk: '255,225,230',
-  deep: '150,235,240',
-  abyss: '120,220,210',
+  surface: '214,228,226',
+  dusk: '236,214,206',
+  deep: '170,205,205',
+  abyss: '150,190,180',
 };
 
 /**

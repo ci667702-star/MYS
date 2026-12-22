@@ -22,14 +22,14 @@ export const backgrounds = {
   sea: {
     label: '바다', // 장소 이름. 장면 창 위쪽 띠와 상태 창에 나옵니다
     image: '', // 그림 경로. 예) 'backgrounds/sea.jpg'
-    color: '#1d4f7a', // 그림이 없을 때, 그리고 그림을 불러오는 동안 깔리는 색
+    color: '#2f5168', // 그림이 없을 때, 그리고 그림을 불러오는 동안 깔리는 색
     effects: {}, // 물속 효과 (아래 underwater_fx 예시 참고). 비워 두면 효과 없음
   },
 
   deep: {
     label: '심해',
     image: '',
-    color: '#0b1d3a',
+    color: '#111d30',
     effects: {},
   },
 
@@ -37,7 +37,7 @@ export const backgrounds = {
   underwater_fx: {
     label: '물속',
     image: '',
-    color: 'linear-gradient(#2a7aa0, #0c2c52)', // 위에서 아래로 두 색이 섞이는 바탕 (앞 색 → 뒤 색)
+    color: 'linear-gradient(#316673, #14283c)', // 위에서 아래로 두 색이 섞이는 바탕 (앞 색 → 뒤 색)
     // 원하는 것만 적으면 켜집니다
     //  waves: true    화면 아래 파도
     //  rays: true     위에서 비치는 빛줄기

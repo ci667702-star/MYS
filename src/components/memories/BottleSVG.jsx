@@ -4,11 +4,11 @@
  * (이 파일은 보통 고칠 필요가 없습니다. 내용은 src/data 에서 바꿉니다)
  *
  * @param {object} props
- * @param {string} [props.glass='#5fd3c6'] 유리 색
- * @param {string} [props.paper='#f4efe3'] 안에 든 종이 색
+ * @param {string} [props.glass='#94c3b3'] 유리 색
+ * @param {string} [props.paper='#f2ebd9'] 안에 든 종이 색
  * @param {string} props.uid 병마다 다른 표시 (같은 화면의 병끼리 색이 섞이지 않게)
  */
-export default function BottleSVG({ glass = '#5fd3c6', paper = '#f4efe3', uid }) {
+export default function BottleSVG({ glass = '#94c3b3', paper = '#f2ebd9', uid }) {
   return (
     <svg className="bottle-svg" viewBox="0 0 120 220" aria-hidden>
       <defs>
@@ -38,7 +38,7 @@ export default function BottleSVG({ glass = '#5fd3c6', paper = '#f4efe3', uid })
       <g transform="rotate(-12 60 140)">
         <rect x="42" y="100" width="36" height="78" rx="6" fill={paper} opacity="0.92" />
         <rect x="42" y="100" width="36" height="78" rx="6" fill="none" stroke="rgba(0,0,0,.12)" />
-        <path d="M42 120 h36 M42 160 h36" stroke="#b06a6a" strokeWidth="3" opacity=".7" />
+        <path d="M42 120 h36 M42 160 h36" stroke="#8f5a4a" strokeWidth="3" opacity=".7" />
       </g>
       {/* 하이라이트 */}
       <path d="M30 100 c-4 24 -4 60 0 92" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".45" fill="none" />

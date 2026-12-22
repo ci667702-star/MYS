@@ -11,9 +11,9 @@ import { useReducedMotion } from '../../hooks/useReducedMotion.js';
  * @param {object} props
  * @param {number} [props.bubbles] 물방울 개수
  * @param {number} [props.dust] 빛 알갱이 개수
- * @param {string} [props.tint='190,245,255'] 알갱이 색 (빨강,초록,파랑 0~255)
+ * @param {string} [props.tint='214,228,226'] 알갱이 색 (빨강,초록,파랑 0~255)
  */
-export default function ParticleCanvas({ bubbles = settings.particles.bubbles, dust = settings.particles.dust, tint = '190,245,255' }) {
+export default function ParticleCanvas({ bubbles = settings.particles.bubbles, dust = settings.particles.dust, tint = '214,228,226' }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
 
