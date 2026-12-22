@@ -12,7 +12,7 @@ import { settings } from '../../data/settings.js';
  */
 
 const GAP = 48; // 하트 사이 간격 (화면 점). 작을수록 하트가 더 빽빽함
-const PIXELS = [7, 8, 10, 11, 12, 14]; // 하트 픽셀 한 칸 크기 후보. 하트마다 하나를 골라 크기가 제각각
+const PIXELS = [9, 10, 13, 14, 16, 18]; // 하트 픽셀 한 칸 크기 후보. 하트마다 하나를 골라 크기가 제각각
 const COVER = '#ff9cc2'; // 하트가 다 붙었을 때 틈을 메우는 색
 const LAST_IN = 0.55; // 마지막 하트가 붙기 시작하는 때 (덮는 시간 중 비율). 사라질 때도 같은 빠르기
 
@@ -91,7 +91,7 @@ function makeHearts(w, h, sprites) {
     }
   }
   // 작은 하트를 사이사이에 더 뿌림
-  for (let k = 0; k < (w * h) / 14000; k += 1) add(rand(0, w), rand(0, h), pick([5, 6, 7]));
+  for (let k = 0; k < (w * h) / 14000; k += 1) add(rand(0, w), rand(0, h), pick([7, 8, 9]));
   // 붙는 순서대로 그려야 나중에 붙은 하트가 위에 옵니다
   return list.sort((a, b) => a.inAt - b.inAt);
 }
