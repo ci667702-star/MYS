@@ -9,6 +9,7 @@ import SafeImage from '../components/common/SafeImage.jsx';
 import FloatWindow from '../components/common/FloatWindow.jsx';
 import DevNote from '../components/common/DevNote.jsx';
 import DesktopPets from '../components/relationship/DesktopPets.jsx';
+import { useArrowKeys } from '../hooks/useArrowKeys.js';
 
 const LAYOUT_KEY = `${settings.storageKey}:relationship-windows`;
 
@@ -41,6 +42,9 @@ export default function RelationshipPage() {
 
   const episodes = r.episodes || [];
   const ep = episodes[index];
+
+  // ↑↓ 키로 일화 고르기
+  useArrowKeys(episodes.map((_, i) => i), index, setIndex);
   const thoughts = (r.thoughts || []).filter((t) => t.text);
   const names = (r.pair || []).map((id) => characters[id]).filter(Boolean);
   const hasAbout = r.title || r.subtitle || r.intro || r.keywords?.length;

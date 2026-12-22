@@ -8,6 +8,7 @@ import { themeStyle } from '../utils/theme.js';
 import SceneBackground from '../components/effects/SceneBackground.jsx';
 import SafeImage from '../components/common/SafeImage.jsx';
 import Panel from '../components/common/Panel.jsx';
+import { useArrowKeys } from '../hooks/useArrowKeys.js';
 
 /** 엔딩 목록 화면. 플레이어가 본 엔딩만 제목이 보이고 다시 볼 수 있습니다. 순서는 src/data/endings.js 에 적힌 순서입니다. */
 export default function EndingsPage() {
@@ -18,6 +19,9 @@ export default function EndingsPage() {
   const ending = endings[selected];
   const open = unlocked.includes(selected);
   const seen = unlocked.filter((id) => endings[id]).length;
+
+  // ↑↓ 키로 엔딩 고르기
+  useArrowKeys(ids, selected, setSelected);
 
   return (
     <div className="screen endings-screen">

@@ -5,6 +5,7 @@ import SceneBackground from '../components/effects/SceneBackground.jsx';
 import Panel from '../components/common/Panel.jsx';
 import Bottle from '../components/memories/Bottle.jsx';
 import LetterModal from '../components/memories/LetterModal.jsx';
+import { useArrowKeys } from '../hooks/useArrowKeys.js';
 
 /** 편지 이름표로 0~1 사이 숫자를 만듭니다. 같은 이름표면 늘 같은 숫자라서, 새로고침해도 병이 같은 자리에 놓입니다. */
 function seeded(str, salt = 0) {
@@ -44,6 +45,9 @@ export default function BottlesPage() {
   const visible = useMemo(() => (filter === 'all' ? bottles : bottles.filter((b) => b.author === filter)), [filter]);
   const positions = useMemo(() => layoutBottles(visible), [visible]);
   const filters = [['all', { label: site.bottles.allLabel }], ...Object.entries(bottleAuthors)];
+
+  // ↑↓ 키로 보낸 사람 고르기 (편지 창이 열려 있을 때는 안 함)
+  useArrowKeys(filters.map(([id]) => id), filter, setFilter, { enabled: !opened });
 
   return (
     <div className="screen bottles-screen">
