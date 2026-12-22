@@ -4,7 +4,7 @@ import { useTransition } from '../../hooks/useTransition.js';
 import { settings } from '../../data/settings.js';
 
 /*
- * 다른 화면으로 갈 때, 픽셀 하트가 와다다 붙어서 화면을 덮었다가 우수수 떨어지며 새 화면이 드러나는 전환.
+ * 다른 화면으로 갈 때, 픽셀 하트가 와다다 붙어서 화면을 덮었다가, 붙었던 순서를 거꾸로 되감듯 하나씩 쏙쏙 사라지며 새 화면이 드러나는 전환.
  * 하트가 화면을 다 덮은 순간에 화면이 바뀝니다.
  * 시간은 settings.js 의 transition.pageCurtain 입니다.
  * settings.js 의 reducedMotion 을 true 로 적은 경우에만 하트 대신 조용히 덮였다 걷힙니다.
@@ -13,18 +13,19 @@ import { settings } from '../../data/settings.js';
 
 const GAP = 40; // 하트 사이 간격 (화면 점). 작을수록 하트가 더 빽빽함
 const PIXELS = [6, 7, 8, 9, 10, 12]; // 하트 픽셀 한 칸 크기 후보. 하트마다 하나를 골라 크기가 제각각
-const COVER = '#c8102e'; // 하트가 다 붙었을 때 틈을 메우는 색
+const COVER = '#ff9cc2'; // 하트가 다 붙었을 때 틈을 메우는 색
+const LAST_IN = 0.55; // 마지막 하트가 붙기 시작하는 때 (덮는 시간 중 비율). 사라질 때도 같은 빠르기
 
 // 하트 색 묶음: [테두리, 속, 그림자, 반짝임]. 하트마다 하나씩 골라 씁니다
 const PALETTES = [
-  ['#7a0f22', '#e8263f', '#b81530', '#ffc9d0'], // 진홍
-  ['#8f1426', '#ff3b4f', '#d4223a', '#ffd6db'], // 밝은 빨강
-  ['#6b0d1c', '#c8102e', '#990c24', '#ff9aa8'], // 짙은 빨강
-  ['#9e1f3c', '#ff4d6d', '#d92f52', '#ffd0d8'], // 장밋빛 빨강
-  ['#a3241f', '#ff5a4a', '#d93b2e', '#ffe0da'], // 주홍빛 빨강
-  ['#5c0a18', '#a8162f', '#7e1024', '#f07a8c'], // 와인
-  ['#b02848', '#ff7a90', '#e8506c', '#fff0f2'], // 연한 빨강
-]
+  ['#c8467e', '#ff8fb8', '#f0699d', '#fff2f7'], // 분홍
+  ['#d0608f', '#ffc2d8', '#ff9cc2', '#ffffff'], // 연분홍
+  ['#a32863', '#ff5c9a', '#e03f80', '#ffd6e6'], // 진분홍
+  ['#c24a76', '#ffa3c4', '#f57fab', '#fff5f9'], // 꽃분홍
+  ['#d27598', '#ffd6e5', '#ffb5cf', '#ffffff'], // 아기 분홍
+  ['#b5476a', '#ff8fae', '#ef6f93', '#ffeef3'], // 장밋빛 분홍
+  ['#c4527f', '#ff7eb3', '#ec5e9a', '#ffe6f1'], // 사탕 분홍
+];
 
 // 하트 모양 (# 이 하트). 테두리는 이 둘레에 자동으로 한 칸 붙습니다
 const SHAPE = [
@@ -81,10 +82,7 @@ function makeHearts(w, h, sprites) {
       px,
       tilt: rand(-0.35, 0.35), // 붙어 있을 때 기울기
       sprite: pick(sprites),
-      inAt: rand(0, 0.55), // 붙기 시작하는 때 (덮는 시간 중 비율)
-      outAt: rand(0, 0.45), // 떨어지기 시작하는 때
-      vx: rand(-180, 180), // 떨어질 때 옆으로 튀는 정도
-      spin: rand(-0.6, 0.6),
+      inAt: rand(0, LAST_IN), // 붙기 시작하는 때 (덮는 시간 중 비율)
     });
   for (let row = -1; row * GAP < h + GAP; row += 1) {
     const shift = row % 2 ? GAP / 2 : 0;
@@ -169,30 +167,19 @@ function HeartCanvas({ covering, half }) {
       }
 
       for (const t of hearts) {
-        let scale = 1;
-        let dx = 0;
-        let dy = 0;
-        let rot = 0;
-        if (name === 'in') {
-          scale = pop((u - t.inAt) / 0.3);
-          if (scale === 0) continue;
-        } else {
-          const f = Math.max(0, u - t.outAt); // 떨어진 시간
-          dy = (-0.5 * f + 7 * f * f) * h; // 살짝 튀어 올랐다가 뚝 떨어짐
-          dx = t.vx * f;
-          rot = t.spin * f * 3;
-          if (t.y + dy > h + 120) continue;
-        }
+        // 붙을 때: 톡 튀어나옴. 사라질 때: 그걸 거꾸로 (마지막에 붙은 하트부터 먼저 쏙)
+        const scale = name === 'in' ? pop((u - t.inAt) / 0.3) : pop(1 - (u - (LAST_IN - t.inAt)) / 0.3);
+        if (scale === 0) continue;
         const sw = t.sprite.width * t.px * scale;
         const sh = t.sprite.height * t.px * scale;
         g.save();
-        g.translate(t.x + dx, t.y + dy);
-        g.rotate(t.tilt + rot);
+        g.translate(t.x, t.y);
+        g.rotate(t.tilt);
         g.drawImage(t.sprite, -sw / 2, -sh / 2, sw, sh);
         g.restore();
       }
 
-      if (name === 'out' && u > 1.5) {
+      if (name === 'out' && u > LAST_IN + 0.35) {
         setVisible(false);
         return;
       }
