@@ -482,10 +482,9 @@
 .vn--text-clear .vn-text__body {
   font-size: 22px;
 }
-/* ▼ 는 왼쪽 아래 */
+/* ▼ 는 오른쪽 아래 */
 .vn--text-clear .vn-text__next {
-  left: 40px;
-  right: auto;
+  right: 40px;
   bottom: 14px;
   font-size: 16px;
 }
