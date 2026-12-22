@@ -48,13 +48,18 @@ function paint(ctx, img, w, h, p, t) {
   const end = -FOAM_BAND - 22; // p=1 일 때 (화면 위 밖, 거품까지 다 지나감)
   const base = start + (end - start) * p;
 
+  // 밀려오는 동안 물이 앞뒤로 출렁임 (밀렸다 살짝 물러났다)
+  const surge = Math.sin(t * 5.5) * 2.5 * Math.min(1, p * 4, (1 - p) * 4 + 0.2);
+
   for (let x = 0; x < w; x += 1) {
-    // 물 앞쪽 선: 비스듬하고, 둥근 물결 자락이 여러 개 이어진 모양
+    // 물 앞쪽 선: 비스듬하고, 둥근 물결 자락들이 옆으로 흘러가며 부풀었다 가라앉음
     const front =
       base +
+      surge +
       (x - w / 2) * 0.08 -
-      Math.abs(Math.sin(x * 0.045 + t * 0.35)) * 6 -
-      Math.sin(x * 0.13 - t * 0.9) * 1.2;
+      Math.abs(Math.sin(x * 0.045 + t * 1.3)) * (6 + Math.sin(t * 2.1 + x * 0.02) * 2.5) -
+      Math.sin(x * 0.11 - t * 2.4) * 2 -
+      Math.sin(x * 0.27 + t * 3.1) * 0.8;
     // 하얀 테두리 두께: 2~4칸, 자리마다 조금씩 다름
     const edge = 2 + Math.round((Math.sin(x * 0.3 + t) + 1) * 0.6 + hash(x, 3) * 0.6);
 
@@ -76,13 +81,17 @@ function paint(ctx, img, w, h, p, t) {
         else if (fade < 0.25) c = (x + y) % 2 === 0 ? C.water : C.shallow2; // 깊은 물로 넘어가는 체크무늬
         else c = hash(x >> 1, Math.floor(d) >> 1) > 0.8 ? C.shallow2 : C.shallow;
       } else {
-        // 바닷물: 가로로 길게 흐르는 밝은 줄이 드문드문
+        // 바닷물: 물결 따라 위아래로 출렁이는 줄. 줄마다 옆으로 흐르고, 반짝였다 사라짐
+        const wy = y + Math.sin(x * 0.12 + t * 3.2) * 1.4 + Math.sin(x * 0.05 - t * 1.8) * 1.6;
+        const row = Math.floor(wy);
+        const dir = row % 2 ? 1 : -1;
         const len = 9;
-        const seg = Math.floor((x + t * (y % 2 ? 5 : 3)) / len);
-        const r = hash(seg, y);
-        if (r > 0.93) c = C.streak;
-        else if (r > 0.89) c = C.streak2;
-        else if (hash(Math.floor(x / 14), y >> 1) > 0.88) c = C.waterDark;
+        const seg = Math.floor((x + dir * t * (8 + (row % 3) * 3)) / len);
+        const blink = Math.floor(t * 2.5 + hash(seg, row) * 4); // 줄마다 다른 때에 바뀜
+        const r = hash(seg + blink * 31, row);
+        if (r > 0.92) c = C.streak;
+        else if (r > 0.87) c = C.streak2;
+        else if (hash(Math.floor((x - t * 4) / 14), row >> 1) > 0.87) c = C.waterDark;
         else c = C.water;
       }
       px[y * w + x] = c;
