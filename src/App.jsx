@@ -45,8 +45,9 @@ export default function App() {
         <MenuBar />
         <div className="gw__content">
           <CurrentPage />
-          <PageCurtain />
         </div>
+        {/* 화면 전환 하트: 메뉴 줄까지 게임 창 전체를 덮습니다 */}
+        <PageCurtain />
       </GameWindow>
     </TransitionProvider>
   );
